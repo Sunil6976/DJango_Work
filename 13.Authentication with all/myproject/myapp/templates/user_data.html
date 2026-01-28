@@ -1,0 +1,38 @@
+{%extends 'base.html'%}
+{%block tital%}
+User data
+{%endblock%}
+
+{%block body%}
+
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">USER DATA</h2>
+         <div class="table-responsive d-flex justify-content-center">
+        <table class="table table-bordered table-striped text-center w-75 custom-table">
+                    <tr>
+                        <th>ID</th>
+                        <th>FISRT NAME</th>
+                        <th>LAST NAME</th>
+                        <th>EMAIL</th>
+                        <th>USERNAME</th>
+                        <th>PASSWORD</th>
+                    </tr>
+                    {%for u in users%}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{u.first_name}}</td>
+                        <td>{{u.last_name}}</td>
+                        <td>{{u.email}}</td>
+                        <td>{{u.username}}</td>
+                        <td>{{u.password}}</td>
+                    </tr>
+                    {%endfor%}
+                </table>
+            </div>
+            </div>
+       
+</body>
+
+
+{%endblock%}

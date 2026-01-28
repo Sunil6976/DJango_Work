@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <script>
+        $(document).ready(function(){
+            view()
+            $('#sbbtn').show()
+            $('#upbtn').hide()
+        })
+
+        function register(){
+            var name=$('#name').val()
+            var email=$('#email').val()
+            var city=$('#city').val()
+            var age=$('#age').val()
+            var csrfmiddlewaretoken=$('input[name="csrfmiddlewaretoken"]').val()
+        
+
+            $.post('register',{name,email,city,age,csrfmiddlewaretoken},function(rt){
+                alert(rt)
+            })
+        }
+
+        function view(){
+            $.get('view',{},function(rt){
+                row=''
+                rt.student.map(ele=>{
+                    row+=`<tr>
+                        <td>${ele.id}</td>
+                        <td>${ele.name}</td>
+                        <td>${ele.email}</td>
+                        <td>${ele.city}</td>
+                        <td>${ele.age}</td>
+                        <td><button onclick='getbyid(${ele.id})' class="btn btn-warning">Edit</button></td>
+                        <td><button onclick='deletestudent(${ele.id})' class="btn btn-warning">Delete</button></td>
+                        </tr>`
+                })
+                $('#tdata').html(row)
+            })
+        }
+
+        function getbyid(eid){
+            $.get('getbyid',{eid},function(rt){
+                $('#id').val(rt.student[0].id)
+                $('#name').val(rt.student[0].name)
+                $('#email').val(rt.student[0].email)
+                $('#age').val(rt.student[0].age)
+                $('#city').val(rt.student[0].city)
+            })
+            $('#upbtn').show()
+            $('#sbbtn').hide()
+            view()
+        }
+
+
+        function deletestudent(eid){
+            $.get('delete',{eid},function(rt){
+                alert(rt)
+                view()
+            })
+        }
+
+        function search(value){
+            $.get('search',{value},function(rt){
+                row=''
+                rt.student.map(ele=>{
+                    row+=`<tr>
+                        <td>${ele.id}</td>
+                        <td>${ele.name}</td>
+                        <td>${ele.email}</td>
+                        <td>${ele.city}</td>
+                        <td>${ele.age}</td>
+                        <td><button onclick='getbyid(${ele.id})' class="btn btn-warning">Edit</button></td>
+                        <td><button onclick='deletestudent(${ele.id})' class="btn btn-warning">Delete</button></td>
+                        </tr>`
+                })
+                $('#tdata').html(row)
+            })
+
+        }
+
+        function edit(){
+            var id=$('#id').val()
+            var name=$('#name').val()
+            var email=$('#email').val()
+            var age=$('#age').val()
+            var city=$('#city').val()
+            var csrfmiddlewaretoken=$('input[name="csrfmiddlewaretoken"]').val()
+
+            $.post('edit',{id,name,email,age,city,csrfmiddlewaretoken},function(rt){
+                alert(rt)
+            
+            $('#name').val('')
+            $('#email').val('')
+            $('#age').val('')
+            $('#city').val('')
+           
+            view()
+            $('#upbtn').hide()
+            $('#sbbtn').show()
+
+            })
+           
+        }
+
+    </script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-5 mt-5 mx-auto p-5 card bg-primary">
+                <form action="" method="post">
+                    {%csrf_token%}
+                    <input type="hidden" name="id" id="id">
+                    <input type="text" name="name" id="name" placeholder="enter name" class="form-control"><br>
+                    <input type="text" name="email" id="email" placeholder="enter email" class="form-control"><br>
+                    <input type="text" name="city" id="city" placeholder="enter city" class="form-control"><br>
+                    <input type="text" name="age" id="age" placeholder="enter age" class="form-control"><br>
+                    <input type="submit" value="submit" class="btn btn-success" onclick="register()" id="sbbtn">
+                    <input type="update" value="update" class="btn btn-warning" id="upbtn" onclick="edit()">
+                    <input type="reset" value="reset" class="btn btn-danger">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <br><br><br><hr>
+    <div class="container">
+        <input type="text"  id="search" class="form-control" onkeyup="search(value)">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+                <thead>
+                    <tr>
+                        <td>ID</td>
+                        <td>NAME</td>
+                        <td>EMAIL</td>
+                        <td>CITY</td>
+                        <td>AGE</td>
+                        <td>ACTION</td>
+                    </tr>
+                </thead>
+                <tbody id="tdata">
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</body>
+</html>

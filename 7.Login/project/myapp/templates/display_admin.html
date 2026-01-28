@@ -1,0 +1,30 @@
+{%extends 'base.html'%}
+{%block tital%}
+display
+{%endblock%}
+
+{%block body%}
+<body>
+    <h2 align="center">DATA</h2>
+    <table border="8" cellspacing="10" cellpadding="10" style="margin-left: auto; margin-right: auto;">
+        <tr>
+            <th>ID</th>
+            <th>FIRST NAME</th>
+            <th>LAST NAME</th>
+            <th>EMAIL</th>
+            <th>USERNAME</th>
+        </tr>
+        {%for data in admin_data%}
+        <tr>
+            <td>{{data.id}}</td>
+            <td>{{data.first_name}}</td>
+            <td>{{data.last_name}}</td>
+            <td>{{data.email}}</td>
+            <td>{{data.username}}</td>
+            
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+
+{%endblock%}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 align="center" class="p-5">FORM</h1>
+    <h2 align="center">{{msg}}</h2>
+    <form action="" method="post" enctype="multipart/form-data" align="center" class="p-5">
+        {%csrf_token%}
+        <input type="hidden" name="id" value="{{stu.id}}">
+        <label for="name">name</label>
+        <input type="text" name="name" placeholder="enter name" value="{{stu.name}}"><br><br>
+
+        <label for="age">age</label>
+        <input type="age" name="age" placeholder="enter age" value="{{stu.age}}"><br><br>
+
+        <label for="email">email</label>
+        <input type="text" name="email" placeholder="enter email" value="{{stu.email}}"><br><br>
+
+        {%if stu.image%}
+            <img src="media/{{stu.image}}" alt="" width="50px" height="50px">
+        {%endif%}
+        <label for="image">image</label>
+        <input type="file" name="image" value="{{stu.image}}"><br><br>
+
+        <label for="gender">gender</label>
+        <input type="radio" name="gender" value="male" {%if stu.gender == 'male'%}checked{%endif%}>male
+        <input type="radio" name="gender" value="female" {%if stu.gender == 'female'%}checked{%endif%}>female <br><br>
+
+        <label for="course">course</label>
+        {%with stu.course as sc%}
+        <input type="checkbox" name="course" value="python" {%if 'python' in sc%}checked{%endif%}>python
+        <input type="checkbox" name="course" value="java" {%if 'java' in sc%}checked{%endif%}>java
+        <input type="checkbox" name="course" value="c"{%if 'c' in sc%}checked{%endif%}>c
+        <input type="checkbox" name="course" value="ruby"{%if 'ruby' in sc%}checked{%endif%}>ruby<br><br>
+        {%endwith%}
+
+       
+        <select name="category" id="category" class="form-control">
+            {%for cat in categories%}
+            <option value="{{cat.id}}" {%if stu.categories.id == cat.id %} selected {%endif%}>{{cat.name}}</option>
+            {%endfor%}
+        </select>
+
+        <input type="submit" value="submit">
+        <input type="reset" value="reset">
+        
+    </form>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <h1 align="center">Data</h1>
+    <table align="center" cellspacing="8" cellpadding=8 border="8">
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>AGE</th>
+            <th>EMAIL</th>
+            <th>IAMGE</th>
+            <th>GENDER</th>
+            <th>COURSE</th>
+            <th>CATEGORY</th>
+            <th colspan="2">Action</th>
+        </tr>
+        {%for st in stud%}
+        <tr>
+            <td>{{st.id}}</td>
+            <td>{{st.name}}</td>
+            <td>{{st.age}}</td>
+            <td>{{st.email}}</td>
+            <td><img src="media/{{st.image}}" alt="loading" height="50px" width="50px"></td>
+            <td>{{st.gender}}</td>
+            <td>{{st.course}}</td>
+            <td>{{st.categories.name}}</td>
+            <td><a href="{%url 'edit'%}?id={{st.id}}">edit</a></td>
+            <td><a href="{%url 'delete'%}?id={{st.id}}">delete</a></td>
+            
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>

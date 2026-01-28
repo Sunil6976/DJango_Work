@@ -1,0 +1,121 @@
+{%extends 'base.html'%}
+{%block tital%}
+{%endblock%}
+
+
+{%block body%}
+<body>
+    <h2 align="center">Student Form</h2>
+    <div class="container">
+        <div class="row">
+            <div class="col-5 mx-auto mt-3 p-5 card bg-primary">
+                <form action="" method="post" enctype="multipart/form-data">
+                    {%csrf_token%}
+                    <input type="hidden" name="id" value="{{empl.id}}">
+                    <input type="text" name="f_name" placeholder="enter first name" class="form-control" value="{{empl.first_name}}"><br>
+                    <input type="text" name="l_name" placeholder="enter last name" class="form-control" value="{{empl.last_name}}"><br>
+                    <input type="text" name="email" placeholder="enter email" class="form-control" value="{{empl.email}}"><br>
+                    <input type="text" name="age" placeholder="enter age" class="form-control" value="{{empl.age}}"><br>
+                    <input type="text" name="salary" placeholder="enter salary" class="form-control" value="{{empl.salary}}"><br>
+                    <input type="text" name="city" placeholder="enter city" class="form-control" value="{{empl.city}}"><br>
+                    <input type="date" name="date" class="form-control" value="{{empl.date}}"><br>
+
+                    <label for="gender">gender</label>
+                    <input type="radio" name="gender" value="male" {%if empl.gender == 'male'%}checked{%endif%}>Male
+                    <input type="radio" name="gender" value="female" {%if empl.gender == 'female'%}checked{%endif%}>Female  <br><br>
+
+                    <label for="skill">Skill</label>
+                    {%with empl.skill as es%}
+                    <input type="checkbox" name="skill" value="python"{%if 'python' in es%}checked{%endif%}>python
+                    <input type="checkbox" name="skill" value="c"{%if 'c' in es%}checked{%endif%}>C
+                    <input type="checkbox" name="skill" value="c++"{%if 'c++' in es%}checked{%endif%}>C++
+                    <input type="checkbox" name="skill" value="java"{%if 'java' in es%}checked{%endif%}>java
+                    {%endwith%}
+                    <br><br>
+
+                    <label for="department">Department</label>
+                    <select name="department" id="department">
+                        {%for dept in department%}
+                        <option value="{{dept.id}}"{%if empl.departments.id == dept.id %}selected{%endif%}>{{dept.name}}</option>
+                        {%endfor%}
+                    </select><br><br>
+
+                    <textarea name="address" rows="5" class="form-control" placeholder="enter address">{{empl.address}}</textarea><br>
+
+                    {%if empl.image%}
+                        <img src="media/{{empl.image}}" alt="" width="50px" height="50px">
+                    {%endif%}
+                    <label for="image">image</label>
+                    <input type="file" name="image" accept="image/*"><br><br>
+
+                    
+                    {%if empl.pdf%}
+                        <a href="media/{{empl.pdf}}" class="text-danger">current pdf</a>
+                    {%endif%} >
+                    <label for="pdf">pdf</label>
+                    <input type="file" name="pdf" value="{{empl.pdf}}" accept="application/pdf"><br><br>
+
+                    <input type="submit" value="submit" class="btn btn-success">
+                    <input type="reset" value="reset" class="btn btn-danger">
+
+                </form>
+            </div>
+        </div>
+    </div>
+    <br><br><br><hr><br><br>
+    <h2 align="center">Data</h2>
+    <div class="container mt-5">
+        <div class="table-center d-flex justify-content-center">
+            <table class="table table-bordered table-striped table-center w-75 custom-table">
+                <tr>
+                    <th>ID</th>
+                    <th>FIRST NAME</th>
+                    <th>LAST NAME</th>
+                    <th>EMAIL</th>
+                    <th>AGE</th>
+                    <th>SALARY</th>
+                    <th>CITY</th>
+                    <th>DATE</th>
+                    <th>GENDER</th>
+                    <th>SKILL</th>
+                    <th>DEPARMENT</th>
+                    <th>ADDRESS</th>
+                    <th>IMAGE</th>
+                    <th>PDF</th>
+                    <th colspan="2">ACTION</th>
+                </tr>
+                {%for emp in employee%}
+                <tr>
+                    <td>{{emp.id}}</td>
+                    <td>{{emp.first_name}}</td>
+                    <td>{{emp.last_name}}</td>
+                    <td>{{emp.email}}</td>
+                    <td>{{emp.age}}</td>
+                    <td>{{emp.salary}}</td>
+                    <td>{{emp.city}}</td>
+                    <td>{{emp.date}}</td>
+                    <td>{{emp.gender}}</td>
+                    <td>{{emp.skill}}</td>
+                    <td>{{emp.departments}}</td>
+                    <td>{{emp.address}}</td>
+                    <td><img src="media/{{emp.image}}" alt="loading" width="50px" height="50px"></td>
+                    <td>
+                        {%if emp.pdf%}
+                            <a href="media/{{emp.pdf}}">view pdf</a>
+                        {%else%}
+                            no pdf
+                        {%endif%}
+                    </td>
+    
+                    <td><a href="{%url 'edit'%}?id={{emp.id}}">edit</a></td>
+                    <td><a href="{%url 'delete'%}?id={{emp.id}}">delete</a></td>
+                </tr>
+                {%endfor%}
+
+            </table>
+
+        </div>
+    </div>
+</body>
+
+{%endblock%}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function (){
+            countries()
+            view()
+
+        })
+
+
+        function register_student(){
+            var name=$('#name').val()
+            var email=$('#email').val()
+            var country=$('#country').val()
+            var state=$('#state').val()
+            var city=$('#city').val()
+            var csrfmiddlewaretoken=$('input[name="csrfmiddlewaretoken"]').val()
+            $.post('register',{name,email,csrfmiddlewaretoken,country,state,city},function(rt){
+                alert(rt)
+            })
+
+        }
+        function countries(){
+            $.get('country',{},function(rt){
+                option='<option value="">select country</option>'
+                rt.countries.map(ele =>{
+                    option+=`<option value='${ele.id}'>${ele.name}</option>`
+                })
+                $('#country').html(option)
+            })
+        }
+
+        function states(country_id){
+            $.get('state',{country_id},function(rt){
+                option='<option value="">select state</option>'
+                rt.states.map(ele=>{
+                    option+=`<option value='${ele.id}'>${ele.name}</option>`
+                })
+                $('#state').html(option)
+            })
+        }
+
+        function cities(state_id){
+            $.get('city',{state_id},function(rt){
+                option='<option value="0">select city</option>'
+                rt.cities.map(ele=>{
+                    option+=`<option value='${ele.id}'>${ele.name}</option>`
+                })
+                $('#city').html(option)
+            })
+        }
+
+        function view(){
+            $.get('view',{},function(rt){
+                row=''
+                rt.students.map(ele=>{
+                    row+=`<tr>
+                        <td>${ele.id}</td>
+                        <td>${ele.name}</td>
+                        <td>${ele.email}</td>
+                        <td>${ele.country}</td>
+                        <td>${ele.state}</td>
+                        <td>${ele.city}</td>
+                        </tr>`
+                })
+                $('#tdata').html(row)
+            })
+        }
+
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-5 mt-5 mx-auto p-5 card bg-primary">
+                <form action="" method="post">
+                        {%csrf_token%}
+                        <input type="text" name="name" placeholder="enter name" class="form-control" id="name"><br>
+                        <input type="text" name="email" placeholder="enter email" class="form-control" id="email"><br>
+                       
+
+                        <select name="country" id="country" class="form-control" onchange="states(value)">
+                            <option value="0">select country</option>
+                        </select><br>
+
+                        <select name="state" id="state" class="form-control" onchange="cities(value)">
+                            <option value="0">select state</option>
+                        </select><br>
+                        
+                        <select name="city" id="city" class="form-control">
+                            <option value="0">select city</option>
+                        </select><br>
+
+                        <input type="submit" class="btn btn-success" value="submit" onclick="register_student()">
+                        <input type="reset" class="btn btn-danger" value="reset">
+                        
+                </form>
+            </div>
+        </div>
+    </div>
+    <br><br><hr>
+    <h2 align="center">Data</h2>
+    <div class="container">
+        <div class="table-responsive">
+            <table class="table tbale-bordered table-striped text-center">
+                    <thead>
+                        <tr>
+                            <td>ID</td>
+                            <td>NAME</td>
+                            <td>EMAIL</td>
+                            <td>COUNTRY</td>
+                            <td>STATE</td>
+                            <td>CITY</td>
+                        </tr>
+                    </thead >
+                    <tbody id="tdata">
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    
+</body>
+</html>

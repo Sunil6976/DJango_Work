@@ -1,0 +1,43 @@
+{%extends 'base.html'%}
+
+{%block body%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 align="center">STUDENT DATA</h2>
+    <table align="center" border="8" cellspacing="8" callpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>F_NAME</th>
+            <th>L_NAME</th>
+            <th>AGE</th>
+            <th>EMAIL</th>
+            <th>CITY</th>
+            <th>STANDARD</th>
+            <th>MOBILE</th>
+            <th colspan="2">ACTION</th>
+        </tr>
+        {%for st in student_data%}
+        <tr>
+            <td>{{st.id}}</td>
+            <td>{{st.first_name}}</td>
+            <td>{{st.last_name}}</td>
+            <td>{{st.age}}</td>
+            <td>{{st.email}}</td>
+            <td>{{st.city}}</td>
+            <td>{{st.standard}}</td>
+            <td>{{st.mobile}}</td>
+            <td><a href="{%url 'edit'%}?id={{st.id}}">EDIT</a></td>
+            <td><a href="{%url 'delete'%}?id={{st.id}}">DELETE</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>
+{%endblock%}

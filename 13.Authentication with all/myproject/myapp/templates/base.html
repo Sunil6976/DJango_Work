@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block tital%}{%endblock%}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        header{
+            width: 100%;
+            height: 90px;
+            background-color: cornflowerblue;
+            color: red;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+            
+        }
+
+        li{
+            list-style: none;
+        }
+        
+        ul{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        a{
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <span>CRUD</span>
+        </div>
+        <nav>
+            <ul>
+                {%if user.is_authenticated%}
+                <li>
+                    <a href="{%url 'user_data'%}" class="text-warning">Admin</a>
+                </li>
+                 <li>
+                    <a href="{%url 'logout'%}" class="text-warning">logout</a>
+                </li>
+                <li>
+                    <a href="{%url 'Employees'%}" class="text-warning">Employees</a>
+                </li>
+                {%else%}
+                <li>
+                    <a href="{%url 'register'%}" class="text-warning">Register</a>
+                </li>
+                <li>
+                    <a href="{%url 'login'%}" class="text-warning">Login</a>
+                </li>
+                {%endif%}
+                
+                
+            </ul>
+        </nav>
+    </header>
+</body>
+{%block body%}  {%endblock%}
+</html>

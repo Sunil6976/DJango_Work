@@ -1,0 +1,35 @@
+{%extends 'base.html'%}
+{%block tital%}
+register
+{%endblock%}
+
+{%block body%}
+
+<body>
+    <h2 align="center">Registration</h2>
+    <h3 align="center" class="text-success">{{msg}}</h3>
+    <h3 align="center" class="text-danger">{{error}}</h3>
+    <div class="container">
+        <div class="row">
+            <div class="col-5 mt-5 mx-auto p-5 card bg-primary">
+                <form action="{%url 'register'%}" method="post">
+                    {%csrf_token%}
+                    <input type="text" name="f_name" placeholder="enter first name" class="form-control"><br>
+                    <input type="text" name="l_name" placeholder="enter last name" class="form-control"><br>
+                    <input type="text" name="email" placeholder="enter email" class="form-control"><br>
+                    <input type="text" name="username" placeholder="enter username" class="form-control"><br>
+                    <input type="text" name="password" placeholder="enter password" class="form-control"><br>
+                    <input type="submit" value="submit" class="btn btn-success">
+                    <input type="reset" value="reset" class="btn btn-danger">
+                    <a href="{%url 'login'%}" class="btn btn-warning">Login</a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</body>
+
+
+
+
+{%endblock%}

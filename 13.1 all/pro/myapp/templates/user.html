@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body>
+    <h2><a href="{%url 'logout'%}" class="btn btn-warning">LOGOUT</a></h2>
+    <h2><a href="{%url 'user'%}" class="btn btn-warning">USER</a></h2>
+    <h2><a href="{%url 'form'%}" class="btn btn-warning">STUDENT FORM</a></h2><br><br><br><br><hr>
+    <h2 align="center">USER DATA</h2>
+    <div class="container mt-5 mx-auto" >
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+                <tr>
+                    <th>ID</th>
+                    <th>FIRST NAME</th>
+                    <th>LAST NAME</th>
+                    <th>EMAIL</th>
+                    <th>USERNAME</th>
+                    <th>ACTION</th>
+                </tr>
+                {%for u in user%}
+                <tr>
+                    <td>{{u.id}}</td>
+                    <td>{{u.first_name}}</td>
+                    <td>{{u.last_name}}</td>
+                    <td>{{u.email}}</td>
+                    <td>{{u.username}}</td>
+                    <td><a href="{%url 'delete'%}?id={{u.id}}" class="btn btn-danger">DELETE</a></td>
+                </tr>
+                {%endfor%}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

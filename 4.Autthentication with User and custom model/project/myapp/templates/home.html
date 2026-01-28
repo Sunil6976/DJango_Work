@@ -1,0 +1,30 @@
+{%extends 'base.html'%}
+{%block tital%}
+Home
+{%endblock%}
+
+{%block body%}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<h2 align="center">Registration</h2>
+<h4 align="center" class="text-success">{{success}}</h4>
+<div class="container">
+    <div class="row">
+        <div class="col-5 mx-auto mt-3 p-5 card bg-primary">
+            <form action="{%url 'home'%}" method="post">
+                {%csrf_token%}
+                <input type="text" name="f_name" placeholder="enter f_name" class="form-control"><br>
+                <input type="text" name="l_name" placeholder="enter l_name" class="form-control"><br>
+                <input type="text" name="email" placeholder="enter email" class="form-control"><br>
+                <input type="text" name="username" placeholder="enter username" class="form-control"><br>
+                <input type="text" name="password" placeholder="enter password" class="form-control"><br>
+                <input type="submit" value="submit" class="btn btn-success">
+                <input type="reset" value="reset" class="btn btn-danger">
+                <a href="{%url 'login'%}" class="btn btn-warning">Login</a>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

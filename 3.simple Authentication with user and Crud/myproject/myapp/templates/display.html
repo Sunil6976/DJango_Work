@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display</title>
+</head>
+<body>
+    <h2 align="center">Admin data</h2>
+    <table align="center" cellspacing="8" cellpadding="8" border="8">
+        <tr>
+            <td>ID</td>
+            <td>F_NAME</td>
+            <td>L_NAME</td>
+            <td>USERNAME</td>
+            <td>EMAIL</td>
+            <td colspan="2">ACTION</td>
+        </tr>
+        {%for u in user%}
+        <tr>
+            <td>{{u.id}}</td>
+            <td>{{u.first_name}}</td>
+            <td>{{u.last_name}}</td>
+            <td>{{u.username}}</td>
+            <td>{{u.email}}</td>
+            <td><a href="{%url 'edit'%}?id={{u.id}}">Edit</a></td>
+            <td><a href="{%url 'delete'%}?id={{u.id}}">Delete</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    <a href="{%url 'logout'%}" align="center">logout</a>
+    
+</body>
+</html>

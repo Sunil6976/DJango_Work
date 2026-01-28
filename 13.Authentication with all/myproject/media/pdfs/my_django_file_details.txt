@@ -1,0 +1,191 @@
+#Inner project folder->
+
+1.__init__.py-> create folder as python packages.Almost empty.
+
+
+
+2.Wsgi.py   --> 
+-WSGI (Web Server Gateway Interface)
+-wsgi.py = Django ka traditional/old deployment interface
+
+-WSGI ka kaam
+-Normal HTTP requests handle karta hai
+-Server aur Django ke beech connector ka kaam karta hai
+-Gunicorn, Apache, uWSGI jaise servers WSGI use karte hain
+-Django ke synchronous code ko run karta hai
+
+-WSGI kab use hota hai?
+-Simple websites
+-Normal Django apps
+-Production server using Gunicorn/Apache
+
+
+
+3.asgi.py   --> 
+ASGI (Asynchronous Server Gateway Interface)
+-asgi.py = Django ka modern interface, jo real-time apps ke liye bana hai.
+
+-ASGI ka kaam
+-HTTP + WebSocket dono support karta hai
+-Real-time features chalata hai
+-Django ke asynchronous features ko support karta hai
+-Daphne, Uvicorn jaise servers ASGI use karte hain
+
+-ASGI kab use hota hai?
+-Real-time chat apps
+-Live notifications
+-WebSocket based projects
+-Fast async APIs
+
+
+
+4.settings.py  -->
+-all settings of project
+-Isme poore project ki settings, keys, paths, apps, databases, templates, static files sab set kiye jate hain.
+1. BASE_DIR--
+-BASE_DIR = Path(__file__).resolve().parent.parent
+-Ye project ka main root folder hota hai.
+-Jaha se templates, static, database paths handle hote hain.
+
+2. SECRET_KEY--
+-SECRET_KEY = 'django-secret-key'
+-Django security ke liye use hoti hai.
+-Isse session, password hashing, tokens secure hote hain.
+
+3. DEBUG--
+-DEBUG = True
+-True → Development mode
+-False → Production mode (Live server)
+
+4. ALLOWED_HOSTS--
+-ALLOWED_HOSTS = []
+-Yaha un domains ka naam aata hai jahan se app run hogi.
+-Example:
+-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'example.com']
+
+5. INSTALLED_APPS
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    ...
+    'myApp',   # your app
+]
+-Django ke saare default apps + aapke banaye apps yaha register hote hain.
+
+6. MIDDLEWARE
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    ...
+]
+-Request ko process karne wale layers.
+-Example: security, session, messages, CSRF.
+
+7. ROOT_URLCONF
+ROOT_URLCONF = 'project.urls'
+Django ko batata hai ki URLs file kahan hai.
+
+8. TEMPLATES
+TEMPLATES = [
+    {
+        'DIRS': [BASE_DIR / 'templates'],
+        ...
+    }
+]
+-Templates folder ka path set karne ke liye.
+-HTML files yahi rakhte ho.
+
+9. DATABASES
+-Default (SQLite):
+-DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+MySQL example:
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'mydb',
+        'USER': 'root',
+        'PASSWORD': '',
+    }
+}
+
+10. AUTH_PASSWORD_VALIDATORS
+-Password strong banane ke liye built-in rules.
+
+11. LANGUAGE_CODE & TIME_ZONE
+-LANGUAGE_CODE = 'en-us'
+-TIME_ZONE = 'Asia/Kolkata'
+
+12. STATIC FILES
+-STATIC_URL = '/static/'
+-STATICFILES_DIRS = [BASE_DIR / "static"]
+-CSS, JS, Images ka folder define karta hai.
+
+13. MEDIA FILES
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+-User-uploaded files (images, documents) yaha store hote hain.
+
+14. DEFAULT_AUTO_FIELD
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+-Database table me default ID field setting.
+
+
+
+4.urls.py-->
+- apps ki sabhi urls isi me hoti h ,sabhi isme include ki jati h
+1. Project-level urls.py
+-Isme aap main routes banate ho aur apps ke urls ko include karte ho.
+Example:
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('myApp.urls')),   # App ke URLs
+]
+-/admin/ → Django admin dashboard
+-'' (empty URL) → App ke urls me forward karega
+
+
+2. App-level urls.py
+Har App ke andar ek urls.py hoti hai jisme us app ke pages (views) ke URLs define karte ho.
+
+Example (myApp/urls.py):
+from django.urls import path
+from . import views
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
+]
+
+-/ → home page
+-/about/ → about page
+-/contact/ → contact page
+
+
+
+5.manage.py-->
+-jango's command line utility for tasks.
+-Django ko batata hai ki settings.py kahan hai
+-Command-line se diya hua command execute karta hai
+-Agar Django missing ho to error show karta hai
+
+
+
+6.views.py-->
+-jango ka main logic center hota h
+-sare function or classes isme hi likhe jate h jo url ko process krke html and any other files pr redirect krte h
+-url se aane vali request ko accept krte h
+-proceesing and
+- return html or js file 
+
+
+7.db-->
+jango me database file ka matlab hota hai woh file ya system jisme aapka data store hota hai.
+By default Django SQLite use karta hai, jisme data ek single .sqlite3 file me save hota hai.

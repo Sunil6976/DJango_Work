@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <script>
+        $(document).ready(function (){
+            countries()
+        })
+
+        function send(){
+            var data=$('#data').val()
+            $.get('view',{data},function(rt){
+                row='<ul>'
+                rt.students.map(ele =>{
+                    row+=`<li>${ele.name}</li>`
+                })
+                row+='</ul>'
+                $('#tdata').html(row)
+            })
+            
+        }
+
+        function countries(){
+            $.get('country',{},function(rt){
+                var option='<option value="0">select country</option>'
+                rt.countries.map(ele =>{
+                    option+=`<option value=${ele.id}>${ele.name}</option>`
+                })
+                $('#country').html(option)
+            })
+            
+        }
+
+        function states(cid){
+            $.get('state',{cid},function(rt){
+                var option='<option value="0">select state</option>'
+                rt.states.map(ele =>{
+                    option+=`<option value=${ele.id}>${ele.name}</option>`
+                })
+                $('#state').html(option)
+            })
+        }
+
+        function cities(sid){
+            $.get('city',{sid},function (rt){
+                var option='<option value="0">select city</option>'
+                rt.cities.map(ele =>{
+                    option+=`<option value=${ele.id}>${ele.name}</option>`
+                })
+                $('#city').html(option)
+            })
+        }
+
+    </script>
+    
+
+    <input type="text" name="data" id="data" onkeyup="send()">
+    <button onclick="send()">click</button>
+    <div id="tdata"></div>
+    <br><br><br><br><br><br><br><br><br><hr>
+
+    <select name="country" id="country" onchange="states(value)">
+        <option value="0">select country</option>
+    </select>
+
+    <select name="state" id="state" onchange="cities(value)">
+        <option value="0">select state</option>
+    </select>
+
+    <select name="city" id="city">
+        <option value="0">select city</option>
+    </select>
+
+    
+</body>
+</html>

@@ -1,0 +1,24 @@
+from django.urls import path
+from myapp.views import *
+
+urlpatterns=[
+    
+    path('',index,name='index'),
+    path('register',register,name='register'),
+    path('login',login_user,name='login'),
+    path('logout',logout_user,name='logout'),
+    path('shop',shop,name='shop'),
+    path('shop-detail',shop_detail,name='shop-detail'),
+    path('checkout',checkout,name='checkout'),
+    path('cart',cart,name='cart'),
+    path('testimonial',testimonial,name='testimonial'),
+    path('404',error_404,name='404'),
+    path('contact',contact,name='contact'),
+
+    path('getcategories',getcategories,name='getcategories'),
+    path('getproducts',getproducts,name='getproducts'),
+    path('search',search_product,name='search'),
+    path('addtocart',addtocart,name='addtocart'),
+    path('changeqty',changeqty,name='changeqty'),
+    path('deletecart',deletecart,name='deletecart'),
+]

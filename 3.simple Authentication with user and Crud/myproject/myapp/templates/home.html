@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <h3 align="center">Registrations</h3>
+    <h4 align="center" class="text-success">{{success}}</h4>
+     <h4 align="center" class="text-success">{{update}}</h4>
+    <div class="container">
+        <div class="row">
+            <div class="col-5 mx-auto mt-3 p-5 card bg-primary">
+                <form action="{%url 'home'%}" method="post">
+                    {%csrf_token%}
+                    <input type="hidden" name="id" value="{{U.id}}">
+                    <input type="text" name="f_name" placeholder="enter f_name" class="form-control" value="{{U.first_name}}"><br>
+                    <input type="text" name="l_name" placeholder="enter l_name" class="form-control" value="{{U.last_name}}"><br>
+                    <input type="text" name="email" placeholder="enter email" class="form-control" value="{{U.email}}"><br>
+                    <input type="text" name="username" placeholder="enter username" class="form-control" value="{{U.username}}"><br>
+                    <input type="text" name="password" placeholder="enter password" class="form-control" value="{{U.password}}"><br>
+                    <input type="submit" value="submit" class="btn btn-success">
+                    <input type="reset" value="reset" class="btn btn-danger">
+                    <a href="{%url 'login'%}" class="btn btn-warning">Login</a>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

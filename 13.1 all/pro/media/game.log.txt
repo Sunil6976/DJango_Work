@@ -1,0 +1,846 @@
+************ : log created on : Friday October 17 2025 @ 11:48:13
+00:00:00.000 : [sys] running on x86_64 / Windows 11 x64 (version 10.0.26200)
+00:00:00.000 : [sys] Command line:  C:\Program Files\American Truck Simulator\bin\win_x64\amtrucks.exe
+00:00:00.000 : [cpu] CPU0: GenuineIntel [13th Gen Intel(R) Core(TM) i7-13620H] with 10 cores (20 threads) at ~2918MHz.
+00:00:00.000 : [sys] using 7 worker thread(s)
+00:00:00.000 : [sys] and 3 worker threads for IO.
+00:00:00.000 : [sys] plus 3 real-time worker threads.
+00:00:00.000 : [sys] using QPC / HPET timer, frequency 10000000Hz
+00:00:00.000 : [mem] physical total: 16044M
+00:00:00.000 : [mem] physical avail: 9257M
+00:00:00.000 : [mem] virtual total: 134217727M
+00:00:00.000 : [mem] virtual avail: 134212770M
+00:00:00.000 : [mem] Trying to allocate memory pool (6291456K)
+00:00:00.000 : [mem] Allocated 128 MBs for temporary loading buffers
+00:00:00.022 : [xinput] Using XInput version 1.4.0
+00:00:00.052 : [hashfs] version.scs: Created and validated, 2 entries (A9ED40CBA542D47D1CCCA269DAC3C3208306B84E30352544D89F79CAF1EAA57B)
+00:00:00.053 : [hashfs] version.scs: Unmounted.
+00:00:00.053 : [ufs] Loaded pack set version 1.56.1.10 created at 1760524219
+00:00:00.070 : [hashfs] effect.scs: Created and validated, 23360 entries (53A4C2C66C4CF3C367E12B99DD64E468BAE7EBED9B9D7DC4155144D3A2E966FA)
+00:00:00.070 : [fs] device C:/Program Files/American Truck Simulator/effect.scs mounted.
+00:00:00.133 : [hashfs] base.scs: Created and validated, 130454 entries (2CCF437B96DFCCBCBE89BDE3F4979C9BB68FA9A995FD9B786A39CA39AEEDE289)
+00:00:00.161 : [fs] device C:/Program Files/American Truck Simulator/base.scs mounted.
+00:00:00.165 : [hashfs] base_map.scs: Created and validated, 5254 entries (37C0EAD34289841D296C533D5ABE4CAE4347F8E68AE5FD3618C2CB9C66B4F2E8)
+00:00:00.165 : [fs] device C:/Program Files/American Truck Simulator/base_map.scs mounted.
+00:00:00.204 : [hashfs] base_vehicle.scs: Created and validated, 29379 entries (5C9F7D128433B5C91527EB7BC3D33F179CAF7AE16F09A849098129CF848B1E46)
+00:00:00.204 : [fs] device C:/Program Files/American Truck Simulator/base_vehicle.scs mounted.
+00:00:00.235 : [hashfs] base_share.scs: Created and validated, 33934 entries (3CFA00317E8811109AE72E7613AB4AD0F9DC2A6F19809A2DF4203B77FB975FD6)
+00:00:00.235 : [fs] device C:/Program Files/American Truck Simulator/base_share.scs mounted.
+00:00:00.704 : [hashfs] def.scs: Created and validated, 27011 entries (E8A2D0A5F7D4D8190EBAEF34E2681E655214159B4CE5EE93AF1DBA1D25A44E6E)
+00:00:00.704 : [fs] device C:/Program Files/American Truck Simulator/def.scs mounted.
+00:00:00.705 : [hashfs] core.scs: Created and validated, 31 entries (42CB7407323FE3A143E3F9AED0A45CA3742600EB1E7779836A3F26CDD6C38491)
+00:00:00.705 : [fs] device C:/Program Files/American Truck Simulator/core.scs mounted.
+00:00:00.932 : [hashfs] locale.scs: Created and validated, 309 entries (AEA549290592CE79805CEA925A3DCD0031FAA6253D9521F8BB6F38A710EEAB0E)
+00:00:00.932 : [fs] device C:/Program Files/American Truck Simulator/locale.scs mounted.
+00:00:00.933 : [hashfs] base_cfg.scs: Created and validated, 1 entries (9A3ABF7DD5255B1F8A4511F28AFF62DE2E1617359FAE2884EB436C2F7AF33788)
+00:00:00.933 : [fs] device C:/Program Files/American Truck Simulator/base_cfg.scs mounted.
+00:00:00.933 : [ufs] Home directory: 'C:/Users/SUNIL/OneDrive/Documents/American Truck Simulator'.
+00:00:00.934 : [fs] device C:/Users/SUNIL/OneDrive/Documents/American Truck Simulator mounted.
+00:00:00.957 : [hashfs] dlc_ar.scs: Created and validated, 3267 entries (B996E3855C33F8F99F099AD251B598B27B1639218B47BC8BEAB4A79A9EF7A549)
+00:00:00.969 : [hashfs] dlc_arizona.scs: Created and validated, 762 entries (1EA99860FEF4A4AFFE912915C17BA14EFCC52C9BE802EA51B659DAE6A2E9FD50)
+00:00:00.992 : [hashfs] dlc_christmas.scs: Created and validated, 1450 entries (08CA29F8E80A7F3E8C2E8B6B91CA3C4EDF6BCE2A80A5D6390402E53EE0F84017)
+00:00:01.014 : [hashfs] dlc_co.scs: Created and validated, 2228 entries (D44510FAC0C99773C592B85D88FB166506CE75FD165826B3270EC0FD857269E8)
+00:00:01.029 : [hashfs] dlc_dragon.scs: Created and validated, 694 entries (E0EB2C98C347350D34DB3CC77A35DA7511D356FC6FF06FDD3EE565998C9E5C5B)
+00:00:01.062 : [hashfs] dlc_farm_machinery.scs: Created and validated, 1841 entries (C186135531BFE818BD517AAE079AF778E045AF4AD48C4DE300EC2D5291DB3002)
+00:00:01.095 : [hashfs] dlc_forest_harvesting.scs: Created and validated, 1664 entries (0DCFD6F7ED58DC8D6DEB53192EC8AD8F5A93FCD62B2503234B0C2620054225F5)
+00:00:01.195 : [hashfs] dlc_freightliner_cascadia2019.scs: Created and validated, 2594 entries (2D86D565B5834338E0AE5C03C60371F2E161994E388828C335FA0888EDD16016)
+00:00:01.298 : [hashfs] dlc_freightliner_cascadia2024.scs: Created and validated, 2255 entries (26D14C51F823E751617B6765113F443C9B3C886D471309F3392C4304DD7DCAE8)
+00:00:01.339 : [hashfs] dlc_goodyear.scs: Created and validated, 1443 entries (1B9EDB7D22DA9F8C2B3DBF9D896F8E3F8C57A460EF7E5BE70B85487A0D05D971)
+00:00:01.366 : [hashfs] dlc_halloween.scs: Created and validated, 869 entries (7D9A2E0CFE932AB3081ED8332F3B6286D776DD4917073BC288B4C0B6DA2B0267)
+00:00:01.436 : [hashfs] dlc_heavy_cargo.scs: Created and validated, 1706 entries (9F4B3B56E04E5C52F0244DCD1DC61D732D7FD71D665C723163E2B6541F88BC31)
+00:00:01.478 : [hashfs] dlc_ia.scs: Created and validated, 4986 entries (5CDCC3C8E28A6584D2BC3E290B6AF82C718B031030D0A4214A670724983FF43B)
+00:00:01.498 : [hashfs] dlc_id.scs: Created and validated, 1350 entries (5EC3E9A5271CCA6D650EF7420D1AB2E51E1A7AEBF0972E22EC1449E45A353206)
+00:00:01.619 : [hashfs] dlc_international_9900i.scs: Created and validated, 1597 entries (BD265B49E31DAD30DC9D14D1CDAB04EE729128B4A6FE32AFE84C052F2DA0A7D8)
+00:00:01.695 : [hashfs] dlc_international_lonestar.scs: Created and validated, 1721 entries (91B24A7CD6C7DF1E61C6D3074F314E0FEDCC4E8D6730FBC395871413B7EC3620)
+00:00:01.861 : [hashfs] dlc_international_lt.scs: Created and validated, 2509 entries (D013E26357CA04DF9DE93C8C8BD4C000686D6C20B4933EEED90242F014945C13)
+00:00:01.895 : [hashfs] dlc_jcb.scs: Created and validated, 1861 entries (920E5456C68D38BBD817AA2CAA9B57B23D012E3589F0DFEB665E149502FA8A3F)
+00:00:01.935 : [hashfs] dlc_kenworth_t680.scs: Created and validated, 1483 entries (7212CC6ACA6C127EDAB5F03E64A4DA148CE775E74ADBA58C5B3430B47F5C95CB)
+00:00:01.985 : [hashfs] dlc_kenworth_t680_2022.scs: Created and validated, 3063 entries (D08B114D823C16667A6075D1BE354E24BF631F801949D81EB471D898608E1197)
+00:00:02.033 : [hashfs] dlc_kenworth_w900.scs: Created and validated, 4200 entries (6D30700672E08E3584993D3E892212C77972C06E7B21574E47D46523AFA915A8)
+00:00:02.061 : [hashfs] dlc_krone_agriculture.scs: Created and validated, 1378 entries (DB9784E7D275CAF49BE642A5D7BBDA19027540FF58754C29CE1A2F0B41A2E6BE)
+00:00:02.090 : [hashfs] dlc_ks.scs: Created and validated, 3196 entries (592E1EF3C23EDBC6134730B8F864C839547BE2D54918AA90CBF647CDF115AC01)
+00:00:02.163 : [hashfs] dlc_lodeking.scs: Created and validated, 4227 entries (44FAF281A627412D904E452A9B8891A3EFF487C2F8CE8314F15A6D7129AA0ADC)
+00:00:02.205 : [hashfs] dlc_mack_anthem.scs: Created and validated, 2388 entries (30730A0FF4C7E793A6178C5C003D4FBBE9CB139543C53C143A1FC8BE4A8B2D19)
+00:00:02.251 : [hashfs] dlc_mack_pinnacle.scs: Created and validated, 1892 entries (B18B29E46AC1507087581CFFCF04BE3105EEA1FA694BFDB55D4AFC2938CB9774)
+00:00:02.289 : [hashfs] dlc_michelin.scs: Created and validated, 1468 entries (D1CF28A69472D2BF9A7FBF2C22BAC16F4A700CA29FE84AFFFC4D74CA44B6D632)
+00:00:02.333 : [hashfs] dlc_mo.scs: Created and validated, 3548 entries (87558C9798BD76ED48E38867835A6E3A6A3400F000D2EE27FBA5F9478279982E)
+00:00:02.387 : [hashfs] dlc_mt.scs: Created and validated, 4976 entries (A9CBDB71CFF261C4D9DA3DC854D2E9358E338EDDBA33B09E816F1662FAE53D99)
+00:00:02.412 : [hashfs] dlc_ne.scs: Created and validated, 2891 entries (09BB2D2DA7C6A5489DDC9F087D43BAE0DD1E4B971C8B3BA3FA45E40A2A9A1474)
+00:00:02.436 : [hashfs] dlc_neon.scs: Created and validated, 1440 entries (67433E7553B5651B5CF005B4C2BD8EF8BE07CA52AF6A10D62144BD57EDCE4DB8)
+00:00:02.444 : [hashfs] dlc_nevada.scs: Created and validated, 833 entries (830BE8CBB6EC8AEEC64A5C3CDEBB737B9EB4AA8B77BE9B3766B41C4F3EEC40BA)
+00:00:02.457 : [hashfs] dlc_nm.scs: Created and validated, 1473 entries (CC59ACDA9F5E1D09CED016D5B027B44AF5A69FCC3E6C23C5CC98FDDB88E78FFA)
+00:00:02.485 : [hashfs] dlc_ok.scs: Created and validated, 4507 entries (FD454D94973B1FE4054CC2B7375B09EE9FA6F81E5C9326FC5B61DB4DA30A51FC)
+00:00:02.502 : [hashfs] dlc_or.scs: Created and validated, 1255 entries (743DCEC07DEE1BF646CC56AD98F27ECE5AD61C5C587EBB2E86B1FBCC65EEE31D)
+00:00:02.525 : [hashfs] dlc_oversize.scs: Created and validated, 965 entries (ED3FEAD609B12E32DD44EE314091A30EFD6280F7A8CCF39081E781812EA97458)
+00:00:02.589 : [hashfs] dlc_peterbilt_389.scs: Created and validated, 1526 entries (5758B0D7DB73A6A3BAA0307EC182CC023A49585486A9F1CBB8669D1124E97D17)
+00:00:02.649 : [hashfs] dlc_peterbilt_579.scs: Created and validated, 1490 entries (89C14C41344D141771FAB44DAD3208806C79C6D878D03A5F258E004BDD370C9A)
+00:00:02.667 : [hashfs] dlc_pink_ribbon.scs: Created and validated, 802 entries (D771A4A80479EC32EBCA5FE4EC8A94F84F51FA8393E38714BF08D413DFC009B3)
+00:00:02.677 : [hashfs] dlc_rims.scs: Created and validated, 979 entries (6CD5449DBD2280F57E675D82E09017FE4AEB28892A990DDE7B0D6CA5AEDAED5E)
+00:00:02.696 : [hashfs] dlc_sci_st_wheels.scs: Created and validated, 1446 entries (A577AB23DF7F141A2952E1F656D6D7E88E76A7B9DFE8E5CFBB4BB4E0BD4E511A)
+00:00:02.726 : [hashfs] dlc_space.scs: Created and validated, 1835 entries (E8A3221C6851C3B68C267215135B8A7EB3F3B36FFE6648A5B7289D6F31118BC5)
+00:00:02.764 : [hashfs] dlc_sports.scs: Created and validated, 1386 entries (915282F8CA82DB1A8D0CC3699C7D19F7700B2B43504D5C8ACE727A2FFB9D14E0)
+00:00:02.788 : [hashfs] dlc_steampunk.scs: Created and validated, 1270 entries (FEB7B3ACE45209FE03EE03D4805F95AD75679E7DBB6CBDC83B644EFFCCB8D936)
+00:00:02.848 : [hashfs] dlc_stripes.scs: Created and validated, 3077 entries (1F68D2843D947AEF0B475B15D51EABD2002DE363B605B27E04F0266DE6DFF2A6)
+00:00:02.937 : [hashfs] dlc_toys.scs: Created and validated, 4191 entries (BB604480D2B4DF307ABB8AD21A36857FD031AC996DCC4F8F74202FB3C83C5FDC)
+00:00:02.994 : [hashfs] dlc_tx.scs: Created and validated, 9161 entries (1F64073F41999BF1065528BC27E7D4896A33853BFB176087E2448D681C131935)
+00:00:03.010 : [hashfs] dlc_ut.scs: Created and validated, 1236 entries (DB940C9F3DEA9906742A8AF303DF3EBBDABB5C17E6BAF02DBCE644D0109C7C4B)
+00:00:03.052 : [hashfs] dlc_valentine.scs: Created and validated, 1327 entries (25B6D6656118636C9D91CEF36EBC77C9DEEFB39BF8F48C306131EFB734FDA552)
+00:00:03.076 : [hashfs] dlc_volvo_construction.scs: Created and validated, 834 entries (DF7A62751161DB2C170C48617EB65E20265DEDCF9E5B56C137583BE409079A9B)
+00:00:03.170 : [hashfs] dlc_volvo_vnl.scs: Created and validated, 1573 entries (D61980454C38BE135F2EBA45F690F2E16130526451E7DC631716E78C37DE5A3E)
+00:00:03.232 : [hashfs] dlc_volvo_vnl2018.scs: Created and validated, 2699 entries (B5F2823AA8A1AD9E07A64D5686AAE2B39DC44CA996F6024C95F571D1CD248855)
+00:00:03.257 : [hashfs] dlc_w900_tuning.scs: Created and validated, 4262 entries (D1CEBA51B02B97D94D34DA6FFAA7FFFF55BBCC8CA8C52C1F1A2A20859CFE26A6)
+00:00:03.278 : [hashfs] dlc_wa.scs: Created and validated, 1563 entries (4CCCA55336416A909729C1B35DA4EE0F36482F41A875431426204A0BAED81D62)
+00:00:03.298 : [hashfs] dlc_western.scs: Created and validated, 1235 entries (D6361EA655B3FE255D0611F474550C1455539C688B27D538D5E2A7D7516CA32D)
+00:00:03.386 : [hashfs] dlc_westernstar_49x.scs: Created and validated, 2911 entries (4F54C1A00CAB34FCED8C2B5431B517219FEAAA5FE639E61F0E6300A801BB5DB9)
+00:00:03.483 : [hashfs] dlc_westernstar_5700xe.scs: Created and validated, 1902 entries (551C095C04FF31F9767789CF175F135D6941EEB0FE3356E796A518FE0A416290)
+00:00:03.532 : [hashfs] dlc_westernstar_57x.scs: Created and validated, 2022 entries (F959C9FB45819104E3072E85E2E2AF05B0288E88EE1FCBF3ED56CD66627CF93B)
+00:00:03.555 : [hashfs] dlc_wy.scs: Created and validated, 2652 entries (AD48483AC5A300C91E0F80535B0DB0D2643CE152FC627D73487BCA5D6AC390FB)
+00:00:03.557 : [mod_package_manager] Requesting Steam Workshop content..
+00:00:03.945 : exec /home/config.cfg
+00:00:03.945 : [sys] Failed to execute (/home/config.cfg), the file does not exist.
+00:00:03.996 : [lang] Language autodetection: 409
+00:00:04.096 : Selected language: en_us
+00:00:04.096 : American Truck Simulator init ver.1.56.1.10s (rev. a81dc3043ec9)
+00:00:04.098 : [gfx] Selected rendering device: dx11
+00:00:04.098 : [nvapi] NVAPI not detected. (-2)
+00:00:04.102 : [gfx] AGS not detected. (6)
+00:00:04.160 : [net]  LOG INFO: Started
+00:00:04.184 : [ACHIEVEMENTS] Loaded achievement data with 121 achievements.
+00:00:04.185 : Setting UI reference mode to: 1440x900...
+00:00:04.186 : [dxgi] Detected following adapters:
+00:00:04.189 : [dxgi] 0 - Intel(R) UHD Graphics (32.0.101.6881) [128 MB]
+00:00:04.191 : [dxgi] Using adapter: Intel(R) UHD Graphics (32.0.101.6881) [128 MB]
+00:00:04.192 : [gfx] Using the DXGI display backend
+00:00:04.294 : [dx11] Using SM5X rendering path
+00:00:04.295 : [dxgi] Selected swapchain color mode:
+00:00:04.295 : [disp] srgb (sdr) - sRGB - B8G8R8A8_UNORM_SRGB +native
+00:00:04.325 : [win] new windowed size: 144 1
+00:00:04.326 : Window resize notification received: 144 1
+00:00:04.326 : [dxgi] Resizing backbuffers: 144 1 (flags: 800)
+00:00:04.326 : [dx11] Backbuffer acquired
+00:00:04.326 : [dx11] Backbuffer released
+00:00:04.326 : [dxgi] Resizing backbuffers: 1440 900 (flags: 800)
+00:00:04.327 : [dx11] Backbuffer acquired
+00:00:04.329 : [disp] Adapter 0:  on DXGI backend
+00:00:04.329 : [disp] Display 0 : \\.\DISPLAY1 - CRTC @ (0, 0, 1920, 1200)
+00:00:04.329 : [disp] Detected color modes:
+00:00:04.329 : [disp] srgb (sdr) - sRGB - B8G8R8A8_UNORM_SRGB +native
+00:00:04.329 : [disp] bt709_lim (sdr) - BT.709 Limited - B8G8R8A8_UNORM +native
+00:00:04.329 : [disp] Display MinLum: 0.500000, MaxLum 270.000000, MaxAvgLum: 270.000000
+00:00:04.342 : [gfx] Considered entries:
+00:00:04.342 :   Generic <200MB
+00:00:04.631 : [r_effect] Rescan took 0.3s
+00:00:04.975 : [sound] Available drivers: #1
+00:00:04.975 : [sound] Driver 0 = Speakers (Realtek(R) Audio) (48000 Hz) ({d1b05f3c-593e-ba64-a2c4-f349ec4347bd})
+00:00:05.146 : [sound] Selecting default audio driver (0).
+00:00:05.437 : Game is running on Steamdeck: no, g_steam_steamdeck_mode 0
+00:00:05.441 : [di8] Initializing device '@@keyboard@@' as 'keyboard'
+00:00:05.444 : [di8] Initializing device '@@i_mouse@@' as 'mouse'
+00:00:05.613 : [dx11] Backbuffer released
+00:00:05.616 : [win] new windowed size: 166 52
+00:00:05.616 : Window resize notification received: 166 52
+00:00:05.616 : [dxgi] Resizing backbuffers: 166 52 (flags: 800)
+00:00:05.617 : [dx11] Backbuffer acquired
+00:00:05.617 : [win] new windowed size: 1920 1200
+00:00:05.617 : Window resize notification received: 1920 1200
+00:00:05.617 : [dx11] Backbuffer released
+00:00:05.617 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:00:05.618 : [dx11] Backbuffer acquired
+00:00:05.618 : [dx11] Backbuffer released
+00:00:05.618 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:00:05.619 : [dx11] Backbuffer acquired
+00:00:05.623 : Banlist loading...
+00:00:05.623 : === BAN LIST ===
+00:00:05.623 : ================
+00:00:05.640 : [mod_package_manager] Received list of the steam workshop subscribed mods. (received 0 mods total, 0 loaded, 0 scheduled for download)
+00:00:05.640 : dispatch
+00:00:05.640 : server_cfg
+00:00:05.643 : exit
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ca_visit_cities-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'jobs15comp-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'finish50jobs-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ca_sea_ports-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ca_country-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'unload_difficulty-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_interior-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_truck_driving-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_manual_transmission-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_consecutive-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_pass_conditions-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_stars-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'aca_stars_consecutive-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ar_visit_cities-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ar_cutscenes-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ar_paper-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'ar_hot_springs-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'az_visit_cities-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'az_colorado-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'co_visit_cities-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'co_tunnels-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'co_wind_turbine-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'co_gold_mine-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'co_denver_airport-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'fm_all_cargos-progress'. Disabling stat.
+00:00:05.762 : <ERROR> Unable to retrieve value of stat 'fm_3_perfect-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'hc_allcargos-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ia_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ia_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ia_live_pigs-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'id_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'id_potatoes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'id_snake_river-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'id_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ks_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ks_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ks_engine_wing-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ks_secret_roads-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ks_salt_food-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mo_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mo_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mo_trs_whs-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mo_dynamite-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mt_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mt_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mt_waste-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mt_electric-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'mt_miner-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ne_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ne_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ne_out_car_pln-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ne_agriculture-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'nv_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'nm_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'nm_truckstops-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ok_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ok_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ok_bus_factory-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ok_big_tyres-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'or_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'or_timber_harvest-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'or_landmarks-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'st_all_routes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'st_all_cargos-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'st_mutt_part-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'tx_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'tx_cutscenes-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'tx_markers-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'tx_shipyards_ports-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'tx_farms_auction_houses-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'tx_cotton-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ut_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ut_mines-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ut_salt_lake_companies-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'ut_frac_tank-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'wa_visit_cities-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'wa_tunnels-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'wa_landmarks-progress'. Disabling stat.
+00:00:05.763 : <ERROR> Unable to retrieve value of stat 'wy_visit_cities-progress'. Disabling stat.
+00:00:05.764 : <ERROR> Unable to retrieve value of stat 'wy_cutscenes-progress'. Disabling stat.
+00:00:05.764 : <ERROR> Unable to retrieve value of stat 'wy_train-progress'. Disabling stat.
+00:00:05.764 : <ERROR> Unable to retrieve value of stat 'wy_cattle-progress'. Disabling stat.
+00:00:29.652 : Enforcing 'floor_reflection: false' in '/model/ats_main_menu_garage/garage.pmd' scene - there are no parts to be customized for reflection.
+00:00:30.100 : mm_flush_repeatedly
+00:00:30.110 : [fs] device C:/Program Files/American Truck Simulator/dlc_ar.scs mounted.
+00:00:30.110 : [fs] device C:/Program Files/American Truck Simulator/dlc_arizona.scs mounted.
+00:00:30.110 : [fs] device C:/Program Files/American Truck Simulator/dlc_christmas.scs mounted.
+00:00:30.110 : [fs] device C:/Program Files/American Truck Simulator/dlc_co.scs mounted.
+00:00:30.110 : [fs] device C:/Program Files/American Truck Simulator/dlc_dragon.scs mounted.
+00:00:30.110 : [fs] device C:/Program Files/American Truck Simulator/dlc_farm_machinery.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_forest_harvesting.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_freightliner_cascadia2019.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_freightliner_cascadia2024.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_goodyear.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_halloween.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_heavy_cargo.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_ia.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_id.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_international_9900i.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_international_lonestar.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_international_lt.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_jcb.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_kenworth_t680.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_kenworth_t680_2022.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_kenworth_w900.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_krone_agriculture.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_ks.scs mounted.
+00:00:30.111 : [fs] device C:/Program Files/American Truck Simulator/dlc_lodeking.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_mack_anthem.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_mack_pinnacle.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_michelin.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_mo.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_mt.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_ne.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_neon.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_nevada.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_nm.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_ok.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_or.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_oversize.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_peterbilt_389.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_peterbilt_579.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_pink_ribbon.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_rims.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_sci_st_wheels.scs mounted.
+00:00:30.112 : [fs] device C:/Program Files/American Truck Simulator/dlc_space.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_sports.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_steampunk.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_stripes.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_toys.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_tx.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_ut.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_valentine.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_volvo_construction.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_volvo_vnl.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_volvo_vnl2018.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_w900_tuning.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_wa.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_western.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_westernstar_49x.scs mounted.
+00:00:30.113 : [fs] device C:/Program Files/American Truck Simulator/dlc_westernstar_5700xe.scs mounted.
+00:00:30.114 : [fs] device C:/Program Files/American Truck Simulator/dlc_westernstar_57x.scs mounted.
+00:00:30.114 : [fs] device C:/Program Files/American Truck Simulator/dlc_wy.scs mounted.
+00:00:30.115 : [SAVE MANAGER] Creating backup of local profiles inside '/home/profiles(1.56.1.10s).bak'
+00:00:30.115 : [SAVE MANAGER] Local profiles backup complete
+00:00:30.115 : [SAVE MANAGER] Creating backup of steam profiles inside '/home/steam_profiles(1.56.1.10s).bak'
+00:00:30.115 : [SAVE MANAGER] Steam profiles backup complete
+00:00:30.116 : [SAVE MANAGER] Profiles backup complete
+00:00:31.111 : mm_flush_repeatedly
+00:01:04.964 : mm_flush_repeatedly
+00:01:05.446 : [mods] Active 0 mods (local: 0, workshop: 0)
+00:01:11.456 : uset s_cbeffects_mute "0"
+00:01:11.456 : uset s_voiceover_mute "0"
+00:01:11.456 : uset s_intro_music_mute "0"
+00:01:11.456 : uset s_ui_music_mute "0"
+00:01:11.456 : uset s_ui_mute "0"
+00:01:11.456 : uset s_navigation_mute "0"
+00:01:11.456 : uset s_music_mute "0"
+00:01:11.456 : uset s_radio_mute "0"
+00:01:11.456 : uset s_interior_mute "0"
+00:01:11.456 : uset s_ambient_mute "0"
+00:01:11.456 : uset s_world_mute "0"
+00:01:11.456 : uset s_traffic_mute "0"
+00:01:11.456 : uset s_trailer_mute "0"
+00:01:11.456 : uset s_truck_noise_mute "0"
+00:01:11.456 : uset s_truck_effects_mute "0"
+00:01:11.456 : uset s_truck_turbo_mute "0"
+00:01:11.456 : uset s_truck_exhaust_mute "0"
+00:01:11.456 : uset s_truck_engine_mute "0"
+00:01:11.456 : uset s_master_mute "0"
+00:01:11.456 : uset s_cbeffects_volume "0.5"
+00:01:11.456 : uset s_voiceover_volume "0.5"
+00:01:11.456 : uset s_intro_music_volume "0.5"
+00:01:11.457 : uset s_ui_music_volume "0.5"
+00:01:11.457 : uset s_ui_volume "0.5"
+00:01:11.457 : uset s_navigation_volume "0.5"
+00:01:11.457 : uset s_music_volume "0.5"
+00:01:11.457 : uset s_radio_volume "0.5"
+00:01:11.457 : uset s_interior_volume "0.5"
+00:01:11.457 : uset s_ambient_volume "0.5"
+00:01:11.457 : uset s_world_volume "0.5"
+00:01:11.457 : uset s_traffic_volume "0.5"
+00:01:11.457 : uset s_trailer_volume "0.5"
+00:01:11.457 : uset s_truck_noise_volume "0.5"
+00:01:11.457 : uset s_truck_effects_volume "0.5"
+00:01:11.457 : uset s_truck_turbo_volume "0.5"
+00:01:11.457 : uset s_truck_exhaust_volume "0.5"
+00:01:11.457 : uset s_truck_engine_volume "0.5"
+00:01:11.457 : uset s_master_volume "0.75"
+00:01:11.457 : uset r_interior "1"
+00:01:11.457 : uset r_steering_wheel "1"
+00:01:11.457 : uset g_eye_preset_5 ""
+00:01:11.457 : uset g_eye_preset_4 ""
+00:01:11.457 : uset g_eye_preset_3 ""
+00:01:11.457 : uset g_eye_preset_2 ""
+00:01:11.457 : uset g_eye_preset_1 ""
+00:01:11.457 : uset g_eye_enable "0"
+00:01:11.457 : uset g_cam_interior_zoom "0"
+00:01:11.457 : uset g_cam_window_block "0.0"
+00:01:11.457 : uset g_toy_physics "1"
+00:01:11.457 : uset g_cam_auto_move_interior_mult "1.6"
+00:01:11.457 : uset g_cam_auto_move_speed "0.0"
+00:01:11.457 : uset g_cam_auto_center_delay "0.0"
+00:01:11.457 : uset g_cam_steering_reverse "1"
+00:01:11.457 : uset g_cam_steering_value "1.0"
+00:01:11.457 : uset g_cam_steering "0"
+00:01:11.457 : uset g_pedal_clutch_range "1.0"
+00:01:11.457 : uset g_brake_intensity "1.0"
+00:01:11.457 : uset g_steer_anim_range "900"
+00:01:11.457 : uset g_steer_autocenter "1"
+00:01:11.457 : uset g_clutch_brake "0.0"
+00:01:11.457 : uset g_hshifter_synchronized "1"
+00:01:11.457 : uset g_hshifter_split "3"
+00:01:11.457 : uset g_hshifter_layout_shifting "1"
+00:01:11.457 : uset g_hshifter_layout "splitter"
+00:01:11.457 : uset g_trans "0"
+00:01:11.457 : uset g_baked_vehicle "1"
+00:01:11.457 : uset g_force_economy_reset "0"
+00:01:11.457 : uset g_input_configured "0"
+00:01:11.457 : uset s_reverb_world "1"
+00:01:11.457 : uset s_reverb_cabin "1"
+00:01:11.457 : uset s_noise_aero "1"
+00:01:11.458 : uset s_noise_windows "1"
+00:01:11.458 : uset s_rumble_enabled "1"
+00:01:11.458 : uset s_reverse_enabled "1"
+00:01:11.458 : uset s_cb_radio_beep_type "roger01"
+00:01:11.458 : uset s_cb_radio_beep_own "0"
+00:01:11.458 : uset s_cb_radio_beep_enabled "1"
+00:01:11.458 : uset s_cb_radio_noise_enabled "1"
+00:01:11.458 : uset g_mp_name_tags "1"
+00:01:11.458 : uset g_chat_fade_out_timer "5"
+00:01:11.458 : uset g_chat_partial_fade_out "0"
+00:01:11.458 : uset g_chat_on_navigation "1"
+00:01:11.458 : uset g_chat_activate "1"
+00:01:11.458 : uset g_chat_close_automatic "0"
+00:01:11.458 : uset g_disable_beacons "0"
+00:01:11.458 : uset g_show_game_blockers "1"
+00:01:11.458 : uset g_show_game_elements "1"
+00:01:11.458 : uset g_hmd_no_3d_background "0"
+00:01:11.458 : uset g_hmd_no_special_menu "0"
+00:01:11.458 : uset g_hmd_reduced_cabin_movement "1"
+00:01:11.458 : uset g_hmd_no_artifical_movement "0"
+00:01:11.458 : uset g_eye_pause_gaze "3000"
+00:01:11.458 : uset g_eye_pause "0"
+00:01:11.458 : uset g_cam_blinker "0"
+00:01:11.458 : uset g_camera_horizon_lock "0.5"
+00:01:11.458 : uset g_cam_physics_value "1.0"
+00:01:11.458 : uset g_cam_physics "1"
+00:01:11.458 : uset g_blind_spot "1"
+00:01:11.458 : uset g_lane_assistant "0"
+00:01:11.458 : uset g_emergency_brake_mode "1"
+00:01:11.458 : uset g_emergency_brake "0"
+00:01:11.458 : uset g_acc "0.0"
+00:01:11.458 : uset g_auto_diff_lock "0"
+00:01:11.458 : uset g_automatic_high_beams "0"
+00:01:11.458 : uset g_automatic_headlights "0"
+00:01:11.458 : uset g_blinker_auto_off "1"
+00:01:11.458 : uset g_cruise_control_smart "5.0"
+00:01:11.458 : uset g_cruise_control_grid "5.0"
+00:01:11.458 : uset g_adaptive_shift "0.0"
+00:01:11.458 : uset g_fuel_simulation "0"
+00:01:11.458 : uset g_hardcore_simulation "0"
+00:01:11.458 : uset g_reg_setting "reg_setting.usa"
+00:01:11.458 : uset g_brake_light_all "0"
+00:01:11.458 : uset g_use_speed_limiter "0"
+00:01:11.458 : uset g_hud_speed_warning "0"
+00:01:11.458 : uset g_hud_speed_limit "1"
+00:01:11.459 : uset g_axle_drop_auto "1"
+00:01:11.459 : uset g_engine_start_auto "1"
+00:01:11.459 : uset g_motor_brake_auto "0"
+00:01:11.459 : uset g_retarder_auto "0"
+00:01:11.459 : uset g_cabin_suspension_stiffness "1.0"
+00:01:11.459 : uset g_suspension_stiffness "1.0"
+00:01:11.459 : uset g_trailer_stability "0.5"
+00:01:11.459 : uset g_driveshaft_torque "0.0"
+00:01:11.459 : uset g_truck_stability "0.5"
+00:01:11.459 : uset g_mpg "0"
+00:01:11.459 : uset g_gallon "1"
+00:01:11.459 : uset g_psi "1"
+00:01:11.459 : uset g_fahrenheit "1"
+00:01:11.459 : uset g_pounds "lb_only"
+00:01:11.459 : uset g_mph "1"
+00:01:11.459 : uset g_road_events "1.0"
+00:01:11.459 : uset g_detours "1.0"
+00:01:11.459 : uset g_online_billboards "1"
+00:01:11.459 : uset g_name_localization_secondary "0"
+00:01:11.459 : uset g_name_localization "1"
+00:01:11.459 : uset g_lang_set "1"
+00:01:11.459 : uset g_lang "en_us"
+00:01:11.459 : uset g_cutscenes "1"
+00:01:11.459 : uset g_phys_mirrors "0"
+00:01:11.459 : uset g_world_map_zoom "0"
+00:01:11.459 : uset g_cargo_load_require_park_brake "0"
+00:01:11.459 : uset g_cargo_load_require_engine_off "1"
+00:01:11.459 : uset g_relocate_truck_and_driver_tog "1"
+00:01:11.459 : uset g_desktop_tour "0"
+00:01:11.459 : uset g_event_desktop_bcg_change "0"
+00:01:11.459 : uset g_event_desktop_bcg_restore "config"
+00:01:11.459 : uset g_last_event_desktop_bcg_change "0"
+00:01:11.459 : uset g_show_always_wotr_event "0"
+00:01:11.459 : uset g_last_wotr_event_start "0"
+00:01:11.459 : uset g_multiplayer_backup_index "-1"
+00:01:11.459 : uset g_autoload_ignore_autosave "0"
+00:01:11.459 : uset g_start_in_truck "0"
+00:01:11.459 : uset g_park_brake_init "0"
+00:01:11.459 : uset g_trailer_advanced_coupling "0"
+00:01:11.459 : uset g_parking_difficulty "0"
+00:01:11.459 : uset g_simple_parking_doubles "1"
+00:01:11.459 : uset g_speed_warning "0"
+00:01:11.459 : uset g_voice_navigation_pack ""
+00:01:11.459 : uset g_voice_navigation "0"
+00:01:11.459 : uset g_job_distance "1.0"
+00:01:11.459 : uset g_job_distance_limit "-1.0"
+00:01:11.459 : uset g_income_factor "1.0"
+00:01:11.459 : uset g_currency "0"
+00:01:11.459 : uset g_bad_weather_factor "0.07"
+00:01:11.459 : uset g_truck_analysis_fold "0"
+00:01:11.459 : uset g_desktop_rnd "0"
+00:01:11.460 : uset g_desktop_bcg "config"
+00:01:11.460 : uset g_ui_map_align "1"
+00:01:11.460 : uset g_gps_routing_mode "0"
+00:01:11.460 : uset g_gps_navigation "3"
+00:01:11.460 : uset g_heavy_cargo_popup "1"
+00:01:11.460 : uset g_mirrors "1"
+00:01:11.460 : uset g_adviser_eta "1"
+00:01:11.460 : uset g_adviser_running_message "1"
+00:01:11.460 : uset g_adviser_auto_parking "1"
+00:01:11.460 : uset g_adviser_keep_hidden "0"
+00:01:11.460 : uset g_adviser "1"
+00:01:11.460 : uset g_desktop_tutorial "1"
+00:01:11.460 : uset g_tutorial "1"
+00:01:11.460 : uset g_fatigue "1"
+00:01:11.460 : uset g_time_zones "0"
+00:01:11.460 : uset g_police "1"
+00:01:11.460 : uset g_subtitles "0"
+00:01:11.460 : uset g_clock_24 "0"
+00:01:11.473 : [GET FILES] File /home/steam_profiles/53554E494C/controls.sii does not exist.
+00:01:11.473 : [GET FILES] File /home/steam_profiles/53554E494C/ffb_lut.sii does not exist.
+00:01:11.482 : [GET FILES] File /steam/profiles/53554E494C/quick_replies.sii does not exist.
+00:01:11.489 : Set profile finished: 'SUNIL'
+00:01:11.489 : Profile type: PC_steam_cloud
+00:01:50.348 : [win] new windowed size: 1920 1200
+00:01:50.348 : Window resize notification received: 1920 1200
+00:01:50.348 : [dx11] Backbuffer released
+00:01:50.348 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:01:50.349 : [dx11] Backbuffer acquired
+00:03:39.369 : [win] new windowed size: 1920 1200
+00:03:39.369 : Window resize notification received: 1920 1200
+00:03:39.369 : [dx11] Backbuffer released
+00:03:39.369 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:03:39.370 : [dx11] Backbuffer acquired
+00:07:47.781 : [win] new windowed size: 1920 1200
+00:07:47.781 : Window resize notification received: 1920 1200
+00:07:47.781 : [dx11] Backbuffer released
+00:07:47.781 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:07:47.783 : [dx11] Backbuffer acquired
+00:08:08.453 : [net] LINK ERRO: Access denied.
+00:08:26.912 : [net] LINK ERRO: Access denied.
+00:08:57.232 : [net] LINK ERRO: Access denied.
+00:09:34.001 : [win] new windowed size: 1920 1200
+00:09:34.001 : Window resize notification received: 1920 1200
+00:09:34.001 : [dx11] Backbuffer released
+00:09:34.001 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:09:34.003 : [dx11] Backbuffer acquired
+00:09:40.066 : mm_flush_repeatedly
+00:09:40.582 : [mods] Active 0 mods (local: 0, workshop: 0)
+00:09:42.266 : mm_flush_repeatedly
+00:09:42.304 : Requested profile is already current profile.
+00:09:42.322 : New profile selected: 'SUNIL'
+00:10:05.846 : [win] new windowed size: 1920 1200
+00:10:05.847 : Window resize notification received: 1920 1200
+00:10:05.847 : [dx11] Backbuffer released
+00:10:05.847 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:10:05.848 : [dx11] Backbuffer acquired
+00:10:14.514 : [mods] Active 0 mods (local: 0, workshop: 0)
+00:10:14.556 : [ALL SAVE SLOTS INFO] No save folder found.
+00:10:15.061 : [inp] Device change detected
+00:10:15.515 : [inp] Initial evaluation
+00:10:15.515 : [inp] Classifying devices
+00:10:15.516 : [inp] Applying input.clutch.default
+00:10:15.516 : [inp] Applying input.look.default
+00:10:15.516 : [inp] Applying input.gearbox.updown.default
+00:10:15.516 : [inp] Applying input.gearbox.drive.default
+00:10:15.517 : [inp] Applying input.gearbox.hshifter.default
+00:10:15.517 : [inp] Applying input.gearbox.hshifter.switch.default
+00:10:15.517 : [inp] No steering axis found, fallback selection
+00:10:15.517 : [inp] Trying to find a valid combination
+00:10:15.517 : [inp] No combination found.
+00:10:15.518 : [inp] Applying input.steer.default
+00:10:15.518 : [inp] Applying input.pedals.default
+00:10:15.518 : [inp] Applying input.clutch.default
+00:10:15.518 : [inp] Applying input.look.default
+00:10:15.518 : [inp] Applying input.gearbox.updown.default
+00:10:15.519 : [inp] Applying input.gearbox.drive.default
+00:10:15.519 : [inp] Applying input.gearbox.hshifter.default
+00:10:15.519 : [inp] Applying input.gearbox.hshifter.switch.default
+00:10:17.998 : [inp] Looking for new devices
+00:10:21.030 : [inp] Looking for new devices
+00:10:24.065 : [inp] Looking for new devices
+00:10:27.098 : [inp] Looking for new devices
+00:10:30.131 : [inp] Looking for new devices
+00:10:33.165 : [inp] Looking for new devices
+00:10:33.797 : Wizard skipped.
+00:10:34.228 : game
+00:10:34.260 : [ALL SAVE SLOTS INFO] No save folder found.
+00:10:34.874 : <WARNING> Missing default icon for cargo 'battery'.
+00:10:34.874 : <WARNING> Missing default icon for cargo 'com_tractor'.
+00:10:34.874 : <WARNING> Missing default icon for cargo 'cool_tower'.
+00:10:34.874 : <WARNING> Missing default icon for cargo 'corn_head'.
+00:10:34.874 : <WARNING> Missing default icon for cargo 'live_sheep'.
+00:10:34.875 : <WARNING> Missing default icon for cargo 'truck_muni'.
+00:10:34.875 : <WARNING> Missing default icon for cargo 'truck_work'.
+00:10:34.875 : <WARNING> Missing default icon for cargo 'wire_rod'.
+00:10:34.879 : <WARNING> Missing default icon for cargo 'halloween_1'.
+00:10:34.879 : <WARNING> Missing default icon for cargo 'halloween_2a'.
+00:10:34.879 : <WARNING> Missing default icon for cargo 'halloween_2b'.
+00:10:34.879 : <WARNING> Missing default icon for cargo 'halloween_2c'.
+00:10:34.939 : Collecting Vehicle definitions...
+00:10:34.955 : Loaded traffic trailers of type 'truck_semi': 33
+00:10:34.958 : Loaded traffic trailers of type 'truck_long': 5
+00:10:34.961 : Loaded traffic trailers of type 'train_cargo': 21
+00:10:34.965 : Loaded traffic trailers of type 'car': 12
+00:10:34.966 : Loaded traffic trailers of type 'bus': 0
+00:10:34.978 : Loaded traffic trailers of type 'truck': 102
+00:10:34.981 : Loaded traffic trailers of type 'tram': 27
+00:10:34.984 : Loaded traffic trailers of type 'train': 18
+00:10:34.989 : Loaded traffic trailers of type 'special': 16
+00:10:34.993 : Loaded traffic vehicles of type 'car': 41
+00:10:34.997 : Loaded traffic vehicles of type 'car_custom': 36
+00:10:35.001 : Loaded traffic vehicles of type 'truck': 33
+00:10:35.004 : Loaded traffic vehicles of type 'truck_light': 31
+00:10:35.007 : Loaded traffic vehicles of type 'truck_medium': 7
+00:10:35.009 : Loaded traffic vehicles of type 'truck_heavy': 7
+00:10:35.011 : Loaded traffic vehicles of type 'truck_long': 11
+00:10:35.015 : Loaded traffic vehicles of type 'truck_custom': 36
+00:10:35.017 : Loaded traffic vehicles of type 'bus': 8
+00:10:35.018 : Loaded traffic vehicles of type 'bus_custom': 6
+00:10:35.020 : Loaded traffic vehicles of type 'tram': 11
+00:10:35.021 : Loaded traffic vehicles of type 'train': 5
+00:10:35.022 : Loaded traffic vehicles of type 'train_wire': 1
+00:10:35.023 : Loaded traffic vehicles of type 'train_custom': 1
+00:10:35.027 : Loaded traffic vehicles of type 'police': 38
+00:10:35.029 : Loaded traffic vehicles of type 'fire': 17
+00:10:35.031 : Loaded traffic vehicles of type 'medical': 19
+00:10:35.034 : Loaded traffic vehicles of type 'escort_front': 24
+00:10:35.035 : Loaded traffic vehicles of type 'escort_back': 2
+00:10:35.036 : Loaded traffic vehicles of type 'special': 4
+00:10:35.036 : Loaded addon hookups: 106
+00:10:35.036 : Linking cities with countries...
+00:10:35.045 : <WARNING> [country_data] No speed limits defined for country 'halloween'.
+00:10:35.046 : Collecting prefab descriptors...
+00:10:35.087 : Loading prefab descriptors...
+00:10:35.137 : Loading ferry connections...
+00:10:35.137 : Loading cargo trailer assignment...
+00:10:35.172 : Loading company cargo assignment...
+00:10:35.618 : <ERROR> [fs] Failed to open file '/map/scenes/prefab/or_steel_mill.sbd' in the read_only mode.
+00:10:35.619 : <ERROR> [cutscene_data] Error loading cutscene objects from '/map/scenes/prefab/or_steel_mill.sbd' (or_st_ml)
+00:10:35.748 : [physx] @0: Starting server.
+00:10:35.748 : [physx] @0: Creating reporter.
+00:10:35.748 : [physx] @0: Created foundation version 1.0.0.
+00:10:35.748 : [physx] @0: Created physics version 3.4.3.
+00:10:35.748 : [physx] @0: Initialized extensions.
+00:10:35.749 : [physx] @0: Created CPU dispatcher with 2 threads and logical CPU affinities:
+00:10:35.749 : [physx] @0: CPU          0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+00:10:35.749 : [physx] @0: thread   0   *   *   *   *   *   *   *   *   *   *   *   *   *   *   *   *
+00:10:35.749 : [physx] @0: thread   1   *   *   *   *   *   *   *   *   *   *   *   *   *   *   *   *
+00:10:35.749 : [physx] @0: Created convex cooking.
+00:10:35.749 : [physx] @0: Created fast triangle cooking.
+00:10:35.749 : [physx] @0: Created optimal triangle cooking.
+00:10:35.750 : [physx] @0: Creating simulation filter.
+00:10:35.750 : [bullet] Starting server
+00:10:35.750 : [physx] @0: Creating debug draw.
+00:10:35.767 : [GET FILES] File /steam/profiles/53554E494C/album/landmarks.sii does not exist.
+00:10:35.768 : [ALL SAVE SLOTS INFO] No save folder found.
+00:10:35.785 : No saves found. Game state will be restored from the initial save.
+00:10:35.829 : Map '/map/usa.mbd' loading started ....
+00:10:35.908 : <WARNING> Excessive sector boundary detected! (sec-0027+0002, [4772, 9669])
+00:10:35.953 : <WARNING> Unable to find 'city.rockford' for 'City' 0x5AD6880285A60001
+00:10:35.953 : <WARNING> Unable to find 'city.moline' for 'City' 0x5CFDE87DCA8B0E0D
+00:10:35.954 : <WARNING> Unable to find 'city.rockford' for 'City' 0x5A78B141CCA60000
+00:10:35.991 : <WARNING> Unable to find 'city.quincy' for 'City' 0x56CD0FB83F140219
+00:10:35.991 : <WARNING> Unable to find 'city.quincy' for 'City' 0x56CD2EAD84140000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x5348961E36A60001
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x5348982BBEA60000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x53489859BAA60000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x534899E094A60000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x53B5B905C8260000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x53B5BAB066A60000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x56DE2E50BB260000
+00:10:35.994 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x59684E825A260000
+00:10:35.999 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x534898B0E4260000
+00:10:35.999 : <WARNING> Unable to find 'city.east_st_loui' for 'City' 0x59E5949FAF260001
+00:10:36.001 : <WARNING> Unable to find 'city.marion' for 'City' 0x5AEBCBA016C10000
+00:10:36.001 : <WARNING> Unable to find 'city.marion' for 'City' 0x5AEC4679DCC10000
+00:10:36.001 : <WARNING> Unable to find 'city.marion' for 'City' 0x5AEC46F103410000
+00:10:37.516 : <ERROR> [traffic_area] Traffic area with uid 0x594B4877A9300001 has no valid attributes set!
+00:10:37.519 : <ERROR> [traffic_area] Traffic area with uid 0x5BFF55FACAC10000 has no valid attributes set!
+00:10:37.519 : <ERROR> [traffic_area] Traffic area with uid 0x5BFF57844F410000 has no valid attributes set!
+00:10:37.634 : Map base sectors successfully loaded.
+00:10:37.635 : Loading external map sectors from: /map/halloween_ats
+00:10:37.646 : Map loaded
+00:10:37.773 : Loading game state from initial save
+00:10:37.775 : Route data generation started.
+00:10:38.015 : <ERROR> [route_data_u::compute_nav_nodes] Cannot find checkpoint navigation node for trajectory node 0x5BBB121A8AA70018, route 'bur_iow1'
+00:10:38.458 : Route data generation finished.
+00:10:38.461 : <ERROR> Company item without company assignment! (27770.8;16;-18190.7)
+00:10:38.462 : <ERROR> Company item without company assignment! (26438.6;21.0781;-954.551)
+00:10:38.462 : <ERROR> Company item without company assignment! (27954.8;15;-19465.1)
+00:10:38.463 : <ERROR> More companies without company assignment (set g_developer to 2 to reveal all).
+00:10:38.468 : Economy reset - company mismatch
+00:10:38.524 : Road network navigation caching started.
+00:10:50.998 : Generate navigation data takes 12247 ms.
+00:10:51.497 : Current profile saved.
+00:10:51.551 : [used_vehicles] 17 used truck offers have been generated (17 offers valid)
+00:10:51.747 : Garage update started.
+00:10:51.868 : Garage update finished.
+00:10:52.008 : Game save completed
+00:10:52.010 : Current profile saved.
+00:11:13.489 : [STATS] Calling set stat (co_visit_cities-progress, 1)
+00:11:13.637 : Game save completed
+00:11:22.944 : [used_vehicles] 13 used truck offers have been generated (13 offers valid)
+00:11:22.953 : First job selected from: bit_rd_svc.alamosa to hms_con_svc.alamosa
+00:11:23.276 : [actor] Initialized at [-44174.5;100.8;6214.4]
+00:11:23.328 : Game save completed
+00:11:23.726 : Game save completed
+00:11:27.717 : Incompatible save game loaded.
+00:11:27.733 : [trigger] Handled action ([custom] command: 'ui_create' params: 'ui' '/ui/cutscene_msg.sii' )
+00:11:28.251 : [trigger] Handled action ([custom] command: 'ui_value' params: 'ui' '| 0 | <color value=@@clr_white@@>@@intro_1@@  | 5 | @@intro_2@@  | 6 | @@intro_3@@  |)
+00:11:28.252 : [trigger] Handled action ([custom] command: 'music' params: '/sound/music/cutscene.soundref' 0.5 )
+00:11:29.759 : [trigger] Handled action ([custom] command: 'ui_show' params: 'ui' )
+00:11:33.667 : [trigger] Reset action ([custom] command: 'music' params: '/sound/music/cutscene.soundref' 0.5 )
+00:11:33.667 : [trigger] Reset action ([custom] command: 'ui_create' params: 'ui' '/ui/cutscene_msg.sii' )
+00:11:54.702 : Nothing to activate
+00:11:54.718 : Nothing to activate
+00:11:54.735 : Nothing to activate
+00:11:54.753 : Nothing to activate
+00:11:54.774 : Nothing to activate
+00:11:55.068 : Nothing to activate
+00:11:55.083 : Nothing to activate
+00:11:55.105 : Nothing to activate
+00:11:55.123 : Nothing to activate
+00:11:55.143 : Nothing to activate
+00:11:55.336 : Nothing to activate
+00:11:55.352 : Nothing to activate
+00:11:55.367 : Nothing to activate
+00:11:55.382 : Nothing to activate
+00:11:55.401 : Nothing to activate
+00:11:55.535 : Nothing to activate
+00:11:55.552 : Nothing to activate
+00:11:55.572 : Nothing to activate
+00:11:55.592 : Nothing to activate
+00:11:55.609 : Nothing to activate
+00:12:15.168 : Nothing to activate
+00:12:15.189 : Nothing to activate
+00:12:15.202 : Nothing to activate
+00:12:15.219 : Nothing to activate
+00:12:15.236 : Nothing to activate
+00:13:35.844 : Nothing to activate
+00:13:35.860 : Nothing to activate
+00:13:35.879 : Nothing to activate
+00:13:35.896 : Nothing to activate
+00:13:35.912 : Nothing to activate
+00:13:35.929 : Nothing to activate
+00:13:38.277 : Nothing to activate
+00:13:38.295 : Nothing to activate
+00:13:38.312 : Nothing to activate
+00:13:38.328 : Nothing to activate
+00:13:38.344 : Nothing to activate
+00:13:38.361 : Nothing to activate
+00:13:38.382 : Nothing to activate
+00:13:38.794 : Nothing to activate
+00:13:38.810 : Nothing to activate
+00:13:38.826 : Nothing to activate
+00:13:38.841 : Nothing to activate
+00:13:38.858 : Nothing to activate
+00:13:38.875 : Nothing to activate
+00:14:16.730 : pause
+00:14:19.392 : pause
+00:14:25.510 : Nothing to activate
+00:14:25.527 : Nothing to activate
+00:14:25.547 : Nothing to activate
+00:14:25.562 : Nothing to activate
+00:14:26.718 : pause
+00:14:33.492 : pause
+00:16:02.198 : pause
+00:16:28.260 : pause
+00:17:10.277 : Game save completed
+00:18:08.844 : [ai_task_revive] Created new isolated item for actor ID 8
+00:18:12.765 : <WARNING> Ignoring obsolete attribute 'shuffle_animations' of unit '_nameless.cinematic.camera' (of type 'cinematic_camera').
+00:18:12.797 : Current profile saved.
+00:18:54.467 : g_mode 1920 1200 0 1
+00:18:54.497 : [dx11] Backbuffer released
+00:18:54.500 : [dxgi] Resizing backbuffers: 1920 1200 (flags: 800)
+00:18:54.502 : [dx11] Backbuffer acquired
+00:21:03.126 : pause
+00:21:31.003 : pause
+00:24:21.856 : Game save completed
+00:25:31.794 : <ERROR> Unable to find 'model.az_re_1k000' for 'Model' 0x5DED85EFBE800001
+00:26:42.261 : <WARNING> Ignoring obsolete attribute 'shuffle_animations' of unit '_nameless.cinematic.camera' (of type 'cinematic_camera').
+00:26:42.296 : Current profile saved.
+00:26:50.083 : quit
+00:26:50.134 : Game save completed
+00:26:50.326 : [physx] @43776: Destroying debug draw.
+00:26:50.327 : [physx] @0: Stopping server.
+00:26:50.327 : [physx] @0: Destroying simulation filter.
+00:26:50.327 : [physx] @0: Destroying optimal triangle cooking.
+00:26:50.327 : [physx] @0: Destroying fast triangle cooking.
+00:26:50.327 : [physx] @0: Destroying convex cooking.
+00:26:50.327 : [physx] @0: Destroying CPU dispatcher.
+00:26:50.327 : [physx] @0: Deinitializing extensions.
+00:26:50.327 : [physx] @0: Destroying physics.
+00:26:50.329 : [physx] @0: Destroying foundation.
+00:26:50.329 : [physx] @0: Destroying reporter.
+00:26:50.329 : [bullet] Stopping server
+00:26:50.371 : [sound] Sound library - shutdown.
+00:26:50.371 : [sound] Sound system - shutdown.
+00:26:50.736 : [sound] FMOD libraries released.
+00:26:50.876 : [net]  LOG INFO: Stopped
+00:26:50.888 : [hashfs] dlc_wy.scs: Unmounted.
+00:26:50.888 : [hashfs] dlc_westernstar_57x.scs: Unmounted.
+00:26:50.889 : [hashfs] dlc_westernstar_5700xe.scs: Unmounted.
+00:26:50.889 : [hashfs] dlc_westernstar_49x.scs: Unmounted.
+00:26:50.889 : [hashfs] dlc_western.scs: Unmounted.
+00:26:50.889 : [hashfs] dlc_wa.scs: Unmounted.
+00:26:50.889 : [hashfs] dlc_w900_tuning.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_volvo_vnl2018.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_volvo_vnl.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_volvo_construction.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_valentine.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_ut.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_tx.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_toys.scs: Unmounted.
+00:26:50.890 : [hashfs] dlc_stripes.scs: Unmounted.
+00:26:50.891 : [hashfs] dlc_steampunk.scs: Unmounted.
+00:26:50.891 : [hashfs] dlc_sports.scs: Unmounted.
+00:26:50.891 : [hashfs] dlc_space.scs: Unmounted.
+00:26:50.892 : [hashfs] dlc_sci_st_wheels.scs: Unmounted.
+00:26:50.892 : [hashfs] dlc_rims.scs: Unmounted.
+00:26:50.892 : [hashfs] dlc_pink_ribbon.scs: Unmounted.
+00:26:50.892 : [hashfs] dlc_peterbilt_579.scs: Unmounted.
+00:26:50.892 : [hashfs] dlc_peterbilt_389.scs: Unmounted.
+00:26:50.893 : [hashfs] dlc_oversize.scs: Unmounted.
+00:26:50.893 : [hashfs] dlc_or.scs: Unmounted.
+00:26:50.893 : [hashfs] dlc_ok.scs: Unmounted.
+00:26:50.893 : [hashfs] dlc_nm.scs: Unmounted.
+00:26:50.893 : [hashfs] dlc_nevada.scs: Unmounted.
+00:26:50.893 : [hashfs] dlc_neon.scs: Unmounted.
+00:26:50.894 : [hashfs] dlc_ne.scs: Unmounted.
+00:26:50.894 : [hashfs] dlc_mt.scs: Unmounted.
+00:26:50.894 : [hashfs] dlc_mo.scs: Unmounted.
+00:26:50.894 : [hashfs] dlc_michelin.scs: Unmounted.
+00:26:50.894 : [hashfs] dlc_mack_pinnacle.scs: Unmounted.
+00:26:50.894 : [hashfs] dlc_mack_anthem.scs: Unmounted.
+00:26:50.895 : [hashfs] dlc_lodeking.scs: Unmounted.
+00:26:50.895 : [hashfs] dlc_ks.scs: Unmounted.
+00:26:50.895 : [hashfs] dlc_krone_agriculture.scs: Unmounted.
+00:26:50.895 : [hashfs] dlc_kenworth_w900.scs: Unmounted.
+00:26:50.895 : [hashfs] dlc_kenworth_t680_2022.scs: Unmounted.
+00:26:50.896 : [hashfs] dlc_kenworth_t680.scs: Unmounted.
+00:26:50.896 : [hashfs] dlc_jcb.scs: Unmounted.
+00:26:50.896 : [hashfs] dlc_international_lt.scs: Unmounted.
+00:26:50.896 : [hashfs] dlc_international_lonestar.scs: Unmounted.
+00:26:50.897 : [hashfs] dlc_international_9900i.scs: Unmounted.
+00:26:50.897 : [hashfs] dlc_id.scs: Unmounted.
+00:26:50.897 : [hashfs] dlc_ia.scs: Unmounted.
+00:26:50.897 : [hashfs] dlc_heavy_cargo.scs: Unmounted.
+00:26:50.897 : [hashfs] dlc_halloween.scs: Unmounted.
+00:26:50.897 : [hashfs] dlc_goodyear.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_freightliner_cascadia2024.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_freightliner_cascadia2019.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_forest_harvesting.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_farm_machinery.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_dragon.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_co.scs: Unmounted.
+00:26:50.898 : [hashfs] dlc_christmas.scs: Unmounted.
+00:26:50.899 : [hashfs] dlc_arizona.scs: Unmounted.
+00:26:50.899 : [hashfs] dlc_ar.scs: Unmounted.
+00:26:50.972 : [dx11] Backbuffer released
+00:26:51.780 : [hashfs] base_cfg.scs: Unmounted.
+00:26:51.780 : [hashfs] locale.scs: Unmounted.
+00:26:51.782 : [hashfs] core.scs: Unmounted.
+00:26:51.783 : [hashfs] def.scs: Unmounted.
+00:26:51.787 : [hashfs] base_share.scs: Unmounted.
+00:26:51.790 : [hashfs] base_vehicle.scs: Unmounted.
+00:26:51.793 : [hashfs] base_map.scs: Unmounted.
+00:26:51.796 : [hashfs] base.scs: Unmounted.
+00:26:51.798 : [hashfs] effect.scs: Unmounted.
+00:26:56.335 : [sys] Process manager shutdown.
