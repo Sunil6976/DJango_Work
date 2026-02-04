@@ -6,3 +6,4 @@ class Student(models.Model):
     age=models.CharField(max_length=10)
     email=models.CharField(max_length=10)
     city = models.CharField(max_length=10)
+    image=models.ImageField(upload_to='media',null=True)

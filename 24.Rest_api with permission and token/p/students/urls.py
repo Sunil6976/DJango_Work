@@ -1,6 +1,7 @@
 from django.urls import path
 from students.views import *
 
+
 urlpatterns=[
     #for streame
     path('streame',view_streame,name='view'),
@@ -19,3 +20,6 @@ urlpatterns=[
     path('studentbyid/<sid>',StudentUpdateApi.as_view()),
     path('studentupdate/<cid>/<sid>',update_student,name='update')
 ]
+
+
+

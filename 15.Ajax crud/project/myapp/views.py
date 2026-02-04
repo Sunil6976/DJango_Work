@@ -13,7 +13,8 @@ def register(request):
         age=request.POST.get('age')
         email=request.POST.get('email')
         city=request.POST.get('city')
-        Student.objects.create(name=name,age=age,email=email,city=city)
+        image=request.FILES.get('image')
+        Student.objects.create(name=name,age=age,email=email,city=city,image=image)
         return HttpResponse('registration successfully done')
     
 

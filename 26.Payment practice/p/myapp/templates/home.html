@@ -63,7 +63,47 @@
 
            
         }
+
 </script>
+<br><br><br><hr>
+
+                <section class="sms-section">
+                <h2>Send SMS</h2>
+
+                <form action="{%url 'sms'%}">
+                    {% csrf_token %}
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input 
+                            type="text" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="Enter phone number"
+                            required
+                        >
+                    </div>
+
+                    <!-- Message -->
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="4"
+                            placeholder="Enter your message"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Send Button -->
+                    <button type="submit">Send SMS</button>
+                </form>
+            </section>
+
+
+
 
 
 </body>

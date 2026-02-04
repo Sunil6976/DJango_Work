@@ -18,15 +18,18 @@
             var age=$('#age').val()
             var email=$('#email').val()
             var city=$('#city').val()
+            //var image=$('#image')
+            const image = document.querySelector("#image").files
+            console.log(image)
             var csrfmiddlewaretoken = $('input[name="csrfmiddlewaretoken"]').val()
 
-            $.post('register',{csrfmiddlewaretoken,name,age,email,city}, function (rt){
-                alert(rt)
-                $('#name').val('')
-                $('#age').val('')
-                $('#email').val('')
-                $('#city').val('')
-            })
+            // $.post('register',{csrfmiddlewaretoken,name,age,email,city}, function (rt){
+            //     alert(rt)
+            //     $('#name').val('')
+            //     $('#age').val('')
+            //     $('#email').val('')
+            //     $('#city').val('')
+            // })
         }
 
         function viewstudent(){
@@ -114,18 +117,19 @@
     <div class="container">
         <div class="row">
             <div class="col-5 mt-5 p-5 mx-auto card bg-primary">
-                <form action="" method="post">
+                
                     {%csrf_token%}
                     <input type="hidden" name="id" id="id">
                     <input type="text" name="name" id="name" placeholder="enter name" class="form-control"><br>
                     <input type="text" name="age" id="age" placeholder="enter age" class="form-control"><br>
                     <input type="text" name="email" id="email" placeholder="enter email" class="form-control"><br>
                     <input type="text" name="city " id="city" placeholder="enter city" class="form-control"><br>
+                    <input type="file" name="image" id="image" class=" form-control"><br>
                     <input type="submit" value="submit" class="btn btn-success" onclick="addstudent()" id="sbbtn">
                     <input type="reset" value="reset" class="btn btn-danger" >
                     <input type="update" value="update" class="btn btn-warning" id="upbtn" onclick="editstudent()">
 
-                </form>
+                
 
             </div>
         </div>

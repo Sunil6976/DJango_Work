@@ -21,4 +21,13 @@ urlpatterns=[
     path('addtocart',addtocart,name='addtocart'),
     path('changeqty',changeqty,name='changeqty'),
     path('deletecart',deletecart,name='deletecart'),
+    
+    # path('save_response',save_response,name='save_response')
+    path('makeorder',make_order,name='makeorder'),
+    path('account',account,name='account'),
+
+    path('address',address,name='address'),
+    path('payment',payment,name='payment'),
+    path('paymentfunc',payment_function,name='paymentfunc'),
+
 ]

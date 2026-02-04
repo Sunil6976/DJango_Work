@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.decorators import api_view,APIView,permission_classes
 from students.serializers import *
 from rest_framework.permissions import AllowAny,IsAdminUser,IsAuthenticated,IsAuthenticatedOrReadOnly
+from students.permissions import *
 # Create your views here.
 
 #streame data
@@ -98,7 +99,7 @@ class CourseUpdateApi(APIView):
 
 #Student data
 @api_view(['GET'])
-@permission_classes([IsAuthenticated])
+@permission_classes([IsSuperUser])
 def get_student(request):
     st=Student.objects.all()
     ser=StudentSerializer(st,many=True)

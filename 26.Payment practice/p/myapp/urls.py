@@ -3,5 +3,8 @@ from myapp.views import *
 
 urlpatterns=[
     path('',home,name='home'),
-    path('payment',payment,name='payment')
+    path('payment',payment,name='payment'),
+    path('sms',sms,name='sms'),
+    
+
 ]

@@ -23,6 +23,8 @@ class Student(models.Model):
     email=models.CharField()
     city=models.CharField()
     section=models.CharField()
+    image=models.ImageField(upload_to='images',null=True)
+    pdf=models.FileField(upload_to='pdf',null=True)
 
     def __str__(self):
         return self.name
