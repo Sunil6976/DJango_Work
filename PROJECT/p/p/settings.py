@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure--y)@cp0wz$tr4#rfg-@gb0&ks@x#k1%l9ob^sni0vyvin-ceml
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -127,3 +127,12 @@ MEDIA_ROOT= BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587 # Use 587 for TLS, 465 for SSL
+EMAIL_USE_TLS = True 
+EMAIL_HOST_USER = 'sunielsuthar261@gmail.com' 
+# Use an App Password for Gmail, not your main password
+EMAIL_HOST_PASSWORD = 'tjlg ruhj fnbv nnmf' 

@@ -59,7 +59,7 @@ class Order(models.Model):
     user=models.ForeignKey(User,on_delete=models.CASCADE,null=True)
     order_id=models.CharField(max_length=100)
     pay_id=models.CharField(max_length=100)
-    signature=models.TextField()
+    receipt_no=models.TextField()
     amount=models.IntegerField()
     status=models.CharField(max_length=20,default="PENDING")
     paytype=models.CharField(max_length=20,default="ONLINE")

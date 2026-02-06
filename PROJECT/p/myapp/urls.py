@@ -30,4 +30,8 @@ urlpatterns=[
     path('payment',payment,name='payment'),
     path('paymentfunc',payment_function,name='paymentfunc'),
 
+    path('delete_all_order',delete_all_order,name='delete_all_order'),
+    path('forget_password',forget_password,name='forget_password'),
+    path('setnewpass',setnewpass,name='setnewpass'),
+    path('edit_bill',edit_bill,name='edit_bill')
 ]
