@@ -1,0 +1,348 @@
+{% extends 'doctor_base.html' %}
+{% block title %}Doctor Settings{% endblock %}
+{% block page_name %}Settings{% endblock %}
+
+{% block content %}
+
+<style>
+
+.settings-wrapper{
+display:flex;
+gap:20px;
+}
+
+.settings-menu{
+width:220px;
+background:#fff;
+border-radius:12px;
+padding:15px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+height:fit-content;
+}
+
+.settings-menu a{
+display:block;
+padding:10px 12px;
+border-radius:8px;
+text-decoration:none;
+font-weight:500;
+margin-bottom:6px;
+color:#333;
+}
+
+.settings-menu a:hover{
+background:#f1f5f9;
+}
+
+.settings-menu .active{
+background:#2563eb;
+color:#fff;
+}
+
+.settings-content{
+flex:1;
+}
+
+.settings-card{
+background:#fff;
+border-radius:14px;
+padding:30px;
+box-shadow:0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* PROFILE HEADER */
+
+.profile-header{
+display:flex;
+align-items:center;
+gap:20px;
+border-bottom:1px solid #eee;
+padding-bottom:20px;
+margin-bottom:20px;
+}
+
+.profile-avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+background:#2563eb;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+color:#fff;
+font-weight:600;
+}
+
+.profile-name{
+font-size:22px;
+font-weight:600;
+}
+
+.profile-speciality{
+color:#666;
+font-size:14px;
+}
+
+.status-badge{
+display:inline-block;
+background:#22c55e;
+color:#fff;
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+margin-top:6px;
+}
+
+/* PROFILE GRID */
+
+.profile-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:20px;
+}
+
+.profile-item label{
+font-size:13px;
+font-weight:600;
+color:#666;
+}
+
+.profile-item p{
+margin-top:4px;
+font-size:15px;
+font-weight:500;
+}
+
+.modal-content{
+border-radius:14px;
+}
+
+.modal-header{
+background:linear-gradient(135deg,#2563eb,#3b82f6);
+color:white;
+}
+
+.modal-header .btn-close{
+filter:invert(1);
+}
+
+.modal-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.profile-avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+background:#2563eb;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.profile-avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+}
+
+</style>
+
+<div class="settings-wrapper">
+
+<!-- LEFT SIDEBAR -->
+
+<div class="settings-menu">
+
+<a href="{% url 'doctor_settings' %}" class="active">
+Profile
+</a>
+
+<a href="{% url 'doctor_password' %}">
+Password
+</a>
+
+</div>
+
+<!-- RIGHT CONTENT -->
+
+<div class="settings-content">
+
+<div class="settings-card">
+
+<!-- PROFILE HEADER -->
+
+<div class="profile-header">
+
+<div class="profile-avatar">
+
+{% if doctor.image %}
+<img src="{{doctor.image.url}}">
+{% else %}
+{{doctor.name|first}}
+{% endif %}
+
+</div>
+
+<div>
+
+<div class="profile-name">
+Dr. {{doctor.user.first_name}} {{doctor.user.last_name}}
+</div>
+
+<div class="profile-speciality">
+{{doctor.speciality.name}}
+</div>
+
+{%if doctor.status%}
+<div class="status-badge">
+Active
+</div>
+{%else%}
+<div class="status-badge">
+InActive
+</div>
+{%endif%}
+</div>
+
+</div>
+
+<!-- PROFILE DETAILS -->
+
+<div class="profile-grid">
+
+<div class="profile-item">
+<label>Email</label>
+<p>{{doctor.user.email}}</p>
+</div>
+
+<!-- <div class="profile-item">
+<label>Phone</label>
+<p>{{doctor.user.phone}}</p>
+</div> -->
+
+<div class="profile-item">
+<label>Clinic Name</label>
+<p>{{doctor.clinic.clinic_name}}</p>
+</div>
+
+<div class="profile-item">
+<label>License Number</label>
+<p>{{doctor.licence_no}}</p>
+</div>
+
+<div class="profile-item">
+<label>Age</label>
+<p>{{doctor.age}}</p>
+</div>
+
+<!-- <div class="profile-item">
+<label>Qualification</label>
+<p>{{doctor.qualification}}</p>
+</div>
+
+<div class="profile-item">
+<label>Experience</label>
+<p>{{doctor.experience}} Years</p>
+</div> -->
+
+</div>
+
+<br>
+
+<button
+class="btn btn-primary"
+data-bs-toggle="modal"
+data-bs-target="#editProfileModal">
+
+Edit Profile
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="modal fade" id="editProfileModal">
+
+<div class="modal-dialog modal-lg">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Edit Profile</h5>
+
+<button class="btn-close" data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="modal-grid">
+
+<div>
+<label>First Name</label>
+<input type="text" name="first_name" value="{{doctor.user.first_name}}" class="form-control">
+</div>
+
+<div>
+<label>Last Name</label>
+<input type="text" name="last_name" value="{{doctor.user.last_name}}" class="form-control">
+</div>
+
+<div>
+<label>Email</label>
+<input type="email" name="email" value="{{doctor.user.email}}" class="form-control">
+</div>
+
+
+<div>
+<label>Age</label>
+<input type="text" name="age" value="{{doctor.age}}" class="form-control">
+</div>
+
+<div>
+<label>Licence No.</label>
+<input type="text" name="licence_no" value="{{doctor.licence_no}}" class="form-control">
+</div>
+
+<div>
+<label>image</label>
+<input type="file" name="image" class="form-control">
+</div>
+
+</div>
+
+<br>
+
+<br>
+
+<button class="btn btn-success">
+Save Changes
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

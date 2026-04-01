@@ -1,0 +1,557 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Doctors{% endblock %}
+{% block page_name %}Doctor Management{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h4 class="mb-0">Doctor Management</h4>
+        <small class="text-muted">Manage all clinic doctors</small>
+    </div>
+
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDoctorModal">    <!--Yha jo add form open krne keliye model bana h usko iud di gai h-->
+    <i class="fa fa-plus"></i> Add Doctor
+    </button>
+</div>
+
+<!-- Filter & Search -->
+<div class="card card-box p-3 mb-4">
+    <form method="GET">
+        <div class="row align-items-end">
+
+            <!-- Search -->
+            <div class="col-md-4">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search by name, email or specialization"
+                       value="{{ request.GET.search }}">
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="active"
+                        {% if request.GET.status == "active" %}selected{% endif %}>
+                        Active
+                    </option>
+                    <option value="inactive"
+                        {% if request.GET.status == "inactive" %}selected{% endif %}>
+                        Inactive
+                    </option>
+                </select>
+            </div>
+
+            <!-- Speciality -->
+            <div class="col-md-3">
+                <select name="speciality" class="form-select">
+                    <option value="">All Specialities</option>
+                    {% for s in specialities %}
+                    <option value="{{ s.id }}"
+                        {% if request.GET.speciality == s.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+                        {{ s.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Button -->
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100">
+                    <i class="fa fa-filter"></i> Filter
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<!-- Doctors Table -->
+<div class="card card-box p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Doctor Name</th>
+                    <th>Specialization</th>
+                    <th>Image</th>
+                    <th>Status</th>
+                    <th>Change Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {%for d in doctor%}
+                <tr>
+                    <td>{{d.id}}</td>
+                    <td>{{d.user.first_name}} {{d.user.last_name}}</td>
+                    <td>{{d.speciality.name}}</td>
+                    <td><img src="media/{{d.image}}" alt="" width="50px" height="50px"></td>
+                    <td>
+                        {%if d.status%}
+                            <span class="badge bg-success">Active</span>
+                        {%else%}
+                            <span class="badge bg-danger">InActive</span>
+                        {%endif%}
+                    </td>
+                    <td>
+                      {%if d.status%}
+                          <a href="{%url 'change_status' d.id%}"><span class="badge bg-danger">Inactive</span></a>
+                      {%else%}
+                          <a href="{%url 'change_status' d.id%}"><span class="badge bg-success">Active</span></a>
+                        {%endif%}
+                    </td>
+                    <td class="text-center">
+                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal"data-bs-target="#editDoctorModal{{ d.id }}">✏</button>
+                        <a href="{%url 'delete_doctor'%}?id={{d.id}}" class="btn btn-sm btn-danger btn-rounded"><i class="fa fa-trash"></i></a>
+                        <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewDoctorModal{{ d.id }}"><i class="fa fa-eye"></i></button>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+
+<!--*****************************************************************************************************************-->
+
+<!--Ye add doctor ka popup form/model h-->
+<div class="modal fade" id="addDoctorModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+
+      <!-- 🔷 Header -->
+      <div class="modal-header border-0 rounded-top-4"
+           style="background: linear-gradient(90deg,#2563eb,#1e40af);">
+
+        <div class="text-white">
+          <h5 class="modal-title fw-bold mb-0">
+            <i class="fa fa-user-md me-2"></i>
+            Add New Doctor
+          </h5>
+          <small style="opacity:0.85;">Enter doctor details below</small>
+        </div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <!-- 🔷 Form -->
+      <form method="POST" action="{%url 'add_doctor'%}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!--YE JAHA PR FORM SUBMIT HUA VHI VAPAS REDIRECT KRTA H-->
+        <input type="hidden" name="next" value="manage_doctor">
+
+        <div class="modal-body p-4">
+
+          <!-- Doctor First Name -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">First Name</label>
+            <input type="text"
+                   name="f_name"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Enter first name"
+                   required>
+          </div>
+          
+          <!-- Doctor last Name -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Last Name</label>
+            <input type="text"
+                   name="l_name"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Enter last name"
+                   required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email"
+                   name="email"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="example@gmail.com"
+                   required>
+          </div>
+
+           <!-- Age -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Age</label>
+            <input type="text"
+                   name="age"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="example@30"
+                   required>
+          </div>
+
+          <!-- Specialization -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Age</label>
+            <select name="speciality" class="form-control form-control-lg w-100" required style="height: 48px;">
+            <option value="" selected disabled>Select Speciality</option>
+            {% for s in specialities %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+            </select>
+        </div>
+
+          <!-- Licence no. -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Licence no</label>
+            <input type="text"
+                   name="licence_no"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="e.g. rt-4345542">
+          </div>
+
+          <!-- Image. -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Image</label>
+            <input type="file"
+                   name="image"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Upload doctor image">
+          </div>
+
+          <!-- password -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">password</label>
+            <input type="text"
+                   name="password"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="e.g. suniel@123">
+          </div>
+
+          <!-- 🔷 Buttons -->
+          <div class="d-flex justify-content-between gap-3">
+
+            <button type="button"
+                    class="btn btn-outline-secondary w-50 rounded-3"
+                    data-bs-dismiss="modal">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary w-50 rounded-3">
+                <i class="fa fa-save me-1"></i>
+                Save Doctor
+            </button>
+           </div>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+<!--*****************************************************************************************************************-->
+
+<!--Ye edit doctor ka popup form/model h-->
+{%for d in doctor%}
+<div class="modal fade" id="editDoctorModal{{ d.id }}" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+
+      <!-- 🔷 Header -->
+      <div class="modal-header border-0 rounded-top-4"
+           style="background: linear-gradient(90deg,#2563eb,#1e40af);">
+
+        <div class="text-white">
+          <h5 class="modal-title fw-bold mb-0">
+            <i class="fa fa-user-md me-2"></i>
+            Edit Doctor Detail
+          </h5>
+          <small style="opacity:0.85;">Enter doctor details below</small>
+        </div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <!-- 🔷 Form -->
+      <form method="POST" action="{%url 'edit_doctor'%}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!--YE JAHA PR FORM SUBMIT HUA VHI VAPAS REDIRECT KRTA H-->
+        <input type="hidden" name="next" value="manage_doctor">
+        <input type="hidden" name="id" value="{{d.id}}">
+
+        <div class="modal-body p-4">
+
+          <!-- Doctor First Name -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">First Name</label>
+            <input type="text"
+                   name="f_name"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Enter first name"
+                   value="{{d.user.first_name}}"
+                   required>
+          </div>
+          
+          <!-- Doctor last Name -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Last Name</label>
+            <input type="text"
+                   name="l_name"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Enter last name"
+                   value="{{d.user.last_name}}"
+                   required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email"
+                   name="email"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="example@gmail.com"
+                   value="{{d.user.email}}"
+                   required>
+          </div>
+
+           <!-- Age -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Age</label>
+            <input type="text"
+                   name="age"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="example@30"
+                   value="{{d.age}}"
+                   required>
+          </div>
+
+          <!-- Specialization -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Specialization</label>
+            <select name="speciality" class="form-control form-control-lg w-100" required style="height: 48px;">
+            <option value="" selected disabled>Select Speciality</option>
+            {% for s in specialities %}
+                <option value="{{ s.id }}" {%if d.speciality.id == s.id %}selected{%endif%}>{{ s.name }}</option>
+            {% endfor %}
+            </select>
+        </div>
+
+          <!-- Licence no. -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Licence no</label>
+            <input type="text"
+                   name="licence_no"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="e.g. rt-4345542"
+                   value="{{d.licence_no}}">
+          </div>
+
+          <!--Purani image-->
+          {%if d.image%}
+          <div class="mb-2">
+            <img src="media/{{ d.image}}" 
+                 width="80" 
+                 height="80"
+                 style="border-radius:8px; object-fit:cover;">
+        </div>
+          {%endif%}
+          <!-- Image. -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Image</label>
+            <input type="file"
+                   name="image"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Upload doctor image">
+          </div>
+
+          <!-- password -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">password</label>
+            <input type="text"
+                   name="password"
+                   class="form-control form-control-lg rounded-3"
+                   placeholder="Leave blank to keep current password">
+          </div>
+
+          <!-- 🔷 Buttons -->
+          <div class="d-flex justify-content-between gap-3">
+
+            <button type="button"
+                    class="btn btn-outline-secondary w-50 rounded-3"
+                    data-bs-dismiss="modal">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary w-50 rounded-3">
+                <i class="fa fa-save me-1"></i>
+                Save Doctor
+            </button>
+           </div>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+{%endfor%}
+
+
+<!--Ye DOCTOR KI PURI DETAIL SHOW KRNE VALA POPUP MODAL H-->
+{% for d in doctor %}
+<div class="modal fade" id="viewDoctorModal{{ d.id }}" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+
+      <!-- Header -->
+      <div class="p-4 text-white"
+           style="background: linear-gradient(90deg,#2563eb,#1e3a8a);">
+        <div class="d-flex justify-content-between align-items-center">
+          <h4 class="fw-bold mb-0">
+            <i class="fa fa-user-md me-2"></i>
+            Doctor Profile
+          </h4>
+
+          {% if d.status %}
+          <span class="badge bg-success px-3 py-2 fs-6">Active</span>
+          {% else %}
+          <span class="badge bg-danger px-3 py-2 fs-6">Inactive</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="modal-body p-5">
+
+        <div class="row">
+
+          <!-- LEFT PROFILE SECTION -->
+          <div class="col-md-4 text-center border-end">
+
+            {% if d.image %}
+            <img src="media/{{ d.image }}"
+                 class="rounded-circle shadow mb-3"
+                 style="width:180px;height:180px;object-fit:cover;">
+            {% endif %}
+
+            <h5 class="fw-bold">
+              {{ d.user.first_name }} {{ d.user.last_name }}
+            </h5>
+            <p class="text-muted mb-2">
+              {{ d.speciality.name }}
+            </p>
+
+            <div class="mt-4">
+
+              <div class="p-3 mb-3 rounded-3"
+                   style="background:#f1f5f9;">
+                <small class="text-muted">Experience</small>
+                <h6 class="fw-bold mb-0">
+                  5
+                </h6>
+              </div>
+
+              <div class="p-3 mb-3 rounded-3"
+                   style="background:#f1f5f9;">
+                <small class="text-muted">Total Appointments</small>
+                <h6 class="fw-bold mb-0">
+                 502
+                </h6>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT DETAILS SECTION -->
+          <div class="col-md-8">
+
+            <div class="row mb-4">
+
+              <div class="col-md-6 mb-3">
+                <small class="text-muted">Email</small>
+                <h6 class="fw-semibold">
+                  {{ d.user.email }}
+                </h6>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <small class="text-muted">Age</small>
+                <h6 class="fw-semibold">
+                  {{ d.age }}
+                </h6>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <small class="text-muted">Licence Number</small>
+                <h6 class="fw-semibold">
+                  {{ d.licence_no }}
+                </h6>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <small class="text-muted">Clinic</small>
+                <h6 class="fw-semibold">
+                  {{ d.clinic.clinic_name }}
+                </h6>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <small class="text-muted">Joined On</small>
+                <h6 class="fw-semibold">
+                  22-aug-2024
+                </h6>
+              </div>
+
+            </div>
+
+            <!-- About Section -->
+            <div class="p-4 rounded-4"
+                 style="background:#f8fafc;">
+              <h6 class="fw-bold mb-3">
+                <i class="fa fa-file-alt me-2"></i>
+                About Doctor
+              </h6>
+
+              <p class="mb-0 text-muted">
+                this doctor is specialist doctor of a specific diesease
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer border-0">
+        <button class="btn btn-secondary px-4 rounded-3"
+                data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+
+
+{% endblock %}

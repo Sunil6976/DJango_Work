@@ -1,0 +1,880 @@
+{% extends 'patient_base.html' %}
+
+{% block title %}Patient Dashboard{% endblock %}
+{% block page_name %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ===================== HEALTH SUMMARY ===================== -->
+
+<div class="card-box p-4 mb-4">
+    <h5 class="fw-bold mb-3">Health Summary</h5>
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <p class="text-muted mb-1">Blood Group</p>
+            <h6 class="fw-bold">{{patient.blood_group|default:"Not Updated"}}</h6>
+        </div>
+
+        <div class="col-md-3">
+            <p class="text-muted mb-1">Age</p>
+            <h6 class="fw-bold">{{patient.age}}</h6>
+        </div>
+
+        <div class="col-md-3">
+            <p class="text-muted mb-1">Last Visit</p>
+            <h6 class="fw-bold">{{last_visit|default:"No Visit Yet"}}</h6>
+        </div>
+
+        <div class="col-md-3">
+            <p class="text-muted mb-1">Primary Doctor</p>
+            <h6 class="fw-bold">{{primary_doctor|default:"Not Assigned"}}</h6>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ===================== STATS ===================== -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card-box p-4 text-center">
+            <h6 class="text-muted">Upcoming Appointments</h6>
+            <h3 class="fw-bold text-primary">{{upcoming_count}}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box p-4 text-center">
+            <h6 class="text-muted">Total Appointments</h6>
+            <h3 class="fw-bold text-success">{{total_count}}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box p-4 text-center">
+            <h6 class="text-muted">Completed Visits</h6>
+            <h3 class="fw-bold text-warning">{{complete_count}}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box p-4 text-center">
+            <h6 class="text-muted">Active Prescriptions</h6>
+            <h3 class="fw-bold text-danger">{{active_prescriptions_count}}</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ===================== QUICK ACTIONS ===================== -->
+
+<div class="mb-4">
+
+    <a href="{% url 'book_appointment' %}" 
+       class="btn btn-primary me-2"
+       data-bs-toggle="modal"
+       data-bs-target="#appointmentModal">
+        <i class="fa fa-calendar-plus"></i> Book Appointment
+    </a>
+
+    <a href="{% url 'prescriptions' %}" class="btn btn-success me-2">
+        <i class="fa fa-file-medical"></i> View Prescriptions
+    </a>
+
+    <a href="{% url 'reports' %}" class="btn btn-info me-2">
+        <i class="fa fa-file"></i> View Reports
+    </a>
+
+   
+
+</div>
+
+
+<!-- ===================== UPCOMING APPOINTMENTS ===================== -->
+
+<div class="card-box p-4 mb-4">
+
+    <h5 class="fw-bold mb-3">Upcoming Appointments</h5>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in upcoming_appointments %}
+
+                <tr>
+
+                    <td>
+                        Dr. {{appointment.doctor.user.first_name}}
+                        {{appointment.doctor.user.last_name}}
+                    </td>
+
+                    <td>{{appointment.date}}</td>
+
+                    <td>{{appointment.time}}</td>
+
+                    <td>
+
+                        {% if appointment.status == 'Pending' %}
+                            <span class="badge bg-warning">Pending</span>
+
+                        {% elif appointment.status == 'Completed' %}
+                            <span class="badge bg-success">Completed</span>
+
+                        {% elif appointment.status == 'Cancelled' %}
+                            <span class="badge bg-danger">Cancelled</span>
+
+                        {% else %}
+                            <span class="badge bg-primary">Approved</span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                       <button
+class="btn btn-sm btn-outline-primary"
+data-bs-toggle="modal"
+data-bs-target="#appointmentModal{{appointment.id}}">
+
+View
+
+</button>
+                    </td>
+
+                </tr>
+<!-- Upcoming Appointment Modal -->
+
+<div class="modal fade" id="appointmentModal{{appointment.id}}" tabindex="-1">
+
+<div class="modal-dialog modal-lg modal-dialog-centered">
+
+<div class="modal-content border-0 shadow-lg rounded-4">
+
+<!-- HEADER -->
+
+<div class="modal-header text-white"
+style="background:linear-gradient(90deg,#0ea5e9,#0369a1);">
+
+<h5 class="modal-title fw-semibold">
+
+<i class="fa fa-calendar-check me-2"></i>
+Appointment Details
+
+</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+
+<!-- BODY -->
+
+<div class="modal-body p-4">
+
+<div class="row g-4">
+
+
+<!-- Doctor -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Doctor
+</p>
+
+<h6 class="fw-semibold mb-0">
+
+Dr. {{appointment.doctor.user.first_name}}
+{{appointment.doctor.user.last_name}}
+
+</h6>
+
+</div>
+
+</div>
+
+
+
+<!-- Clinic -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Clinic
+</p>
+
+<h6 class="fw-semibold mb-0">
+
+{{appointment.clinic.clinic_name}}
+
+</h6>
+
+</div>
+
+</div>
+
+
+
+<!-- Date -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Appointment Date
+</p>
+
+<h6 class="fw-semibold mb-0">
+
+{{appointment.date}}
+
+</h6>
+
+</div>
+
+</div>
+
+
+
+<!-- Time -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Appointment Time
+</p>
+
+<h6 class="fw-semibold mb-0">
+
+{{appointment.time}}
+
+</h6>
+
+</div>
+
+</div>
+
+
+
+<!-- Symptoms -->
+
+<div class="col-12">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Symptoms
+</p>
+
+<p class="mb-0">
+
+{{appointment.symptoms}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Status -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Status
+</p>
+
+<h6 class="mb-0">
+
+{% if appointment.status == "Pending" %}
+
+<span class="badge bg-warning">
+Pending
+</span>
+
+{% elif appointment.status == "Completed" %}
+
+<span class="badge bg-success">
+Completed
+</span>
+
+{% elif appointment.status == "Cancelled" %}
+
+<span class="badge bg-danger">
+Cancelled
+</span>
+
+{% else %}
+
+<span class="badge bg-primary">
+Approved
+</span>
+
+{% endif %}
+
+</h6>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="modal-footer border-0">
+
+<button class="btn btn-secondary px-4"
+data-bs-dismiss="modal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ===================== RECENT PRESCRIPTIONS ===================== -->
+
+<div class="card-box p-4 mb-4">
+
+    <h5 class="fw-bold mb-3">Recent Prescriptions</h5>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Medicine</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for p in recent_prescriptions %}
+
+                <tr>
+
+                    <td>
+                        Dr. {{p.doctor.user.first_name}}
+                        {{p.doctor.user.last_name}}
+                    </td>
+
+                    <td>{{p.appointment.date}}</td>
+
+                    <td>{{p.medicines}}</td>
+
+                    <td>
+                        <button
+class="btn btn-sm btn-outline-primary"
+data-bs-toggle="modal"
+data-bs-target="#prescriptionModal{{p.id}}">
+
+View
+
+</button>
+                    </td>
+
+
+                </tr>
+
+<!-- Prescription Modal -->
+
+<div class="modal fade" id="prescriptionModal{{p.id}}" tabindex="-1">
+
+<div class="modal-dialog modal-lg modal-dialog-centered">
+
+<div class="modal-content border-0 shadow-lg rounded-4">
+
+<!-- HEADER -->
+
+<div class="modal-header text-white"
+style="background:linear-gradient(90deg,#2563eb,#1e40af);">
+
+<h5 class="modal-title fw-semibold">
+<i class="fa fa-file-medical me-2"></i>
+Prescription Details
+</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+
+<!-- BODY -->
+
+<div class="modal-body p-4">
+
+<div class="row g-4">
+
+
+<!-- Doctor -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3 h-100">
+
+<p class="text-muted small mb-1">
+Doctor
+</p>
+
+<h6 class="fw-semibold mb-0">
+
+Dr. {{p.doctor.user.first_name}}
+{{p.doctor.user.last_name}}
+
+</h6>
+
+</div>
+
+</div>
+
+
+
+<!-- Date -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3 h-100">
+
+<p class="text-muted small mb-1">
+Prescription Date
+</p>
+
+<h6 class="fw-semibold mb-0">
+{{p.appointment.date}}
+</h6>
+
+</div>
+
+</div>
+
+
+
+<!-- Diagnosis -->
+
+<div class="col-12">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Diagnosis
+</p>
+
+<p class="mb-0">
+{{p.diagnosis}}
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Medicines -->
+
+<div class="col-12">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Medicines
+</p>
+
+<p class="mb-0">
+{{p.medicines}}
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Advice -->
+
+<div class="col-12">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Doctor Advice
+</p>
+
+<p class="mb-0">
+{{p.advice}}
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Next Visit -->
+
+<div class="col-md-6">
+
+<div class="bg-light border rounded-3 p-3">
+
+<p class="text-muted small mb-1">
+Next Visit
+</p>
+
+<h6 class="fw-semibold mb-0">
+
+{{p.next_visit}}
+
+</h6>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="modal-footer border-0">
+
+<button class="btn btn-secondary px-4"
+data-bs-dismiss="modal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ===================== RECENT REPORTS ===================== -->
+
+<div class="card-box p-4 mb-4">
+
+    <h5 class="fw-bold mb-3">Recent Reports</h5>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Test</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in recent_reports %}
+
+                <tr>
+
+                    <td>{{r.test.name}}</td>
+
+                    <td>
+                        Dr. {{r.prescription.doctor.user.first_name}} {{r.prescription.doctor.user.last_name}}
+                    </td>
+
+                    <td>{{r.prescription.appointment.date}}</td>
+
+                    <td>
+
+                        {% if r.status == 'Completed' %}
+                            <span class="badge bg-success">Completed</span>
+                        {% else %}
+                            <span class="badge bg-warning">Pending</span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ===================== HEALTH TIPS ===================== -->
+
+<div class="card-box p-4">
+
+    <h5 class="fw-bold mb-3">Health Tips</h5>
+
+    <ul class="mb-0">
+
+        <li>Drink at least 2 liters of water daily</li>
+
+        <li>Exercise at least 30 minutes per day</li>
+
+        <li>Regular health checkup every 6 months</li>
+
+        <li>Maintain a healthy balanced diet</li>
+
+    </ul>
+
+</div>
+
+
+<!-- ===================== APPOINTMENT MODAL ===================== -->
+
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content border-0 shadow-lg rounded-4">
+
+<div class="modal-header border-0 rounded-top-4"
+style="background: linear-gradient(90deg,#2563eb,#1e3a8a);">
+
+<div class="text-white">
+<h5 class="modal-title fw-bold mb-0">
+<i class="fa fa-calendar-plus me-2"></i>
+Create Appointment
+</h5>
+<small style="opacity:0.85;">
+Fill the details to schedule your visit
+</small>
+</div>
+
+<button type="button"
+class="btn-close btn-close-white"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+
+<form method="POST" action="{%url 'book_appointment'%}">
+{% csrf_token %}
+
+<input type="hidden" name="next" value="patient_dashboard">
+
+<div class="modal-body p-4">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<label class="form-label fw-semibold">
+<i class="fa fa-hospital me-1 text-primary"></i>
+Select Clinic
+</label>
+
+<select name="clinic"
+id="clinic"
+onchange="Doctor(value)"
+class="form-select form-select-lg"
+required>
+
+<option value="0">Select Clinic</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+<label class="form-label fw-semibold">
+<i class="fa fa-user-md me-1 text-success"></i>
+Select Doctor
+</label>
+
+<select name="doctor"
+id="doctor"
+class="form-select form-select-lg"
+required>
+
+<option value="0">-- Select Doctor --</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+<label class="form-label fw-semibold">
+<i class="fa fa-calendar me-1 text-warning"></i>
+Appointment Date
+</label>
+
+<input type="date"
+name="date"
+class="form-control form-control-lg"
+required>
+</div>
+
+
+<div class="col-md-6">
+<label class="form-label fw-semibold">
+<i class="fa fa-clock me-1 text-danger"></i>
+Appointment Time
+</label>
+
+<input type="time"
+name="time"
+class="form-control form-control-lg"
+required>
+</div>
+
+
+<div class="col-12">
+<label class="form-label fw-semibold">
+<i class="fa fa-notes-medical me-1 text-info"></i>
+Symptoms
+</label>
+
+<textarea name="symptoms"
+rows="4"
+class="form-control form-control-lg"
+placeholder="Describe your symptoms..."
+required></textarea>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modal-footer border-0 px-4 pb-4">
+
+<button type="button"
+class="btn btn-outline-secondary btn-lg"
+data-bs-dismiss="modal">
+Close
+</button>
+
+<button type="submit"
+class="btn btn-success btn-lg px-4">
+<i class="fa fa-check me-1"></i>
+Save Appointment
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+
+<script>
+
+$(document).ready(function(){
+    Clinic()
+})
+
+function Clinic(){
+
+    $.get('clinic',{},function(rt){
+
+        var option='<option value="0">select clinic</option>'
+
+        rt.clinics.map(ele=>{
+            option+=`<option value=${ele.id}>${ele.clinic_name}</option>`
+        })
+
+        $('#clinic').html(option)
+
+    })
+
+}
+
+function Doctor(cid){
+
+    $.get('doctor',{cid},function(rt){
+
+        var option='<option value="0">select doctor</option>'
+
+        rt.doctor.map(ele=>{
+            option+=`<option value=${ele.id}>Dr. ${ele.user__first_name} ${ele.user__last_name}</option>`
+        })
+
+        $('#doctor').html(option)
+
+    })
+
+}
+
+</script>
+
+{% endblock %}

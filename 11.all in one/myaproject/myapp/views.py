@@ -17,8 +17,11 @@ def home(request):
         dept=request.POST.get('department')
         depart=Department.objects.get(pk=dept)
         pdf=request.FILES.get('pdf')
+
+       
         Employee.objects.create(first_name=f_name,last_name=l_name,email=email,age=age,city=city,image=image,gender=gender,skill=skill_string,department=depart,pdf=pdf)
         return render(request,'home.html',{'employee':employee,'department':department})
+    
 
     return render(request,'home.html',{'employee':employee,'department':department})
 

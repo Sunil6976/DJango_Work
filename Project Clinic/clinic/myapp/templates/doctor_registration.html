@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+
+        .container {
+            width: 1000px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* LEFT */
+        .left {
+            width: 45%;
+            background: linear-gradient(135deg, #198754, #20c997);
+            color: white;
+            padding: 50px 50px 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .left h1 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .back-link {
+            margin-top: 25px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        /* RIGHT */
+        .right {
+            width: 55%;
+            padding: 50px 50px 40px 50px;
+        }
+
+        .right h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background: white;
+        }
+
+        form input:focus {
+            border-color: #198754;
+            outline: none;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .register-btn {
+            width: 48%;
+            padding: 12px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .reset-btn {
+            width: 48%;
+            padding: 12px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            text-decoration: none;
+            color: #198754;
+            font-weight: 500;
+        }
+
+        @media(max-width:900px) {
+            .container {
+                flex-direction: column;
+                width: 90%;
+            }
+
+            .left {
+                display: none;
+            }
+
+            .right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="left">
+            <h1>Doctor Registration</h1>
+            <p>Join our healthcare platform and manage appointments, prescriptions and patient records efficiently.</p>
+            <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+        </div>
+
+        <div class="right">
+            <h2>Create Doctor Account</h2>
+            <h4 align="center" class="text-danger">{{err}}</h4>
+            <h4 align="center" class="text-danger">{{error}}</h4>
+            <h4 align="center" class="text-success">{{msg}}</h4>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="text" name="f_name" placeholder="First Name" required>
+                <input type="text" name="l_name" placeholder="Last Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="number" name="age" placeholder="Age" required>
+                <select name="clinic" class="form-select" required>
+                    <option value="">Select Clinic</option>
+                    {% for c in clinics %}
+                    <option value="{{c.id}}">
+                        {{c.clinic_name}}
+                    </option>
+                    {% endfor %}
+                </select>
+                <div class="mb-3">
+                    <select name="speciality" class="form-control form-control-lg w-100" required style="height: 48px;">
+                        <option value="" selected disabled>Select Speciality</option>
+                        {% for s in specialities %}
+                        <option value="{{ s.id }}">{{ s.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <input type="text" name="licence_no" placeholder="Medical License Number" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="file" name="image">
+
+                <div class="btn-group">
+                    <button type="submit" class="register-btn">Register</button>
+                    <button type="reset" class="reset-btn">Reset</button>
+                </div>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="{% url 'login_user' %}">Login</a>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,455 @@
+{% extends 'doctor_base.html' %}
+{% block title %}Reports{% endblock %}
+{% block page_name %}Reports{% endblock %}
+
+{% block content %}
+
+<style>
+    .report-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        text-align: center;
+    }
+
+    .summary-number {
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .status-complete {
+        background: #d4edda;
+        color: #155724;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .patient-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #0d6efd;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    .download-btn {
+        border: 1px solid #198754;
+        color: #198754;
+    }
+
+    .download-btn:hover {
+        background: #198754;
+        color: #fff;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+        padding: 18px 24px;
+    }
+
+    .report-subtitle {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+
+    .report-meta {
+        display: flex;
+        gap: 25px;
+        font-size: 13px;
+        background: #f8fafc;
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+
+    .report-section {
+        background: #fafafa;
+        padding: 18px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #374151;
+    }
+
+    .patient-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .info-box {
+        background: white;
+        border: 1px solid #eee;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .info-label {
+        font-size: 11px;
+        color: #777;
+    }
+
+    .info-value {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .result-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .result-param {
+        font-weight: 600;
+    }
+
+    .result-value {
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .remarks-box {
+        background: white;
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .report-footer {
+        background: #fafafa;
+    }
+</style>
+<div class="container-fluid">
+    <!-- HEADER -->
+    <div class="report-card mb-4">
+        <h4 class="mb-1">Patient Reports</h4>
+        <p class="text-muted mb-0">
+            View and manage laboratory test reports
+        </p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="summary-card">
+                <div class="text-muted">Total Reports</div>
+                <div class="summary-number">{{total_reports}}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="summary-card">
+                <div class="text-muted">Completed Reports</div>
+                <div class="summary-number text-success">{{completed_reports}}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="summary-card">
+                <div class="text-muted">Pending Reports</div>
+                <div class="summary-number text-warning">{{pending_reports}}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="summary-card">
+                <div class="text-muted">Today Reports</div>
+                <div class="summary-number text-primary">5</div>
+            </div>
+        </div>
+    </div>
+
+    <!--YE FORM SEARCH KA H-->
+
+    <div class="report-card mb-4">
+
+        <form method="GET">
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-md-4">
+                    <input type="text" name="search" value="{{request.GET.search}}" class="form-control"
+                        placeholder="Search patient name">
+                </div>
+
+                <div class="col-md-3">
+                    <select name="test" class="form-select">
+
+                        <option value="">All Tests</option>
+
+                        {% for t in all_test %}
+                        <option value="{{t.id}}" {% if request.GET.test == t.id|stringformat:"s" %}selected{% endif %}>
+                            {{t.name}}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+
+                        <option value="">Status</option>
+
+                        <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending
+                        </option>
+
+                        <option value="Completed" {% if request.GET.status == "Completed" %}selected{% endif %}>Completed
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">
+                        Filter
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+    <!-- REPORT TABLE -->
+    <div class="report-card">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Report Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+
+                </thead>
+                <tbody>
+                    {%for r in reports%}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="patient-avatar">
+                                    {{r.prescription.patient.user.first_name|first}}
+                                </div>
+                                <div>
+                                    <div class="fw-semibold">
+                                        {{r.prescription.patient.user.first_name}}
+                                        {{r.prescription.patient.user.last_name}}
+                                    </div>
+
+                                    <div class="text-muted small">
+                                        ID #{{r.prescription.patient.id}}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary">
+                                {{r.test}}
+                            </span>
+                        </td>
+                        <td>
+                            {{r.prescription.appointment.date}}
+                        </td>
+                        <td>
+                            <span class="status-complete">
+                                {{r.status}}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <!--YE BUTTON VIEW KE LIYE KAM KR RHA H-->
+                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                data-bs-target="#viewReport{{ r.id }}">View</button>
+                            <div class="modal fade" id="viewReport{{ r.id }}">
+                                <div class="modal-dialog modal-xl modal-dialog-centered">
+                                    <div class="modal-content report-modal border-0 shadow rounded-4">
+                                        <!-- HEADER -->
+                                        <div class="modal-header report-header">
+                                            <div>
+                                                <h5 class="modal-title">
+                                                    📄 {{ r.test.name }} Laboratory Report
+                                                </h5>
+                                                <div class="report-subtitle">
+                                                    Clinical Diagnostic Report
+                                                </div>
+                                            </div>
+                                            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body p-4">
+                                            <!-- REPORT META -->
+                                            <div class="report-meta">
+                                                <div>
+                                                    <b>Report ID:</b> #{{ r.id }}
+                                                </div>
+                                                <div>
+                                                    <b>Date:</b> {{ r.prescription.appointment.date }}
+                                                </div>
+                                                <div>
+                                                    <b>Status:</b>
+                                                    <span class="badge bg-success">
+                                                        {{r.status}}
+                                                    </span>
+                                                </div>
+
+                                            </div>
+
+                                            <!-- PATIENT + DOCTOR INFO -->
+                                            <div class="report-section mt-4">
+                                                <div class="section-title">
+                                                    Patient & Doctor Information
+                                                </div>
+                                                <div class="patient-grid">
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Patient Name
+                                                        </div>
+                                                        <div class="info-value">
+                                                            {{ r.prescription.patient.user.first_name }}
+                                                            {{r.prescription.patient.user.last_name}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Patient ID
+                                                        </div>
+                                                        <div class="info-value">
+                                                            #{{ r.prescription.patient.id }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Doctor
+                                                        </div>
+
+                                                        <div class="info-value">
+                                                            Dr. {{ r.prescription.doctor.user.first_name }}
+                                                            {{r.prescription.doctor.user.last_name }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Test Type
+                                                        </div>
+                                                        <div class="info-value">
+                                                            {{ r.test.name }}
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Appointment Date
+                                                        </div>
+
+                                                        <div class="info-value">
+                                                            {{ r.prescription.appointment.date }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Next Visit
+                                                        </div>
+                                                        <div class="info-value">
+                                                            {{ r.prescription.next_visit }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- TEST RESULTS -->
+                                            <div class="report-section mt-4">
+                                                <div class="section-title">
+                                                    Test Results
+                                                </div>
+                                                <div class="result-grid">
+                                                    {% for key,value in r.report_data.items %}
+                                                    {% if key != "csrfmiddlewaretoken" %}
+                                                    <div class="result-card">
+                                                        <div class="result-param">
+                                                            {{ key|title }}
+                                                        </div>
+                                                        <div class="result-value">
+                                                            {{ value }}
+                                                        </div>
+                                                    </div>
+                                                    {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+
+                                            <!-- DOCTOR REMARKS -->
+                                            {% if r.report_data.remarks %}
+                                            <div class="report-section mt-4">
+                                                <div class="section-title">
+                                                    Doctor Remarks
+                                                </div>
+                                                <div class="remarks-box">
+                                                    {{ r.report_data.remarks }}
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="modal-footer report-footer">
+                                            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                                Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-sm download-btn">
+                                Download
+                            </button>
+                        </td>
+                    </tr>
+
+                    {%endfor%}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+</div>
+
+{% endblock %}

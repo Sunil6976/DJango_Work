@@ -1,0 +1,591 @@
+{% extends 'doctor_base.html' %}
+{% block title %}My Patients{% endblock %}
+{% block page_name %}Patients{% endblock %}
+
+{% block content %}
+
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h6 class="text-muted">Total Patients</h6>
+                    <h3>{{total_patients}}</h3>
+                </div>
+
+                <i class="fas fa-users fa-2x text-primary"></i>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h6 class="text-muted">Today's Patients</h6>
+                    <h3>{{today_patient}}</h3>
+                </div>
+
+                <i class="fas fa-user-check fa-2x text-success"></i>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!--YE SEARCH BAR KE LIYE H-->
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-3 align-items-center">
+
+                <!-- Patient ID Search -->
+                <div class="col-md-3">
+                    <input type="text" name="pid" class="form-control" placeholder="Search by Patient ID"
+                        value="{{request.GET.pid}}">
+                </div>
+
+                <!-- Patient Name Search -->
+                <div class="col-md-4">
+                    <input type="text" name="name" class="form-control" placeholder="Search patient name..."
+                        value="{{request.GET.name}}">
+                </div>
+
+                <!-- Gender Filter -->
+                <div class="col-md-3">
+                    <select name="gender" class="form-select">
+                        <option value="">All Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Filter Button -->
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100"><i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Patient List Card -->
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h5 class="mb-0">Patient List</h5>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Image</th>
+                        <th>Last Visit</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for p in complete_patient %}
+
+                    <tr>
+                        <td>{{p.patient.id}}</td>
+                        <td>{{p.patient.user.first_name}} {{p.patient.user.last_name}}</td>
+
+                        <td>{{p.patient.age}}</td>
+
+                        <td>{{p.patient.gender}}</td>
+
+                        <td>{{p.patient.phone}}</td>
+
+                        <td>{{p.patient.address}}</td>
+
+                        <td>
+                            <img src="{{p.patient.image.url}}" width="40" class="rounded-circle">
+                        </td>
+
+                        <td>{{p.date}}</td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#viewPatient{{p.id}}">
+                                View
+                            </button>
+
+                            <button class="btn btn-sm btn-success" data-bs-toggle="modal"
+                                data-bs-target="#prescription{{p.id}}">
+                                Prescription
+                            </button>
+
+                            <button class="btn btn-sm btn-info" data-bs-toggle="modal"
+                                data-bs-target="#reports{{p.id}}">
+                                Reports
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Patient Detail Modals -->
+{% for p in complete_patient %}
+
+<div class="modal fade" id="viewPatient{{p.id}}" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+
+            <div class="modal-header border-0">
+                <h5 class="fw-bold">Patient Profile</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <!-- LEFT SIDE -->
+                    <div class="col-md-4 border-end text-center">
+
+                        <img src="{{p.patient.image.url}}" width="120" height="120" class="rounded-circle mb-3"
+                            style="object-fit:cover;">
+
+                        <h5 class="fw-bold">
+                            {{p.patient.user.first_name}} {{p.patient.user.last_name}}
+                        </h5>
+
+                        <p class="text-muted mb-1">
+                            Patient ID : {{p.patient.id}}
+                        </p>
+
+                        <span class="badge bg-success mb-3">Active Patient</span>
+
+                        <hr>
+
+                        <div class="text-start">
+
+                            <p><strong>Age :</strong> {{p.patient.age}}</p>
+                            <p><strong>Gender :</strong> {{p.patient.gender}}</p>
+                            <p><strong>Phone :</strong> {{p.patient.phone}}</p>
+                            <p><strong>Email :</strong> {{p.patient.user.email}}</p>
+                            <p><strong>Address :</strong> {{p.patient.address}}</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT SIDE -->
+                    <div class="col-md-8">
+
+                        <h6 class="fw-bold mb-3">Appointment Details</h6>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-4">
+                                <div class="bg-light p-3 rounded">
+                                    <label class="text-muted small">Date</label>
+                                    <div class="fw-semibold">{{p.date}}</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="bg-light p-3 rounded">
+                                    <label class="text-muted small">Time</label>
+                                    <div class="fw-semibold">{{p.time}}</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="bg-light p-3 rounded">
+                                    <label class="text-muted small">Status</label>
+                                    <div>
+                                        <span class="badge bg-primary">{{p.status}}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <h6 class="fw-bold mb-2">Symptoms</h6>
+
+                        <div class="bg-light p-3 rounded">
+                            {{p.symptoms}}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-0">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!--***YE PRESCRIPTIONN MODAL H****-->
+
+<div class="modal fade" id="prescription{{p.id}}" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+
+            <div class="modal-header border-0">
+                <h5 class="fw-bold">Prescription Details</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <!-- LEFT SIDE SUMMARY -->
+                    <div class="col-md-4 border-end">
+
+                        <div class="text-center mb-4">
+
+                            <img src="{{p.patient.image.url}}" width="90" height="90" class="rounded-circle mb-2"
+                                style="object-fit:cover;">
+
+                            <h6 class="fw-bold mb-0">
+                                {{p.patient.user.first_name}} {{p.patient.user.last_name}}
+                            </h6>
+
+                            <small class="text-muted">
+                                Patient ID : {{p.patient.id}}
+                            </small>
+
+                        </div>
+
+
+                        <div class="bg-light rounded p-3 mb-3">
+
+                            <label class="text-muted small">Appointment Date</label>
+                            <div class="fw-semibold">{{p.prescription_set.first.date}}</div>
+
+                        </div>
+
+
+                        <div class="bg-light rounded p-3 mb-3">
+
+                            <label class="text-muted small">Time</label>
+                            <div class="fw-semibold">{{p.time}}</div>
+
+                        </div>
+
+
+                        <div class="bg-light rounded p-3">
+
+                            <label class="text-muted small">Next Visit</label>
+                            <div class="fw-semibold">{{p.prescription_set.first.next_visit}}</div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT SIDE MEDICAL DETAILS -->
+                    <div class="col-md-8">
+
+
+                        <!-- Symptoms -->
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold mb-2">Symptoms</h6>
+
+                            <div class="bg-light p-3 rounded">
+                                {{p.symptoms}}
+                            </div>
+
+                        </div>
+
+
+                        <!-- Diagnosis -->
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold mb-2">Diagnosis</h6>
+
+                            <div class="bg-light p-3 rounded">
+                                {{p.prescription_set.first.diagnosis}}
+                            </div>
+
+                        </div>
+
+
+                        <!-- Medicines -->
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold mb-2">Medicines</h6>
+
+                            <div class="bg-light p-3 rounded">
+                                {{p.prescription_set.first.medicines}}
+                            </div>
+
+                        </div>
+
+
+                        <!-- Tests -->
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold mb-2">Tests</h6>
+
+                            <div class="bg-light p-3 rounded">
+
+                                {% for t in p.prescription_set.first.tests.all %}
+                                {{t.test.name}} <br>
+                                {% empty %}
+                                No Tests
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+
+                        <!-- Advice -->
+                        <div>
+
+                            <h6 class="fw-bold mb-2">Advice</h6>
+
+                            <div class="bg-light p-3 rounded">
+                                {{p.prescription_set.first.advice}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer border-0">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+
+                <button class="btn btn-success">
+                    Download PDF
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!--**YE REPORT MODAL H***-->
+<div class="modal fade" id="reports{{p.id}}" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+
+            <!-- HEADER -->
+            <div class="modal-header border-0">
+                <h5 class="fw-bold">Patient Test Reports</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+
+            <div class="modal-body">
+
+                <!-- PATIENT INFO -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body d-flex align-items-center">
+
+                        <img src="{{p.patient.image.url}}" width="55" height="55" class="rounded-circle me-3"
+                            style="object-fit:cover;">
+
+                        <div>
+
+                            <h6 class="mb-0 fw-bold">
+                                {{p.patient.user.first_name}} {{p.patient.user.last_name}}
+                            </h6>
+
+                            <small class="text-muted">
+                                Patient ID : {{p.patient.id}}
+                            </small>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- TEST REPORTS -->
+
+                {% for t in p.prescription_set.first.tests.all %}
+
+                <div class="card shadow-sm border-0 mb-4">
+
+                    <div class="card-body">
+
+                        <!-- TEST HEADER -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div class="d-flex align-items-center">
+
+                                <i class="fas fa-vial text-primary me-2"></i>
+
+                                <div>
+
+                                    <h6 class="mb-0 fw-semibold">
+                                        {{t.test.name}}
+                                    </h6>
+
+                                    <small class="text-muted">Lab Test</small>
+
+                                </div>
+
+                            </div>
+
+
+                            {% if t.status == "Completed" %}
+                            <span class="badge bg-success px-3 py-2">
+                                Completed
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning px-3 py-2">
+                                Pending
+                            </span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- REPORT DATA -->
+
+                        {% if t.status == "Completed" %}
+
+                        <div class="table-responsive">
+
+                            <table class="table table-sm">
+
+                                <tbody>
+
+                                    {% for key,value in t.report_data.items %}
+
+                                    <tr>
+
+                                        <td class="fw-semibold text-capitalize">
+                                            {{key|title}}
+                                        </td>
+
+                                        <td class="text-muted">
+                                            {{value}}
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="bg-light p-3 rounded text-muted">
+                            Report not uploaded yet
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="text-center py-5 text-muted">
+
+                    <i class="fas fa-file-medical fs-1 mb-3"></i>
+
+                    <p>No Reports Available</p>
+
+                </div>
+
+                {% endfor %}
+
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="modal-footer border-0">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+{% endfor %}
+
+
+
+
+</div>
+
+{% endblock %}
+```

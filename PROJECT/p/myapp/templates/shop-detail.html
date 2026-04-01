@@ -7,6 +7,7 @@
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <meta content="" name="keywords">
         <meta content="" name="description">
+        
 
         <!-- Google Web Fonts -->
         <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
@@ -20,15 +21,15 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
         <!-- Libraries Stylesheet -->
-        <link href="static/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-        <link href="static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        <link href="/static/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+        <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
 
 
         <!-- Customized Bootstrap Stylesheet -->
-        <link href="static/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/static/css/bootstrap.min.css" rel="stylesheet">
 
         <!-- Template Stylesheet -->
-        <link href="static/css/style.css" rel="stylesheet">
+        <link href="/static/css/style.css" rel="stylesheet">
     </head>
 
     <body>
@@ -61,28 +62,19 @@
                     <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                         <span class="fa fa-bars text-primary"></span>
                     </button>
-                    <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
-                        <div class="navbar-nav mx-auto">
-                            <a href="{%url 'index'%}" class="nav-item nav-link">Home</a>
-                            <a href="{%url 'shop'%}" class="nav-item nav-link">Shop</a>
-                            <a href="{%url 'shop-detail'%}" class="nav-item nav-link">Shop Detail</a>
-                            <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
-                                <div class="dropdown-menu m-0 bg-secondary rounded-0">
-                                    <a href="{%url 'cart'%}" class="dropdown-item active">Cart</a>
-                                    <a href="{%url 'checkout'%}" class="dropdown-item">Chackout</a>
-                                    <a href="{%url 'testimonial'%}" class="dropdown-item">Testimonial</a>
-                                    <a href="{%url '404'%}" class="dropdown-item">404 Page</a>
-                                </div>
-                            </div>
-                            <a href="{%url 'contact'%}" class="nav-item nav-link">Contact</a>
-                        </div>
+                     <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                        
+                    </div>
                         <div class="d-flex m-3 me-0">
                             <button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search text-primary"></i></button>
                             {%if user.is_authenticated%}
                             <a href="{%url 'cart'%}" class="position-relative me-4 my-auto">
                                 <i class="fa fa-shopping-bag fa-2x"></i>
-                                <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">3</span>
+                                 <span id="cart-badge"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
+                                {% if cart_count == 0 %} style="display:none;" {% endif %}>
+                                {{ cart_count }}
+                            </span>
                             </a>
                             {%endif%}
                             <a href="{%url 'account'%}" class="my-auto me-4">
@@ -101,6 +93,9 @@
                             Register
                             </a>
                             {%endif%}
+                            <a href="{%url 'index'%}" class="btn btn-outline-primary btn-login my-auto me-4">
+                            Go Back
+                            </a>
                         </div>
                     </div>
                 </nav>
@@ -131,493 +126,198 @@
 
         <!-- Single Page Header start -->
         <div class="container-fluid page-header py-5">
-            <h1 class="text-center text-white display-6">Shop Detail</h1>
+            <h1 class="text-center text-white display-6">Product Details</h1>
            
         </div>
         <!-- Single Page Header End -->
 
+<div class="container py-5">
+    <div class="row g-0 border rounded">
 
-        <!-- Single Product Start -->
-        <div class="container-fluid py-5 mt-5">
-            <div class="container py-5">
-                <div class="row g-4 mb-5">
-                    <div class="col-lg-8 col-xl-9">
-                        <div class="row g-4">
-                            <div class="col-lg-6">
-                                <div class="border rounded">
-                                    <a href="#">
-                                        <img src="static/img/single-item.jpg" class="img-fluid rounded" alt="Image">
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <h4 class="fw-bold mb-3">Brocoli</h4>
-                                <p class="mb-3">Category: Vegetables</p>
-                                <h5 class="fw-bold mb-3">3,35 $</h5>
-                                <div class="d-flex mb-4">
-                                    <i class="fa fa-star text-secondary"></i>
-                                    <i class="fa fa-star text-secondary"></i>
-                                    <i class="fa fa-star text-secondary"></i>
-                                    <i class="fa fa-star text-secondary"></i>
-                                    <i class="fa fa-star"></i>
-                                </div>
-                                <p class="mb-4">The generated Lorem Ipsum is therefore always free from repetition injected humour, or non-characteristic words etc.</p>
-                                <p class="mb-4">Susp endisse ultricies nisi vel quam suscipit. Sabertooth peacock flounder; chain pickerel hatchetfish, pencilfish snailfish</p>
-                                <div class="input-group quantity mb-5" style="width: 100px;">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-minus rounded-circle bg-light border" >
-                                            <i class="fa fa-minus"></i>
-                                        </button>
-                                    </div>
-                                    <input type="text" class="form-control form-control-sm text-center border-0" value="1">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-plus rounded-circle bg-light border">
-                                            <i class="fa fa-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <a href="#" class="btn border border-secondary rounded-pill px-4 py-2 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                            </div>
-                            <div class="col-lg-12">
-                                <nav>
-                                    <div class="nav nav-tabs mb-3">
-                                        <button class="nav-link active border-white border-bottom-0" type="button" role="tab"
-                                            id="nav-about-tab" data-bs-toggle="tab" data-bs-target="#nav-about"
-                                            aria-controls="nav-about" aria-selected="true">Description</button>
-                                        <button class="nav-link border-white border-bottom-0" type="button" role="tab"
-                                            id="nav-mission-tab" data-bs-toggle="tab" data-bs-target="#nav-mission"
-                                            aria-controls="nav-mission" aria-selected="false">Reviews</button>
-                                    </div>
-                                </nav>
-                                <div class="tab-content mb-5">
-                                    <div class="tab-pane active" id="nav-about" role="tabpanel" aria-labelledby="nav-about-tab">
-                                        <p>The generated Lorem Ipsum is therefore always free from repetition injected humour, or non-characteristic words etc. 
-                                            Susp endisse ultricies nisi vel quam suscipit </p>
-                                        <p>Sabertooth peacock flounder; chain pickerel hatchetfish, pencilfish snailfish filefish Antarctic 
-                                            icefish goldeye aholehole trumpetfish pilot fish airbreathing catfish, electric ray sweeper.</p>
-                                        <div class="px-2">
-                                            <div class="row g-4">
-                                                <div class="col-6">
-                                                    <div class="row bg-light align-items-center text-center justify-content-center py-2">
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Weight</p>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <p class="mb-0">1 kg</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row text-center align-items-center justify-content-center py-2">
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Country of Origin</p>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Agro Farm</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row bg-light text-center align-items-center justify-content-center py-2">
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Quality</p>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Organic</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row text-center align-items-center justify-content-center py-2">
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Сheck</p>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Healthy</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row bg-light text-center align-items-center justify-content-center py-2">
-                                                        <div class="col-6">
-                                                            <p class="mb-0">Min Weight</p>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <p class="mb-0">250 Kg</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tab-pane" id="nav-mission" role="tabpanel" aria-labelledby="nav-mission-tab">
-                                        <div class="d-flex">
-                                            <img src="static/img/avatar.jpg" class="img-fluid rounded-circle p-3" style="width: 100px; height: 100px;" alt="">
-                                            <div class="">
-                                                <p class="mb-2" style="font-size: 14px;">April 12, 2024</p>
-                                                <div class="d-flex justify-content-between">
-                                                    <h5>Jason Smith</h5>
-                                                    <div class="d-flex mb-3">
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star"></i>
-                                                    </div>
-                                                </div>
-                                                <p>The generated Lorem Ipsum is therefore always free from repetition injected humour, or non-characteristic 
-                                                    words etc. Susp endisse ultricies nisi vel quam suscipit </p>
-                                            </div>
-                                        </div>
-                                        <div class="d-flex">
-                                            <img src="static/img/avatar.jpg" class="img-fluid rounded-circle p-3" style="width: 100px; height: 100px;" alt="">
-                                            <div class="">
-                                                <p class="mb-2" style="font-size: 14px;">April 12, 2024</p>
-                                                <div class="d-flex justify-content-between">
-                                                    <h5>Sam Peters</h5>
-                                                    <div class="d-flex mb-3">
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star text-secondary"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                    </div>
-                                                </div>
-                                                <p class="text-dark">The generated Lorem Ipsum is therefore always free from repetition injected humour, or non-characteristic 
-                                                    words etc. Susp endisse ultricies nisi vel quam suscipit </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tab-pane" id="nav-vision" role="tabpanel">
-                                        <p class="text-dark">Tempor erat elitr rebum at clita. Diam dolor diam ipsum et tempor sit. Aliqu diam
-                                            amet diam et eos labore. 3</p>
-                                        <p class="mb-0">Diam dolor diam ipsum et tempor sit. Aliqu diam amet diam et eos labore.
-                                            Clita erat ipsum et lorem et sit</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <form action="#">
-                                <h4 class="mb-5 fw-bold">Leave a Reply</h4>
-                                <div class="row g-4">
-                                    <div class="col-lg-6">
-                                        <div class="border-bottom rounded">
-                                            <input type="text" class="form-control border-0 me-4" placeholder="Yur Name *">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-6">
-                                        <div class="border-bottom rounded">
-                                            <input type="email" class="form-control border-0" placeholder="Your Email *">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <div class="border-bottom rounded my-4">
-                                            <textarea name="" id="" class="form-control border-0" cols="30" rows="8" placeholder="Your Review *" spellcheck="false"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <div class="d-flex justify-content-between py-3 mb-5">
-                                            <div class="d-flex align-items-center">
-                                                <p class="mb-0 me-3">Please rate:</p>
-                                                <div class="d-flex align-items-center" style="font-size: 12px;">
-                                                    <i class="fa fa-star text-muted"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                </div>
-                                            </div>
-                                            <a href="#" class="btn border border-secondary text-primary rounded-pill px-4 py-3"> Post Comment</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-xl-3">
-                        <div class="row g-4 fruite">
-                            <div class="col-lg-12">
-                                <div class="input-group w-100 mx-auto d-flex mb-4">
-                                    <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
-                                    <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
-                                </div>
-                                <div class="mb-4">
-                                    <h4>Categories</h4>
-                                    <ul class="list-unstyled fruite-categorie">
-                                        <li>
-                                            <div class="d-flex justify-content-between fruite-name">
-                                                <a href="#"><i class="fas fa-apple-alt me-2"></i>Apples</a>
-                                                <span>(3)</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex justify-content-between fruite-name">
-                                                <a href="#"><i class="fas fa-apple-alt me-2"></i>Oranges</a>
-                                                <span>(5)</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex justify-content-between fruite-name">
-                                                <a href="#"><i class="fas fa-apple-alt me-2"></i>Strawbery</a>
-                                                <span>(2)</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex justify-content-between fruite-name">
-                                                <a href="#"><i class="fas fa-apple-alt me-2"></i>Banana</a>
-                                                <span>(8)</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex justify-content-between fruite-name">
-                                                <a href="#"><i class="fas fa-apple-alt me-2"></i>Pumpkin</a>
-                                                <span>(5)</span>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <h4 class="mb-4">Featured products</h4>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded" style="width: 100px; height: 100px;">
-                                        <img src="static/img/featur-1.jpg" class="img-fluid rounded" alt="Image">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded" style="width: 100px; height: 100px;">
-                                        <img src="static/img/featur-2.jpg" class="img-fluid rounded" alt="">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded" style="width: 100px; height: 100px;">
-                                        <img src="static/img/featur-3.jpg" class="img-fluid rounded" alt="">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded me-4" style="width: 100px; height: 100px;">
-                                        <img src="static/img/vegetable-item-4.jpg" class="img-fluid rounded" alt="">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded me-4" style="width: 100px; height: 100px;">
-                                        <img src="static/img/vegetable-item-5.jpg" class="img-fluid rounded" alt="">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded me-4" style="width: 100px; height: 100px;">
-                                        <img src="static/img/vegetable-item-6.jpg" class="img-fluid rounded" alt="">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-center my-4">
-                                    <a href="#" class="btn border border-secondary px-4 py-3 rounded-pill text-primary w-100">Vew More</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <div class="position-relative">
-                                    <img src="static/img/banner-fruits.jpg" class="img-fluid w-100 rounded" alt="">
-                                    <div class="position-absolute" style="top: 50%; right: 10px; transform: translateY(-50%);">
-                                        <h3 class="text-secondary fw-bold">Fresh <br> Fruits <br> Banner</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <h1 class="fw-bold mb-0">Related products</h1>
-                <div class="vesitable">
-                    <div class="owl-carousel vegetable-carousel justify-content-center">
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-6.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Parsely</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$4.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-1.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Parsely</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$4.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-3.png" class="img-fluid w-100 rounded-top bg-light" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Banana</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$7.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-4.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Bell Papper</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$7.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-5.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Potatoes</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$7.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-6.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Parsely</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$7.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-5.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Potatoes</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$7.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="border border-primary rounded position-relative vesitable-item">
-                            <div class="vesitable-img">
-                                <img src="static/img/vegetable-item-6.jpg" class="img-fluid w-100 rounded-top" alt="">
-                            </div>
-                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">Vegetable</div>
-                            <div class="p-4 pb-0 rounded-bottom">
-                                <h4>Parsely</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod te incididunt</p>
-                                <div class="d-flex justify-content-between flex-lg-wrap">
-                                    <p class="text-dark fs-5 fw-bold">$7.99 / kg</p>
-                                    <a href="#" class="btn border border-secondary rounded-pill px-3 py-1 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- LEFT BOX : IMAGE -->
+        <div class="col-lg-5 p-4 text-center position-relative">
+
+            <!-- Quantity Badge -->
+    {% if product.qty > 50 %}
+    
+    <span
+        class="badge bg-success text-white px-3 py-2 position-absolute rounded-pill"
+        style="top:15px; right:-10px;">
+        In Stock
+    </span>
+
+{% elif product.qty > 0 and product.qty <= 50 %}
+    
+    <span
+        class="badge bg-warning text-dark px-3 py-2 position-absolute rounded-pill"
+        style="top:15px; right:-10px;">
+        Only {{ product.qty|floatformat:0 }} Left
+    </span>
+
+{% else %}
+    
+    <span
+        class="badge bg-danger text-white px-3 py-2 position-absolute rounded-pill"
+        style="top:15px; right:-10px;">
+        Out Of Stock
+    </span>
+
+{% endif %}
+
+        <div>
+            <img src="/media/{{product.image}}"
+                 class="img-fluid rounded"
+                 alt="Fresh Chilli">
+          
+
+    
+<div id="main-qty-box" class="mt-3">
+
+{% if in_cart %}
+<div class="d-flex justify-content-center">
+
+    <div class="input-group input-group-sm" style="width:140px;">
+
+        <button class="btn btn-outline-warning"
+            onclick="changeMainQty({{product.id}},'minus')">−</button>
+
+        <input type="text"
+               id="mainqty"
+               class="form-control text-center"
+               data-stock="{{product.qty}}"
+               value="{{qty}}"
+               readonly>
+
+        <button class="btn btn-outline-warning"
+            onclick="changeMainQty({{product.id}},'plus')">+</button>
+
+    </div>
+
+</div>
+{% endif %}
+
+</div>
+
+
+
+
+</div>
+
+        </div>
+        <!-- Quantity Box -->
+        
+
+        <!-- CENTER LINE -->
+        <div class="col-lg-1 d-flex justify-content-center">
+            <div style="width:1px; background-color:#dee2e6;"></div>
+        </div>
+
+        <!-- RIGHT BOX : CONTENT -->
+        <div class="col-lg-5 p-4">
+
+            <small class="text-muted">Fresh Vegetables</small>
+            <h3 class="fw-bold">{{product.name}}</h3>
+
+            <div class="mb-2">
+                ⭐⭐⭐⭐☆ <span class="text-muted">(4.0)</span>
+            </div>
+
+            <p class="mb-1"><strong>Brand:</strong> GreenLeaf Organics</p>
+            <p class="mb-1"><strong>SKU:</strong> VEG-TOM-001</p>
+            <p class="mb-2">
+                <strong>Availability: </strong>
+                <span class="text-success">{{product.qty}}</span>
+            </p>
+
+            <h4 class="text-success fw-bold">₹45 / kg</h4>
+
+            <ul class="list-unstyled mb-3">
+                <li>✓ 100% Fresh & Organic Produce</li>
+                <li>✓ Directly Sourced from Local Farmers</li>
+                <li>✓ No Preservatives or Artificial Ripening</li>
+                <li>✓ Rich in Vitamin C & Antioxidants</li>
+            </ul>
+
+            <p class="text-warning">
+                Store in a cool and dry place. Refrigerate for extended freshness.
+            </p>
+
+            <ul class="list-unstyled small mb-3">
+                <li>🚚 Delivery within 24–48 hours</li>
+                <li>💳 Cash on Delivery & Online Payment Available</li>
+                <li>🔄 Easy 7-Day Replacement Policy</li>
+            </ul>
+
+            <hr>
+            
+          <div id="main-cart-btn">
+
+{% if in_cart %}
+
+    <button class="btn btn-danger w-100 rounded-pill"
+        onclick="removeMainCart({{product.id}})">
+        <i class="fa fa-trash me-2"></i> Remove from Cart
+    </button>
+
+{% else %}
+
+    <button class="btn btn-success w-100 rounded-pill"
+        onclick="addMainCart({{product.id}})">
+        <i class="fa fa-shopping-bag me-2"></i> Add to Cart
+    </button>
+
+{% endif %}
+
+</div>
+
+
+
+            
+            
+
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- RELATED PRODUCTS -->
+ <div class="container py-5">
+
+    <!-- HEADING -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="fw-bold">Related Products</h3>
+            <p class="text-muted">You may also like these products</p>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="row g-4" id="related_data">
+      
+
+        <!-- PRODUCT 1 -->
+        <!-- <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card border-0 shadow-sm h-100 text-center">
+                <img src="" class="card-img-top" alt="">
+                <div class="card-body">
+                    <small class="text-muted">Vegetables</small>
+                    <h6 class="fw-bold"></h6>
+                    ⭐⭐⭐⭐☆
+                    <p class="text-success fw-bold mt-1"></p>
                 </div>
             </div>
-        </div>
+        </div> -->
+
+        
+
+    </div>
+    
+</div>
+
+
+<!-- Product Details Section End -->
+
         <!-- Single Product End -->
     
 
@@ -686,7 +386,7 @@
                             <p>Email: Example@gmail.com</p>
                             <p>Phone: +0123 4567 8910</p>
                             <p>Payment Accepted</p>
-                            <img src="static/img/payment.png" class="img-fluid" alt="">
+                            <img src="/static/img/payment.png" class="img-fluid" alt="">
                         </div>
                     </div>
                 </div>
@@ -721,13 +421,284 @@
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="static/lib/easing/easing.min.js"></script>
-    <script src="static/lib/waypoints/waypoints.min.js"></script>
-    <script src="static/lightbox/js/lightbox.min.js"></script>
-    <script src="static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="/static/lib/easing/easing.min.js"></script>
+    <script src="/static/lib/waypoints/waypoints.min.js"></script>
+    <script src="/static/lightbox/js/lightbox.min.js"></script>
+    <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Template Javascript -->
-    <script src="static/js/main.js"></script>
+    <script src="/static/js/main.js"></script>
+
+    <script>
+    PRODUCT_ID = {{ product.id }}
+
+    $(document).ready(function(){
+            RelatedProduct(PRODUCT_ID)
+        })
+
+    function RelatedProduct(pid){
+
+    $.get('/related_product/', {pid}, function(rt){
+
+        let related_data = ''
+
+        rt.products.map(ele => {
+
+            /* =========================
+               📦 STOCK TAG
+            ========================= */
+            let stockText = ''
+            let stockClass = ''
+
+            if (ele.stock_qty <= 0){
+                stockText = 'Out of stock'
+                stockClass = 'bg-danger'
+            }
+            else if (ele.stock_qty <= 50){
+                stockText = `Only ${parseInt(ele.stock_qty)} left`
+                stockClass = 'bg-warning text-dark'
+            }
+            else{
+                stockText = 'In stock'
+                stockClass = 'bg-success'
+            }
+
+            /* =========================
+               🛒 CART BUTTON
+            ========================= */
+            let cartButton = ''
+
+            if (ele.stock_qty <= 0){
+                cartButton = `
+                    <button class="btn btn-secondary rounded-pill px-3 btn-sm" disabled>
+                        Out of stock
+                    </button>
+                `
+            }
+            else if (ele.in_cart){
+                cartButton = `
+                    <a class="btn border border-secondary rounded-pill px-3 text-danger btn-sm"
+                       onclick="deletecart(${ele.id})">
+                       <i class="fa fa-trash me-1"></i>
+                       Remove
+                    </a>
+                `
+            }
+            else{
+                cartButton = `
+                    <a class="btn border border-secondary rounded-pill px-3 text-success btn-sm"
+                       onclick="addtocart(${ele.id})">
+                       <i class="fa fa-shopping-bag me-1 text-success"></i>
+                       Add
+                    </a>
+                `
+            }
+
+            /* =========================
+               📦 QUANTITY UI
+            ========================= */
+            let qtyUI = ''
+
+            if (ele.in_cart && ele.stock_qty > 0){
+                qtyUI = `
+                    <div class="input-group mt-2" id="qtybutton-${ele.id}">
+                        <button class="btn border border-secondary text-success btn-sm"
+                                onclick="changeqty(${ele.id},'minus')">−</button>
+
+                        <span class="form-control text-center"
+                              id="qty-${ele.id}">
+                              ${parseInt(ele.qty)}
+                        </span>
+
+                        <button class="btn border border-secondary text-success btn-sm"
+                                onclick="changeqty(${ele.id},'plus')" 
+                                ${ele.qty >= ele.stock_qty ? 'disabled' : ''}>+</button>
+                    </div>
+                `
+            }
+
+            /* =========================
+               🧱 PRODUCT CARD
+            ========================= */
+            related_data += `
+                <div class="col-md-3">
+                    <div class="card product-card position-relative p-3 h-100">
+
+                        <span class="badge ${stockClass} position-absolute rounded-pill px-3 py-2"
+                              style="top:10px; right:10px; z-index:10;">
+                            ${stockText}
+                        </span>
+
+                        <img src="${ele.image}" 
+                             class="card-img-top" 
+                             alt="" 
+                             onclick="ProductDetail(${ele.id})">
+
+                        <div class="card-body p-2">
+
+                            <h6 class="mt-2">${ele.name}</h6>
+
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <p class="text-dark fs-5 fw-bold mb-0">
+                                    ₹ ${ele.price} / kg
+                                </p>
+                                ${cartButton}
+                            </div>
+
+                            ${qtyUI}
+
+                        </div>
+                    </div>
+                </div>
+            `
+        })
+
+        $('#related_data').html(related_data)
+    })
+}
+
+
+
+    function addtocart(pid){
+    $.get('addtocart',{pid},function(rt){
+
+        if (rt=='AnonymousUser'){
+            location.href='/login/'
+        }
+        else{
+            // Always reload products from backend
+            getproducts(currentCategory)
+             updateCartCount()
+
+            // Also refresh search if open
+            let searchvalue = $('#searchInput').val()
+            if(searchvalue){
+                search(searchvalue)
+            }
+        }
+    })
+}
+
+
+         function changeqty(pid,action){
+            $.get('changeqty',{pid,action},function(rt){
+                if (rt.status=='success'){
+                    $('#qty-' +pid).text(rt.qty)
+                     $('#addcart-' + pid).hide()
+                        $('#qtybutton-' + pid).show()
+                        $('#removecart-' + pid).show()
+                    }
+                    if(rt.status == 'max'){
+                        alert("Maximum stock reached")
+                    }
+                if(rt.status=='removed'){
+                    searchvalue=$('#searchInput').val()
+                    if (searchvalue){
+                        search(searchvalue)
+                    }
+                    else{
+                        getproducts(currentCategory)
+                        updateCartCount()
+                    }  
+                }
+            })
+        }
+        
+        function deletecart(pid){
+            $.get('deletecart',{pid},function(rt){
+            if(rt.status=="success"){
+                searchvalue=$('#searchInput').val()
+                if (searchvalue){
+                    search(searchvalue)
+                }
+                else{
+                getproducts(currentCategory)
+                updateCartCount()
+                }
+            }
+            })
+        }
+
+             
+        function updateCartCount(){
+        $.get('/getcartcount/', function(count){
+
+            if(count > 0){
+                $('#cart-badge').text(count);
+                $('#cart-badge').show();
+            } else {
+                $('#cart-badge').hide();
+            }
+
+    });
+}
+
+
+
+function addMainCart(pid){
+
+    $.get('/addtocart/',{pid},function(rt){
+
+        if(rt == 'AnonymousUser'){
+            location.href='/login/'
+            return
+        }
+
+        // button change only
+        $('#main-cart-btn').html(`
+            <button class="btn btn-danger w-100 rounded-pill"
+                onclick="removeMainCart(${pid})">
+                <i class="fa fa-trash me-2"></i> Remove from Cart
+            </button>
+        `)
+
+        // show qty box
+        location.reload()
+    })
+}
+
+
+function removeMainCart(pid){
+    $.get('/deletecart/',{pid},function(rt){
+        location.reload()
+    })
+}
+
+
+
+function changeMainQty(pid,action){
+
+    $.get('/changeqty/',{pid:pid,action:action},function(rt){
+
+        let input = document.getElementById("mainqty")
+        if(!input) return
+
+        if(rt.status=='removed'){
+            location.reload()
+            return
+        }
+
+        // ⭐ SERVER VALUE USE KARO
+        input.value = rt.qty
+
+    })
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
     </body>
 
 </html>

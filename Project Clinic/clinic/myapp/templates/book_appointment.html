@@ -1,0 +1,106 @@
+{% extends 'patient_base.html' %}
+
+{% block title %}Book Appointment{% endblock %}
+{% block page_name %}Book Appointment{% endblock %}
+
+{% block content %}
+
+<div class="card-box p-5">
+
+    <div class="mb-4">
+        <h4 class="fw-bold">
+            <i class="fa fa-calendar-plus text-primary me-2"></i>
+            Book Appointment
+        </h4>
+        <small class="text-muted">
+            Fill the details below to schedule your visit
+        </small>
+    </div>
+
+    <form method="POST" action="{%url 'book_appointment'%}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="patient_book_appointment">
+
+        <div class="row g-4">
+
+            <!-- Speciality -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Speciality</label>
+                <select class="form-select form-select-lg" name="clinic" id="clinic" onchange="Doctor(value)">
+                    <option value="0">Select Speciality</option>
+                </select>
+            </div>
+
+            <!-- Doctor -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Doctor</label>
+                <select class="form-select form-select-lg" name="doctor" id="doctor">
+                    <option value="0">Select Doctor</option>
+                </select>
+            </div>
+
+            <!-- Date -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Date</label>
+                <input type="date" class="form-control form-control-lg" name="date">
+            </div>
+
+            <!-- Time -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Time</label>
+                <input type="time" class="form-control form-control-lg" name="time">
+            </div>
+
+            <!-- Notes -->
+            <div class="col-12">
+                <label class="form-label fw-semibold">Symptoms / Notes</label>
+                <textarea rows="4"
+                          class="form-control form-control-lg"
+                          placeholder="Describe your symptoms..." name="symptoms"></textarea>
+            </div>
+
+        </div>
+
+        <div class="mt-4 text-end">
+            <button type="submit"
+                    class="btn btn-primary btn-lg btn-rounded px-4">
+                <i class="fa fa-check me-1"></i>
+                Confirm Appointment
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<!--#####ye clinic or doctor lane ke funtion h-->
+<script>
+    $(document).ready(function(){
+        Clinic()
+    })
+
+
+    function Clinic(){
+        $.get('clinic',{},function(rt){
+            var option='<option value="0">select clinic</option>'
+            rt.clinics.map(ele=>{
+                option+=`<option value=${ele.id}>${ele.clinic_name}</option>`
+            })
+            $('#clinic').html(option)
+        })
+    }
+    function Doctor(cid){
+        $.get('doctor',{cid},function(rt){
+            var option='<option value="0">select doctor</option>'
+            rt.doctor.map(ele=>{
+                option+=`<option value=${ele.id}>Dr. ${ele.user__first_name} ${ele.user__last_name}</option>`
+            })
+            $('#doctor').html(option)
+        })
+    }
+
+
+
+</script>
+
+{% endblock %}

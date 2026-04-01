@@ -1,0 +1,417 @@
+{% extends 'doctor_base.html' %}
+{% block title %}Prescriptions{% endblock %}
+{% block page_name %}Prescriptions{% endblock %}
+
+{% block content %}
+
+<style>
+    .prescription-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        border: 1px solid #eef2f7;
+    }
+
+    .summary-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2f7;
+    }
+
+    .table thead {
+        background: #f8fafc;
+    }
+
+    .table td {
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    /* medicine pills */
+
+    .medicine-pill {
+        display: inline-block;
+        background: #eef2ff;
+        color: #4338ca;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 2px;
+    }
+
+    /* test pills */
+
+    .test-pill {
+        display: inline-block;
+        background: #ecfdf5;
+        color: #059669;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 2px;
+    }
+
+    .tag-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-completed {
+        background: #e2e8f0;
+        color: #475569;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .patient-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .patient-avatar-large {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 600;
+        margin: auto;
+    }
+
+    .action-btns {
+        display: flex;
+        gap: 6px;
+    }
+
+    .data-box {
+        background: #f8fafc;
+        padding: 14px;
+        border-radius: 10px;
+        margin-top: 6px;
+        border: 1px solid #f1f5f9;
+    }
+</style>
+
+
+<!-- SUMMARY CARDS -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="summary-card">
+            <h6>Total Prescriptions</h6>
+            <h4 class="text-primary">{{total_prescription}}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="summary-card">
+            <h6>Today's Prescriptions</h6>
+            <h4 class="text-success">{{today_prescription}}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="summary-card">
+            <h6>Active Treatments</h6>
+            <h4 class="text-warning">{{active_prescription}}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="summary-card">
+            <h6>Completed Visits</h6>
+            <h4 class="text-danger">{{complete_prescription}}</h4>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- SEARCH BAR -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-md-3">
+                    <input type="text" name="patient" class="form-control" placeholder="Search patient name..."
+                        value="{{request.GET.patient}}">
+                </div>
+
+                <div class="col-md-2">
+                    <input type="date" name="date" class="form-control" value="{{request.GET.date}}">
+                </div>
+
+                <div class="col-md-2">
+                    <select name="status" class="form-select">
+                        <option value="">All Status</option>
+                        <option>Active</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- PRESCRIPTION TABLE -->
+
+<div class="prescription-card">
+
+    <h5 class="mb-4">
+        <i class="fas fa-file-prescription me-2"></i>
+        Prescription Records
+    </h5>
+
+    <table class="table table-hover align-middle">
+
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Diagnosis</th>
+                <th>Medicines</th>
+                <th>Tests</th>
+                <th>Next Visit</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for p in prescription %}
+
+            <tr>
+
+                <td>
+                    <div class="d-flex align-items-center">
+
+                        <div class="patient-avatar">
+                            {{p.patient.user.first_name|slice:":1"}}
+                        </div>
+
+                        <div>
+
+                            <div class="fw-semibold">
+                                {{p.patient.user.first_name}} {{p.patient.user.last_name}}
+                            </div>
+
+                            <small class="text-muted">
+                                Patient ID : {{p.patient.id}}
+                            </small>
+
+                        </div>
+
+                    </div>
+                </td>
+
+                <td>{{p.appointment.date}}</td>
+
+                <td>{{p.diagnosis}}</td>
+
+                <td>
+
+                    <div class="tag-container">
+                        <span class="medicine-pill">{{p.medicines}}</span>
+                    </div>
+
+                </td>
+
+                <td>
+
+                    <div class="tag-container">
+
+                        {% for t in p.tests.all %}
+                        <span class="test-pill">{{t.test.name}}</span>
+                        {% empty %}
+                        <span class="text-muted small">No Tests</span>
+                        {% endfor %}
+
+                    </div>
+
+                </td>
+
+                <td>{{p.next_visit}}</td>
+
+                <td>
+
+                    {% if p.next_visit %}
+                    <span class="status-active">Active</span>
+                    {% else %}
+                    <span class="status-completed">Completed</span>
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <div class="action-btns">
+
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                            data-bs-target="#prescriptionModal{{p.id}}">
+                            View
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-print"></i>
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+
+            <!-- MODAL -->
+
+            <div class="modal fade" id="prescriptionModal{{p.id}}">
+
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header bg-primary text-white">
+
+                            <h5 class="modal-title">Prescription Details</h5>
+
+                            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                        </div>
+
+
+                        <div class="modal-body">
+
+                            <div class="row">
+
+                                <div class="col-md-4 border-end">
+
+                                    <div class="text-center mb-3">
+
+                                        <div class="patient-avatar-large">
+                                            {{p.patient.user.first_name|slice:":1"}}
+                                        </div>
+
+                                        <h5 class="mt-2">
+                                            {{p.patient.user.first_name}} {{p.patient.user.last_name}}
+                                        </h5>
+
+                                        <p class="text-muted">
+                                            Patient ID : {{p.patient.id}}
+                                        </p>
+
+                                    </div>
+
+                                    <hr>
+
+                                    <p><strong>Age :</strong> {{p.patient.age}}</p>
+                                    <p><strong>Gender :</strong> {{p.patient.gender}}</p>
+                                    <p><strong>Phone :</strong> {{p.patient.phone}}</p>
+
+                                </div>
+
+
+                                <div class="col-md-8">
+
+                                    <h6 class="text-muted">Diagnosis</h6>
+                                    <div class="data-box">{{p.diagnosis}}</div>
+
+                                    <h6 class="text-muted mt-3">Medicines</h6>
+                                    <div class="data-box">{{p.medicines}}</div>
+
+                                    <h6 class="text-muted mt-3">Tests Recommended</h6>
+
+                                    <div class="data-box">
+
+                                        {% for t in p.tests.all %}
+                                        <span class="badge bg-success">{{t.test.name}}</span>
+                                        {% empty %}
+                                        No Tests
+                                        {% endfor %}
+
+                                    </div>
+
+                                    <h6 class="text-muted mt-3">Doctor Advice</h6>
+                                    <div class="data-box">{{p.advice}}</div>
+
+                                    <h6 class="text-muted mt-3">Next Visit</h6>
+                                    <div class="data-box">{{p.next_visit}}</div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="modal-footer">
+
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">
+                                Close
+                            </button>
+
+                            <button class="btn btn-primary">
+                                Print Prescription
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

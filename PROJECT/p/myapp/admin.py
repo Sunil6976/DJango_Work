@@ -2,9 +2,6 @@ from django.contrib import admin
 from myapp.models import *
 # Register your models here.
 
-from django.contrib import admin
-from myapp.models import *
-
 admin.site.register(Category)
 admin.site.register(Products)
 admin.site.register(AddtoCart)

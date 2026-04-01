@@ -1,0 +1,401 @@
+{% extends 'doctor_base.html' %}
+{% block title %}My Appointments{% endblock %}
+{% block page_name %}Appointments Management{% endblock %}
+
+{% block content %}
+
+<style>
+
+.summary-card{
+    background:#ffffff;
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.05);
+    border:1px solid #f1f1f1;
+    transition:0.3s;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+}
+
+.summary-number{
+    font-size:24px;
+    font-weight:700;
+}
+
+.filter-box{
+    background:#ffffff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.05);
+    border:1px solid #f1f1f1;
+}
+
+.table-box{
+    background:#ffffff;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.05);
+    border:1px solid #f1f1f1;
+}
+
+.badge-status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+.pro-test-dropdown{
+    width:100%;
+    border:1px solid #ced4da;
+    border-radius:8px;
+    background:#fff;
+}
+
+.pro-test-dropdown{
+    width:100%;
+    border:1px solid #ced4da;
+    border-radius:8px;
+    background:#fff;
+}
+
+.pro-summary{
+    list-style:none;
+    padding:10px 14px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.pro-summary::-webkit-details-marker{
+    display:none;
+}
+
+.pro-summary::after{
+    content:"▼";
+    float:right;
+    font-size:12px;
+    color:#6c757d;
+}
+
+.pro-test-dropdown[open] .pro-summary::after{
+    content:"▲";
+}
+
+.pro-body{
+    border-top:1px solid #e9ecef;
+    max-height:160px;
+    overflow-y:auto;
+}
+
+.pro-dropdown{
+    width:100%;
+    border:1px solid #ced4da;
+    border-radius:8px;
+    background:#fff;
+    transition:0.3s;
+}
+
+/* input look */
+.pro-summary{
+    list-style:none;
+    padding:10px 14px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* remove default arrow */
+.pro-summary::-webkit-details-marker{
+    display:none;
+}
+
+/* custom arrow */
+.pro-summary::after{
+    content:"▼";
+    float:right;
+    font-size:12px;
+    color:#6c757d;
+}
+
+/* open arrow */
+.pro-dropdown[open] .pro-summary::after{
+    content:"▲";
+}
+
+/* dropdown body */
+.pro-body{
+    border-top:1px solid #e9ecef;
+    max-height:150px;
+    overflow-y:auto;
+}
+
+/* ROW DESIGN (IMPORTANT 🔥) */
+.pro-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 14px;
+    border-bottom:1px solid #f1f1f1;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+/* hover */
+.pro-item:hover{
+    background:#f8fafc;
+}
+
+/* checkbox style */
+.pro-item input{
+    transform:scale(1.1);
+}
+
+/* better spacing */
+.pro-item span{
+    font-size:14px;
+}
+
+</style>
+
+<!-- ================== TOP SUMMARY ================== -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="summary-card text-center">
+            <p class="text-muted mb-1">Total</p>
+            <div class="summary-number text-primary">{{ total_appointments }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="summary-card text-center">
+            <p class="text-muted mb-1">Pending</p>
+            <div class="summary-number text-warning">{{ pending_appointments }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="summary-card text-center">
+            <p class="text-muted mb-1">Completed</p>
+            <div class="summary-number text-success">{{ completed_appointments }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="summary-card text-center">
+            <p class="text-muted mb-1">Cancelled</p>
+            <div class="summary-number text-danger">{{ cancelled_appointments }}</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================== SEARCH & FILTER ================== -->
+
+<div class="filter-box mb-4">
+
+    <form method="GET">
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control"
+                       placeholder="Search patient name..." value="{{request.GET.search}}">
+            </div>
+
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Approved</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <input type="date" name="date" class="form-control" value="{{request.GET.date}}">
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-primary">
+                    <i class="fa fa-filter me-1"></i> Filter
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+<!-- ================== ADVANCED TABLE ================== -->
+
+<div class="table-box">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">All Appointments</h5>
+        <small class="text-muted">{{ total_appointments }} records found</small>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle table-hover">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Symptoms</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+                <tr>
+
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                 style="width:40px;height:40px;">
+                                 {{ appointment.patient.user.first_name|slice:":1" }}
+                            </div>
+                            {{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}
+                        </div>
+                    </td>
+
+                    <td>{{ appointment.date }}</td>
+
+                    <td>{{ appointment.time }}</td>
+
+                    <td>
+                        <span class="text-muted">
+                            {{ appointment.symptoms|truncatechars:30 }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if appointment.status == "Pending" %}
+                            <span class="badge bg-warning badge-status">Pending</span>
+                        {% elif appointment.status == "Approved" %}
+                            <span class="badge bg-success badge-status">Approved</span>
+                        {% elif appointment.status == "Completed" %}
+                            <span class="badge bg-primary badge-status">Completed</span>
+                        {% elif appointment.status == "Cancelled" %}
+                            <span class="badge bg-danger badge-status">Cancelled</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+
+                           <a href="" class="btn btn-primary btn-sm">View</a>
+                            {% if appointment.status == "Pending" %}
+                            <a href="{%url 'accept_appointment' appointment.id%}?next={{request.path}}" class="btn btn-success btn-sm">Accept</a>
+                            <a href="{%url 'cancel_appointment' appointment.id%}?next={{request.path}}" class="btn btn-danger btn-sm">Cancel</a>
+                            {% endif %}
+
+                            {% if appointment.status == "Approved" %}
+                            <button class="btn btn-warning btn-sm px-3 py-2 shadow-sm" data-bs-toggle="modal" data-bs-target="#prescriptionModal{{appointment.id}}"><i class="fa-solid fa-file-medical me-2"></i>Prescription</button>
+                            {% endif %}
+
+                        </div>
+                    </td>
+
+                </tr>
+
+<!--**isko loop ke andar rkhna padega kyuki ye appointments ka sara data bhi iske andar h***-->
+<!--******************this is the add priscription modal*****************************-->
+<div class="modal fade" id="prescriptionModal{{appointment.id}}" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+
+        <!-- Header -->
+        <div class="modal-header bg-primary text-white rounded-top-4">
+            <h5 class="modal-title"><i class="fa-solid fa-notes-medical me-2"></i>Add Prescription</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+            <form method="POST" action="{% url 'add_prescription' %}">
+            <input type="hidden" name="next" value="doctor_my_appointment">
+            {% csrf_token %}
+            <input type="hidden" name="appointment" value="{{appointment.id}}">
+
+        <!-- Body -->
+            <div class="modal-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Patient</label>
+                            <input type="text" class="form-control" value="{{appointment.patient.user.first_name}} {{appointment.patient.user.last_name}}" readonly></div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Doctor</label>
+                            <input type="text" class="form-control" value="Dr. {{appointment.doctor.user.first_name}} {{appointment.doctor.user.last_name}}" readonly></div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Diagnosis</label>
+                            <textarea class="form-control" name="diagnosis" rows="2" placeholder="Enter diagnosis"></textarea></div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Medicines</label>
+                            <textarea class="form-control" name="medicines" rows="2" placeholder="Medicine - Dose - Duration"></textarea></div>
+                           
+     <div class="col-md-12">
+    <label class="form-label fw-semibold">Tests</label>
+
+    <div class="test-box border rounded-3 p-2" style="max-height:150px; overflow-y:auto;">
+
+        {% for t in tests %}
+        <label class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom">
+            
+            <span>{{ t.name }}</span>
+
+            <input type="checkbox" name="test[]" value="{{ t.id }}">
+
+        </label>
+        {% endfor %}
+
+    </div>
+</div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Advice</label>
+                            <textarea class="form-control" name="advice" rows="2" placeholder="Rest, Diet etc"></textarea></div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Next Visit</label>
+                            <input type="date" class="form-control" name="next_visit"></div>
+
+                </div>
+            </div>
+
+        <!-- Footer -->
+            <div class="modal-footer bg-light rounded-bottom-4">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-success px-4"><i class="fa-solid fa-floppy-disk me-2"></i>Save Prescription</button>
+            </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">
+                        No appointments found
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+
+
+{% endblock %}

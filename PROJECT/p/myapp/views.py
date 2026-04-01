@@ -1,4 +1,6 @@
+from email.policy import default
 from inspect import signature
+from unicodedata import category
 from django.shortcuts import render,redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import login,logout,authenticate
@@ -9,6 +11,7 @@ from django.views.decorators.csrf import csrf_exempt
 import razorpay
 from django.core.mail import send_mail
 from django.conf import settings
+from django.db import transaction
 
 
 # Create your views here.
@@ -28,7 +31,9 @@ def register(request):
             user.set_password(password)
             user.save()
             RegisterInfo.objects.create(user=user)
-            return render(request,'register.html',{'msg':'Registration Successfully!!'})
+            login(request,user)
+            return redirect('index')
+            # return render(request,'register.html',{'msg':'Registration Successfully!!'})
     return render(request,'register.html')
 
 
@@ -88,7 +93,7 @@ def cart(request):
     return render(request,'cart.html',{'cart':cart,"subtotal":sum})
 
 
-
+@login_required(login_url='login')
 def addtocart(request):
     # 1️⃣ URL se product id uthao
     # 2️⃣ Product ka data lao
@@ -105,33 +110,64 @@ def addtocart(request):
     if user.is_anonymous:
         return HttpResponse(user)
     else:
-        isexist=AddtoCart.objects.filter(user=user,product=product)
-        if (len(isexist)>=1):
-            isexist[0].Qty = isexist[0].Qty+1
-            isexist[0].save()
-            return HttpResponse("product added successfully")
+        # cart=AddtoCart.objects.filter(user=user,product=product).first()
+        # if (len(isexist)>=1):
+        #     isexist[0].Qty = isexist[0].Qty+1
+        #     isexist[0].save()
+        # else:
+        #     AddtoCart.objects.create(user=user,product=product,Qty=1)
+        #     return JsonResponse({'status':'success',"qty":isexist.Qty})
+        cart = AddtoCart.objects.filter(user=user, product=product).first()
+        if cart:
+            cart.Qty += 1
+            cart.save()
         else:
-            AddtoCart.objects.create(user=user,product=product,Qty=1)
-            return HttpResponse('product added to cart')
+            cart = AddtoCart.objects.create(
+            user=user,
+            product=product,
+            Qty=1)
+        return JsonResponse({'status': 'success', 'qty': cart.Qty})
 
 
 def changeqty(request):
-    cid=request.GET.get('cid')
-    qty=request.GET.get('qty')
-    cart=AddtoCart.objects.get(pk=cid)
-    if int(qty)<=0:
-        cart.delete()
-    else:
-        cart.Qty=qty
+    pid = request.GET.get('pid')
+    action = request.GET.get('action')
+    user = request.user
+
+    cart = AddtoCart.objects.get(user=user, product_id=pid)
+
+    if action == 'plus':
+        if cart.Qty < cart.product.qty:
+            cart.Qty += 1
+            cart.save()
+            return JsonResponse({'status':'success','qty':cart.Qty})
+        else:
+            return JsonResponse({'status':'max','qty':cart.Qty})
+
+    if action == 'minus':
+        cart.Qty -= 1
+        if cart.Qty <= 0:
+            cart.delete()
+            return JsonResponse({'status':'removed','qty':0})
+
         cart.save()
-    return HttpResponse('cart updated')
+        return JsonResponse({'status':'success','qty':cart.Qty})
+
 
 
 def deletecart(request):
-    cid=request.GET.get('cid')
-    cart=AddtoCart.objects.get(pk=cid)
+    pid=request.GET.get('pid')
+    cart=AddtoCart.objects.get(product_id=pid,user=request.user)
     cart.delete()
-    return HttpResponse('are you sure')
+    return JsonResponse({'status':'success'})
+
+def getcartcount(request):
+    if request.user.is_authenticated:
+        count = AddtoCart.objects.filter(user=request.user).count()
+    else:
+        count = 0
+    return HttpResponse(count)
+
 
 
 @login_required(login_url='login')
@@ -168,21 +204,78 @@ def getcategories(request):
 
 
 def getproducts(request):
-    catid=request.GET.get('catid')
-    if int(catid)>0:  
-        products=Products.objects.filter(category_id=catid)
-        return JsonResponse({'products':list(products.values())})
+    user = request.user
+    catid = request.GET.get('catid', 0)
+
+    # 🔹 products filter
+    if int(catid) > 0:
+        products = Products.objects.filter(category_id=catid)
+        
     else:
-        products=Products.objects.all()
-        return JsonResponse({'products':list(products.values())})
-    
+        products = Products.objects.all()
+
+    data = []
+
+    for p in products:
+        item = {
+            'id': p.id,
+            'name': p.name,
+            'price': p.price,
+            'image': str(p.image),
+            'stock_qty': p.qty,
+            'in_cart': False,   # ✅ default
+            'qty': 0, 
+        }
+
+        if user.is_authenticated:
+            cart = AddtoCart.objects.filter(user=user, product=p).first()
+            if cart:
+                item['in_cart'] = True
+                item['qty'] = cart.Qty
+
+        # ✅ हर product add होगा
+        data.append(item)
+
+    # ✅ loop के बाहर return
+    return JsonResponse({'products': data})
+
+
+def search_product(request):
+
+    value = request.GET.get("value")
+    user = request.user
+
+    products = Products.objects.filter(name__startswith=value)
+
+    product_list = []
+
+    for p in products:
+
+        cart_item = None
+
+        if user.is_authenticated:
+            cart_item = AddtoCart.objects.filter(user=user, product=p).first()
+
+        product_list.append({
+            "id": p.id,
+            "name": p.name,
+            "price": p.price,
+            "image": str(p.image),
+            "category_name": p.category.name,
+            "in_cart": cart_item is not None,
+            "qty": cart_item.Qty if cart_item else 0,
+            "stock_qty": p.qty
+        })
+
+    return JsonResponse({'products': product_list})
+
+
+
+
 
     
-def search_product(request):
-    value=request.GET.get("value")
-    products=Products.objects.filter(name__startswith=value)
-    return JsonResponse({'products':list(products.values())})
-    
+
+  
 
 def payment_function(request):
     amt=int(request.GET.get('amt'))
@@ -208,7 +301,7 @@ def payment_function(request):
 #         return JsonResponse({"status": "saved"})
 
 
-
+@login_required(login_url='login')
 def account(request):
     user=request.user
     order=Order.objects.filter(user=user)
@@ -250,163 +343,223 @@ def address(request):
                                country=country,postcode=postcode,email=email,mobile=mobile,order_note=order_note)
         return JsonResponse({'status':'success',"address_id":addr.id})
     
-    
+def get_address(request):
+    address=Address.objects.filter(user=request.user)
+    return JsonResponse({'address':list(address.values())})
 
+
+
+@transaction.atomic
 def make_order(request):
-    user=request.user
-    pay_id=request.GET.get('pay_id')
-    order_id=request.GET.get('order_id')
-    receipt_no=request.GET.get('signature')
-    amount=request.GET.get('amount')
-    time = request.GET.get('time')
-    address_id=request.GET.get('address_id')
-    address=Address.objects.get(pk=address_id)
-    cart=AddtoCart.objects.filter(user=user)
-    order=Order.objects.create(user=user,pay_id=pay_id,order_id=order_id,receipt_no=receipt_no,amount=amount,time=time,address=address)
-    rows=""
-    count=0
-    for c in cart:
-        OrderDetail.objects.create(user=user,order=order,product=c.product,qty=c.Qty,price=c.product.price)
-        rows+=f"<tr><td>{count}</td><td>{ c.product.name }</td><td>₹ { c.product.price }</td><td>{ c.Qty }</td><td>₹ { c.total_price() }</td></tr>"
-        c.delete()
-        count+=1
+    user = request.user
 
+    pay_id = request.GET.get('pay_id')
+    order_id = request.GET.get('order_id')
+    receipt_no = request.GET.get('signature')
+    amount = request.GET.get('amount')
+    address_id = request.GET.get('address_id')
+
+    address = Address.objects.get(pk=address_id)
+    cart = AddtoCart.objects.filter(user=user)
+
+    #  STEP 1: Stock check (pehle sirf validate)
+    for c in cart:
+        if c.product.qty < c.Qty:
+            return JsonResponse({'status': 'out of stock'})
+
+    #  STEP 2: Order create
+    order = Order.objects.create(
+        user=user,
+        pay_id=pay_id,
+        order_id=order_id,
+        receipt_no=receipt_no,
+        amount=amount,
+        status="PAID",
+        address=address
+    )
+
+    rows = ""
+    count = 1
+
+    # ✅ STEP 3: Order details + stock minus
+    for c in cart:
+        product = c.product
+
+        OrderDetail.objects.create(
+            user=user,
+            order=order,
+            product=product,
+            qty=c.Qty,
+            price=product.price
+        )
+
+        product.qty -= c.Qty
+        product.save()
+
+        rows += (
+            f"<tr>"
+            f"<td>{count}</td>"
+            f"<td>{product.name}</td>"
+            f"<td>₹ {product.price}</td>"
+            f"<td>{c.Qty}</td>"
+            f"<td>₹ {c.total_price()}</td>"
+            f"</tr>"
+        )
+
+        count += 1
+
+    # ✅ STEP 4: Cart clear
+    cart.delete()
+
+    # ✅ STEP 5: Email template
     table = f"""
 <table width="100%" cellpadding="0" cellspacing="0"
-       style="background:#f4f6f8;font-family:Arial,sans-serif;padding:20px;">
-    <tr>
-        <td align="center">
+       style="background:#f4f6f8;padding:30px;font-family:Arial,sans-serif;">
+<tr>
+<td align="center">
 
-            <!-- CARD -->
-            <table width="720" cellpadding="0" cellspacing="0"
-                   style="background:#ffffff;border-radius:8px;overflow:hidden;">
+<table width="760" cellpadding="0" cellspacing="0"
+       style="background:#ffffff;border-radius:8px;overflow:hidden;">
 
-                <!-- HEADER -->
-                <tr>
-                    <td align="center"
-                        style="background:#8bc34a;color:#ffffff;padding:20px;">
-                        <h2 style="margin:0;">Fruitables</h2>
-                        <p style="margin:5px 0 0;font-size:14px;">
-                            Thank you for your order 🎉
-                        </p>
-                    </td>
-                </tr>
+<!-- HEADER -->
+<tr>
+<td align="center"
+    style="background:#8bc34a;color:#ffffff;padding:25px;">
+    <h2 style="margin:0;">Fruitables</h2>
+    <p style="margin:5px 0 0;">Thank you for your order 🎉</p>
+</td>
+</tr>
 
-                <!-- ORDER SUMMARY -->
-                <tr>
-                    <td style="padding:20px;">
-                        <h3 style="margin:0 0 10px;">Order Summary</h3>
+<!-- ORDER SUMMARY TITLE -->
+<tr>
+<td style="padding:25px 25px 10px 25px;">
+    <h3 style="margin:0;">Order Summary</h3>
+</td>
+</tr>
 
-                        <table width="100%" cellpadding="8" cellspacing="0"
-                               style="border-collapse:collapse;">
-                            <tr style="background:#fff3cd;font-weight:bold;">
-                                <td>Pay ID</td>
-                                <td>Receipt No.</td>
-                                <td>Pay Type</td>
-                                <td>Order ID</td>
-                            </tr>
-                            <tr>
-                                <td style="word-break:break-all;">{order.pay_id}</td>
-                                <td style="word-break:break-all;">{order.receipt_no}</td>
-                                <td>ONLINE</td>
-                                <td>{order.order_id}</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
+<!-- ORDER INFO TABLE -->
+<tr>
+<td style="padding:0 25px 25px 25px;">
+<table width="100%" cellpadding="10" cellspacing="0"
+       style="border-collapse:collapse;text-align:left;">
 
-                <!-- ADDRESS + TOTAL -->
-                <tr>
-                    <td style="padding:0 20px 20px;">
-                        <table width="100%" cellpadding="8" cellspacing="0"
-                               style="border-collapse:collapse;">
-                            <tr style="background:#fff3cd;font-weight:bold;">
-                                <td>Address</td>
-                                <td>Time</td>
-                                <td>Status</td>
-                                <td>Total Amount</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    {address.first_name} {address.last_name},<br>
-                                    {address.company_name},<br>
-                                    <a href="mailto:{address.email}"
-                                       style="color:#198754;text-decoration:none;">
-                                       {address.email}
-                                    </a><br>
-                                    {address.mobile},<br>
-                                    {address.town}, {address.state}, {address.country}<br>
-                                    {address.postcode}
-                                </td>
-                                <td>{order.time}</td>
-                                <td>
-                                    <span style="
-                                        padding:4px 10px;
-                                        background:#d1e7dd;
-                                        color:#0f5132;
-                                        border-radius:12px;
-                                        font-size:12px;
-                                        font-weight:bold;">
-                                        PENDING
-                                    </span>
-                                </td>
-                                <td style="font-size:18px;font-weight:bold;color:#198754;">
-                                    ₹ {order.amount}
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
+<tr style="background:#e9d8a6;font-weight:bold;">
+    <td>Pay ID</td>
+    <td>Receipt No.</td>
+    <td>Pay Type</td>
+    <td>Order ID</td>
+</tr>
 
-                <!-- PRODUCTS -->
-                <tr>
-                    <td style="padding:0 20px 20px;">
-                        <h3 style="margin:0 0 10px;">Products</h3>
+<tr style="background:#f9f9f9;">
+    <td>{order.pay_id}</td>
+    <td>{order.receipt_no}</td>
+    <td>{order.paytype}</td>
+    <td>{order.order_id}</td>
+</tr>
 
-                        <table width="100%" cellpadding="8" cellspacing="0"
-                               style="border-collapse:collapse;">
-                            <tr style="background:#495057;color:#ffffff;">
-                                <th align="left">ID</th>
-                                <th align="left">Product Name</th>
-                                <th align="right">Price</th>
-                                <th align="center">Qty</th>
-                                <th align="right">SubTotal</th>
-                            </tr>
+</table>
+</td>
+</tr>
 
-                            {rows}
+<!-- ADDRESS + TIME + STATUS + TOTAL -->
+<tr>
+<td style="padding:0 25px 25px 25px;">
+<table width="100%" cellpadding="10" cellspacing="0"
+       style="border-collapse:collapse;text-align:left;">
 
-                        </table>
-                    </td>
-                </tr>
+<tr style="background:#e9d8a6;font-weight:bold;">
+    <td>Address</td>
+    <td>Time</td>
+    <td>Status</td>
+    <td>Total Amount</td>
+</tr>
 
-                <!-- FOOTER -->
-                <tr>
-                    <td align="center"
-                        style="padding:15px;font-size:12px;color:#6c757d;">
-                        Need help? Contact us at
-                        <a href="mailto:support@fruitables.com"
-                           style="color:#6c757d;">
-                           support@fruitables.com
-                        </a>
-                        <br>
-                        © 2026 Fruitables. All rights reserved.
-                    </td>
-                </tr>
+<tr style="background:#f9f9f9;">
+<td>
+<b>{address.first_name} {address.last_name}</b><br>
+{address.company_name or ''}<br>
+{address.email}<br>
+{address.mobile}<br>
+{address.address}, {address.town}<br>
+{address.state}, {address.country}<br>
+{address.postcode}
+</td>
 
-            </table>
-        </td>
-    </tr>
+<td>{order.time}</td>
+
+<td>
+<span style="background:#c8e6c9;
+padding:5px 10px;
+border-radius:15px;
+font-size:12px;">
+{order.status}
+</span>
+</td>
+
+<td style="font-weight:bold;color:#2e7d32;">
+₹ {order.amount}
+</td>
+
+</tr>
+
+</table>
+</td>
+</tr>
+
+<!-- PRODUCTS SECTION -->
+<tr>
+<td style="padding:0 25px 25px 25px;">
+<h3>Products</h3>
+
+<table width="100%" cellpadding="10" cellspacing="0"
+       style="border-collapse:collapse;text-align:left;">
+
+<tr style="background:#495057;color:#ffffff;">
+    <td>ID</td>
+    <td>Product Name</td>
+    <td>Price</td>
+    <td>Qty</td>
+    <td>SubTotal</td>
+</tr>
+
+{rows}
+
+</table>
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+<td align="center"
+    style="padding:20px;font-size:12px;color:#6c757d;">
+Need help? Contact us at support@fruitables.com<br>
+© 2026 Fruitables. All rights reserved.
+</td>
+</tr>
+
+</table>
+
+</td>
+</tr>
 </table>
 """
 
 
 
+    # ✅ STEP 6: Send email
     try:
-        send_mail("Order Confirmation","Your Order Has Placed Successfully",settings.EMAIL_HOST_USER, [user.email],html_message=table)
+        send_mail(
+            "Order Confirmation",
+            "Your order has been placed successfully",
+            settings.EMAIL_HOST_USER,
+            [user.email],
+            html_message=table
+        )
     except Exception as e:
         print(e)
-    return HttpResponse("order placed successfully")
-    
+
+    return HttpResponse("Order placed successfully")
+
 
 def payment(request):
     user=request.user
@@ -427,13 +580,16 @@ def delete_all_order(request):
 
 
 def forget_password(request):
-    email=request.POST.get('email')
-    try:
-        user=User.objects.get(email=email)
-        send_mail("password recovery",f"http://127.0.0.1:8000/setnewpass?email={email}",settings.EMAIL_HOST_USER, [email])
-        return render(request,'forget_password.html',{'msg':'Email Sent Successfully'})
-    except Exception as e:
-        return render(request,'forget_password.html',{'err':'Something Went Wrong'})
+    if request.method == "POST": 
+        email=request.POST.get('email')
+        try:
+            user=User.objects.get(email=email)
+            send_mail("password recovery",f"http://127.0.0.1:8000/setnewpass?email={email}",settings.EMAIL_HOST_USER, [email])
+            return render(request,'forget_password.html',{'msg':'Recovery Link Sent To Your Registered Email'})
+        except User.DoesNotExist:
+            return render(request,'forget_password.html',{'err':'User Not Registered'})
+    return render(request, 'forget_password.html')
+
     
 def setnewpass(request):
     if request.method=="GET":
@@ -443,12 +599,12 @@ def setnewpass(request):
         password=request.POST.get('npass')
         cpassword=request.POST.get('cpass')
         if password != cpassword:
-            return render(request,'setnewpass.html',{'err':'password is mismatch'})
+            return render(request,'setnewpass.html',{'err':'Password Is Mismatch'})
         else:
             user=User.objects.filter(email=email).first()
             user.set_password(password)
             user.save()
-            return render(request,'setnewpass.html',{'msg':'Password Is created'})
+            return redirect('login')
     return render(request,'setnewpass.html',{'email':email})
 
 
@@ -463,8 +619,66 @@ def edit_bill(request):
     return render(request,'chackout.html',{'cust_addr':cust_addr,'cart_item':cart_item,'subtotal':sum})
 
 
+def Product_detail(request, pid):
+
+    product = Products.objects.get(id=pid)
+
+    in_cart = False
+    qty = 0
+
+    if request.user.is_authenticated:
+        cart = AddtoCart.objects.filter(user=request.user, product=product).first()
+
+        if cart:
+            in_cart = True
+            qty = cart.Qty      # ⭐ yahi missing tha
+
+    context = {
+        'product':product,
+        'in_cart':in_cart,
+        'qty':qty,   # ⭐ send to template
+    }
+
+    return render(request,'shop-detail.html',context)
 
 
+
+
+
+
+def related_product(request):
+    user = request.user
+    pid = request.GET.get('pid')
+
+    product = Products.objects.get(pk=pid)
+
+    related_products = Products.objects.filter(
+        category=product.category
+    ).exclude(pk=product.id)
+
+    data = []
+
+    for p in related_products:
+        item = {
+            'id': p.id,
+            'name': p.name,
+            'price': p.price,
+            'image': p.image.url if p.image else '',
+            'stock_qty': p.qty,
+            'category': p.category.name,
+            'in_cart': False,   # ✅ same
+            'qty': 0            # ✅ same
+        }
+
+        if user.is_authenticated:
+            cart = AddtoCart.objects.filter(user=user, product=p).first()
+            if cart:
+                item['in_cart'] = True
+                item['qty'] = cart.Qty
+
+        data.append(item)
+
+    return JsonResponse({'products': data})
 
 
 # @login_required(login_url='login')

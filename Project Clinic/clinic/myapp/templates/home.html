@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Management System</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 1000px;
+        background: white;
+        border-radius: 15px;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    /* LEFT SIDE */
+    .left {
+        width: 50%;
+        background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+        color: white;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .left h1 {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .left p {
+        font-size: 16px;
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+
+    /* RIGHT SIDE */
+    .right {
+        width: 50%;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .right h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .login-btn {
+        background-color: #212529;
+        color: white;
+    }
+
+    .login-btn:hover {
+        background-color: #000;
+    }
+
+    .doctor-btn {
+        background-color: #198754;
+        color: white;
+    }
+
+    .doctor-btn:hover {
+        background-color: #157347;
+    }
+
+    .patient-btn {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+    .patient-btn:hover {
+        background-color: #0b5ed7;
+    }
+
+    .clinic-btn {
+        background-color: #6f42c1;
+        color: white;
+    }
+
+    .clinic-btn:hover {
+        background-color: #59359c;
+    }
+
+    .footer-text {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .container {
+            flex-direction: column;
+            width: 90%;
+        }
+
+        .left {
+            display: none;
+        }
+
+        .right {
+            width: 100%;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <h1>Clinic Management System</h1>
+        <p>
+            A complete healthcare management solution for clinics, doctors, and patients.
+            Manage appointments, prescriptions, and reports in one secure platform.
+        </p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+        <h2>Welcome</h2>
+
+        <a href="{%url 'login_user'%}" class="btn login-btn">Login</a>
+
+        <a href="{%url 'doctor_registration'%}" class="btn doctor-btn">Register as Doctor</a>
+
+        <a href="{%url 'patient_registration'%}" class="btn patient-btn">Register as Patient</a>
+
+        <a href="{%url 'clinic_registration'%}" class="btn clinic-btn">Register as Clinic</a>
+
+        <div class="footer-text">
+            Secure • Professional • Easy to Use
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

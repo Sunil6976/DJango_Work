@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Registration</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+.container{
+    width:1000px;
+    background:white;
+    border-radius:15px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* LEFT PANEL */
+.left{
+    width:45%;
+    background:linear-gradient(135deg,#6f42c1,#9b59b6);
+    color:white;
+
+    /* IMPORTANT FIX */
+    padding:50px 50px 40px 50px;   /* SAME TOP PADDING AS RIGHT */
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;   /* TOP ALIGN */
+}
+
+.left h1{
+    font-size:30px;
+    margin-top:0;        /* REMOVE EXTRA GAP */
+    margin-bottom:20px;
+}
+
+.left p{
+    line-height:1.6;
+    opacity:0.9;
+}
+
+/* Back Button */
+.back-link{
+    margin-top:25px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    color:white;
+    transition:0.3s;
+}
+
+.back-link:hover{
+    transform:translateX(-5px);
+    opacity:0.8;
+}
+
+/* RIGHT PANEL */
+.right{
+    width:55%;
+    padding:50px 50px 40px 50px;   /* SAME TOP VALUE */
+}
+
+.right h2{
+    margin-top:0;      /* ALIGN WITH LEFT */
+    margin-bottom:25px;
+    color:#333;
+}
+
+/* Form Styling */
+form input,
+form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+form input:focus,
+form textarea:focus{
+    border-color:#6f42c1;
+    outline:none;
+}
+
+/* Buttons */
+.btn-group{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+}
+
+.register-btn{
+    width:48%;
+    padding:12px;
+    background:#6f42c1;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    background:#59359c;
+}
+
+.reset-btn{
+    width:48%;
+    padding:12px;
+    background:#dc3545;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.reset-btn:hover{
+    background:#bb2d3b;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .container{
+        flex-direction:column;
+        width:90%;
+    }
+
+    .left{
+        display:none;
+    }
+
+    .right{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <h1>Clinic Registration</h1>
+        <p>
+            Register your clinic to manage doctors,
+            patients, appointments and reports efficiently.
+        </p>
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Home
+        </a>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+        <h2>Create Clinic Account</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="clinic_name" placeholder="Clinic Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="state" placeholder="State" required>
+            <input type="text" name="pincode" placeholder="Pincode" required>
+            <textarea name="address" placeholder="Full Address"></textarea>
+            <input type="text" name="registration_no" placeholder="Clinic Registration Number" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <div class="btn-group">
+                <button type="submit" class="register-btn">Register</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

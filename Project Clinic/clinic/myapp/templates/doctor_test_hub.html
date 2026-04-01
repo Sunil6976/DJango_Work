@@ -1,0 +1,725 @@
+{% extends 'doctor_base.html' %}
+{% block title %}Test Hub{% endblock %}
+{% block page_name %}Test Hub{% endblock %}
+
+{% block content %}
+
+<style>
+    .test-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge-test {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        background: #e6f0ff;
+        color: #0d6efd;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .status-complete {
+        background: #d4edda;
+        color: #155724;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .patient-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #0d6efd;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #555;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 6px;
+    }
+
+    .param-card {
+        background: #f9fafb;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+    }
+
+    .param-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .range {
+        font-size: 11px;
+        color: #6b7280;
+        margin-top: 3px;
+    }
+
+    .report-modal {
+        overflow: hidden;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: white;
+        border: none;
+        padding: 18px 22px;
+    }
+
+    .report-section-title {
+        font-weight: 600;
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 6px;
+    }
+
+    .info-card {
+        background: #f9fafb;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+    }
+
+    .info-label {
+        font-size: 12px;
+        color: #777;
+    }
+
+    .info-value {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .report-table-wrapper {
+        border: 1px solid #eee;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .report-table {
+        margin: 0;
+    }
+
+    .report-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .report-param {
+        font-weight: 600;
+        background: #fafafa;
+        width: 40%;
+    }
+
+    .report-value {
+        color: #333;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: white;
+        padding: 18px 24px;
+        border: none;
+    }
+
+    .report-sub {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+
+    .report-meta {
+        display: flex;
+        gap: 30px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .report-section {
+        background: #fafafa;
+        padding: 18px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 14px;
+        color: #444;
+    }
+
+    .info-box {
+        background: white;
+        border: 1px solid #eee;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .info-label {
+        font-size: 11px;
+        color: #777;
+    }
+
+    .info-value {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .result-table-wrapper {
+        border: 1px solid #eee;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .result-table {
+        margin: 0;
+    }
+
+    .result-table th {
+        background: #f5f5f5;
+        font-size: 13px;
+    }
+
+    .result-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .param {
+        font-weight: 600;
+    }
+
+    .result {
+        color: #222;
+        font-weight: 500;
+    }
+
+    .range {
+        color: #888;
+        font-size: 13px;
+    }
+
+    .report-footer {
+        background: #fafafa;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: white;
+        padding: 18px 24px;
+        border: none;
+    }
+
+    .report-subtitle {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+
+    .report-meta {
+        display: flex;
+        gap: 30px;
+        font-size: 13px;
+        color: #444;
+        background: #f9fafb;
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+
+    .report-section {
+        background: #fafafa;
+        padding: 18px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #444;
+    }
+
+    .patient-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .info-box {
+        background: white;
+        border: 1px solid #eee;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .info-label {
+        font-size: 11px;
+        color: #777;
+    }
+
+    .info-value {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .result-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .result-param {
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .result-value {
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .report-footer {
+        background: #fafafa;
+    }
+
+    .report-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+</style>
+
+<!--YE FORM SEARCH KA H-->
+<div class="container-fluid">
+    <div class="test-card mb-4">
+        <h4 class="mb-1">Test Hub</h4>
+        <p class="text-muted mb-0">Manage patient tests and generate medical reports</p>
+    </div>
+    <div class="report-card mb-4">
+
+        <form method="GET">
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-md-4">
+                    <input type="text" name="search" value="{{request.GET.search}}" class="form-control"
+                        placeholder="Search patient name">
+                </div>
+
+
+                <div class="col-md-3">
+                    <select name="test" class="form-select">
+
+    <option value="">All Tests</option>
+
+    {% for t in all_test %}
+    <option value="{{ t.id }}" {% if request.GET.test == t.id|stringformat:"s" %}selected{% endif %}>
+        {{ t.name }}
+    </option>
+    {% endfor %}
+
+</select>
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+
+                        <option value="">Status</option>
+
+                        <option value="Pending" {% if request.GET.status == "Pending" %} selected {% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Completed" {% if request.GET.status == "Completed" %} selected {% endif %}>
+                            Completed
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">
+                        Filter
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+    <div class="test-card">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Test</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in test %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="patient-avatar">
+                                    {{ t.prescription.patient.user.first_name|first }}
+                                </div>
+                                <div>
+                                    <div class="fw-semibold">
+                                        {{ t.prescription.patient.user.first_name }}
+                                        {{t.prescription.patient.user.last_name }}
+                                    </div>
+                                    <div class="text-muted small">
+                                        ID #{{ t.prescription.patient.id }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge-test">
+                                {{ t.test.name }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if t.status == "Pending" %}
+                            <span class="status-pending">Pending</span>
+                            {% else %}
+                            <span class="status-complete">Completed</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            {% if t.status == "Pending" %}
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#reportModal{{ t.id }}">
+                                Make Report
+                            </button>
+                            <div class="modal fade" id="reportModal{{ t.id }}">
+                                <div class="modal-dialog modal-xl modal-dialog-centered">
+                                    <div class="modal-content border-0 shadow-lg rounded-4">
+                                        <div class="modal-header text-white"
+                                            style="background:linear-gradient(135deg,#2563eb,#1e40af);">
+                                            <div>
+                                                <h5 class="modal-title fw-semibold">
+                                                    Generate {{ t.test.name }} Report
+                                                </h5>
+                                                <div class="small opacity-75">
+                                                    Enter laboratory test values carefully
+                                                </div>
+                                            </div>
+                                            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <form method="POST" action="{% url 'make_report' t.id %}">
+                                            {% csrf_token %}
+                                            <div class="modal-body p-4">
+                                                <div class="section-title">
+                                                    Patient Information
+                                                </div>
+                                                <div class="row g-3 mb-4">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label small fw-semibold">
+                                                            Patient Name
+                                                        </label>
+                                                        <input type="text" class="form-control"
+                                                            value="{{ t.prescription.patient.user.first_name }} {{ t.prescription.patient.user.last_name }}"
+                                                            readonly>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label small fw-semibold">
+                                                            Test Type
+                                                        </label>
+                                                        <input type="text" class="form-control"
+                                                            value="{{ t.test.name }}" readonly>
+                                                    </div>
+                                                </div>
+                                                {% if t.test.name == "Urine Test" %}
+                                                <div class="section-title">Urine Analysis</div>
+                                                <div class="row g-3">
+                                                    <div class="col-md-4">
+                                                        <div class="param-card">
+                                                            <label class="param-label">💧 Color</label>
+                                                            <input type="text" name="color" class="form-control"
+                                                                placeholder="Yellow / Dark Yellow">
+                                                            <div class="range">Normal: Pale Yellow</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🧪 Appearance</label>
+                                                            <input type="text" name="appearance" class="form-control"
+                                                                placeholder="Clear / Cloudy">
+                                                            <div class="range">Normal: Clear</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="param-card">
+                                                            <label class="param-label">⚗ pH Level</label>
+                                                            <input type="text" name="ph" class="form-control"
+                                                                placeholder="4.5 - 8">
+                                                            <div class="range">Normal Range: 4.5 - 8</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🧬 Protein</label>
+                                                            <input type="text" name="protein" class="form-control"
+                                                                placeholder="Negative / Trace">
+                                                            <div class="range">Normal: Negative</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🧫 Glucose</label>
+                                                            <input type="text" name="glucose" class="form-control"
+                                                                placeholder="mg/dL">
+                                                            <div class="range">Normal: Negative</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🧪 Ketones</label>
+                                                            <input type="text" name="ketones" class="form-control"
+                                                                placeholder="Negative">
+                                                            <div class="range">Normal: Negative</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {% endif %}
+                                                {% if t.test.name == "Blood Test" %}
+                                                <div class="section-title">Blood Analysis</div>
+                                                <div class="row g-3">
+                                                    <div class="col-md-3">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🩸 Hemoglobin</label>
+                                                            <input type="text" name="hemoglobin" class="form-control"
+                                                                placeholder="13 - 17 g/dL">
+                                                            <div class="range">Normal: 13 - 17 g/dL</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🧬 RBC Count</label>
+                                                            <input type="text" name="rbc" class="form-control"
+                                                                placeholder="4.5 - 5.9 million/mcL">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="param-card">
+                                                            <label class="param-label">⚪ WBC Count</label>
+                                                            <input type="text" name="wbc" class="form-control"
+                                                                placeholder="4000 - 11000">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🧫 Platelets</label>
+                                                            <input type="text" name="platelets" class="form-control"
+                                                                placeholder="150k - 450k">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {% endif %}
+                                                {% if t.test.name == "Sugar Test" %}
+                                                <div class="section-title">Blood Sugar Test</div>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🍬 Fasting Sugar</label>
+                                                            <input type="text" name="fasting" class="form-control"
+                                                                placeholder="70 - 100 mg/dL">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="param-card">
+                                                            <label class="param-label">🍭 Post Meal Sugar</label>
+                                                            <input type="text" name="post_meal" class="form-control"
+                                                                placeholder="Less than 140 mg/dL">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {% endif %}
+                                                <div class="mt-4">
+
+                                                    <div class="section-title">
+                                                        Doctor Remarks
+                                                    </div>
+                                                    <textarea name="remarks" class="form-control" rows="3"
+                                                        placeholder="Write doctor observations and remarks...">
+                                                    </textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer bg-light">
+                                                <button type="button" class="btn btn-outline-secondary"
+                                                    data-bs-dismiss="modal">
+                                                    Cancel
+                                                </button>
+                                                <button class="btn btn-success px-4">
+                                                    Save Report
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <!--YE BUTTON VIEW KE LIYE KAM KR RHA H-->
+                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                data-bs-target="#viewModal{{ t.id }}">
+                                View
+                            </button>
+                            <div class="modal fade" id="viewModal{{ t.id }}">
+                                <div class="modal-dialog modal-xl modal-dialog-centered">
+                                    <div class="modal-content report-modal border-0 shadow-lg rounded-4">
+
+                                        <!-- HEADER -->
+                                        <div class="modal-header report-header">
+                                            <div>
+                                                <h5 class="modal-title">
+                                                    📄 {{ t.test.name }} Laboratory Report
+                                                </h5>
+                                                <div class="report-subtitle">
+                                                    Clinical Diagnostic Report
+                                                </div>
+                                            </div>
+                                            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body p-4">
+                                            <!-- REPORT META -->
+                                            <div class="report-meta">
+                                                <div>
+                                                    <b>Report ID:</b> #{{ t.id }}
+                                                </div>
+
+                                                <div>
+                                                    <b>Date:</b> {{ t.created_at|date:"d M Y" }}
+                                                </div>
+
+                                                <div>
+                                                    <b>Status:</b>
+                                                    <span class="badge bg-success">Completed</span>
+                                                </div>
+
+                                            </div>
+                                            <!-- PATIENT SECTION -->
+                                            <div class="report-section mt-4">
+                                                <div class="section-title">
+                                                    Patient Information
+                                                </div>
+                                                <div class="patient-grid">
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Patient Name
+                                                        </div>
+                                                        <div class="info-value">
+                                                            {{ t.prescription.patient.user.first_name }}
+                                                            {{ t.prescription.patient.user.last_name }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Patient ID
+                                                        </div>
+                                                        <div class="info-value">
+                                                            #{{ t.prescription.patient.id }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="info-box">
+                                                        <div class="info-label">
+                                                            Test Type
+                                                        </div>
+
+                                                        <div class="info-value">
+                                                            {{ t.test.name }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- RESULT SECTION -->
+                                            <div class="report-section mt-4">
+                                                <div class="section-title">
+                                                    Test Results
+                                                </div>
+                                                <div class="result-grid">
+                                                    {% for key,value in t.report_data.items %}
+                                                    {% if key != "csrfmiddlewaretoken" %}
+                                                    <div class="result-card">
+                                                        <div class="result-param">
+                                                            {{ key|title }}
+                                                        </div>
+                                                        <div class="result-value">
+                                                            {{ value }}
+                                                        </div>
+                                                    </div>
+                                                    {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer report-footer">
+                                            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                                Close
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No tests available
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,287 @@
+{% extends 'patient_base.html' %}
+
+{% block title %}Prescriptions{% endblock %}
+{% block page_name %}Prescriptions{% endblock %}
+
+{% block content %}
+
+<style>
+.prescription-box{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.05);
+}
+
+.prescription-table th{
+    font-size:13px;
+    color:#6c757d;
+    font-weight:600;
+}
+
+.medicine-box{
+    background:#f8f9fa;
+    padding:10px;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.badge-soft-success{
+    background:#e8f5e9;
+    color:#2e7d32;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+</style>
+
+
+<div class="prescription-box">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">
+            <i class="fa fa-file-medical text-primary me-2"></i>
+            My Prescriptions
+        </h5>
+        <span class="text-muted small">{{ prescriptions|length }} records</span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="table prescription-table align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Diagnosis</th>
+                    <th>Medicines</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in prescriptions %}
+                <tr>
+
+                    <!-- Doctor -->
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                 style="width:40px;height:40px;">
+                                {{ p.doctor.user.first_name|slice:":1" }}
+                            </div>
+                            <div>
+                                <div class="fw-semibold">Dr. {{ p.doctor.user.first_name }}</div>
+                                <small class="text-muted">
+                                    {{ p.doctor.speciality.name }}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Date -->
+                    <td>
+                        {{ p.appointment.date }}<br>
+                        <small class="text-muted">{{ p.appointment.time }}</small>
+                    </td>
+
+                    <!-- Diagnosis -->
+                    <td>{{ p.diagnosis|truncatechars:40 }}</td>
+
+                    <!-- Medicines -->
+                    <td style="width:220px;">
+                        <div class="medicine-box">
+                            {{ p.medicines|linebreaks }}
+                        </div>
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        <span class="badge-soft-success">Completed</span>
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="text-end">
+
+                        <!-- View Button -->
+                        <button class="btn btn-outline-primary btn-sm me-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#viewModal{{p.id}}">
+                            <i class="fa fa-eye"></i>
+                        </button>
+
+                        <!-- PDF -->
+                        <a href="#" class="btn btn-success btn-sm">
+                            <i class="fa fa-download me-1"></i> PDF
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- ================= MODAL ================= -->
+                <div class="modal fade" id="viewModal{{p.id}}" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+
+                <!-- HEADER -->
+                <div class="modal-header border-0 pb-0">
+                    <div>
+                        <h5 class="fw-bold mb-0">
+                            <i class="fa fa-file-medical text-primary me-2"></i>
+                            Prescription Details
+                        </h5>
+                        <small class="text-muted">Complete medical summary</small>
+                    </div>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body pt-3">
+                    <div class="row">
+                        <!-- LEFT SIDE (Doctor + Meta) -->
+                        <div class="col-md-4 border-end">
+                            <div class="text-center mb-4">
+                                <div class="bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center"
+                                    style="width:70px;height:70px;font-size:24px;">
+                                    {{ p.doctor.user.first_name|slice:":1" }}
+                                </div>
+
+                                <h6 class="fw-bold mb-0">
+                                    Dr. {{ p.doctor.user.first_name }} {{ p.doctor.user.last_name }}
+                                </h6>
+                                <small class="text-muted">
+                                    {{ p.doctor.speciality.name }}
+                                </small>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-3">
+                                <small class="text-muted">Appointment Date</small>
+                                <div class="fw-semibold">
+                                    <i class="fa fa-calendar me-1"></i> {{ p.appointment.date }}
+                                </div>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-3">
+                                <small class="text-muted">Time</small>
+                                <div class="fw-semibold">
+                                    <i class="fa fa-clock me-1"></i> {{ p.appointment.time }}
+                                </div>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3">
+                                <small class="text-muted">Next Visit</small>
+                                <div class="fw-semibold">
+                                    {{ p.next_visit|default:"Not Required" }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT SIDE (Medical Data) -->
+                        <div class="col-md-8">
+                            <!-- Symptoms -->
+                            <div class="mb-4">
+                                <h6 class="fw-semibold mb-2">
+                                    <i class="fa fa-notes-medical text-primary me-2"></i>Symptoms
+                                </h6>
+                                <div class="p-3 bg-light rounded-3">
+                                    {{ p.appointment.symptoms }}
+                                </div>
+                            </div>
+
+                            <!-- Diagnosis -->
+                            <div class="mb-4">
+                                <h6 class="fw-semibold mb-2">
+                                    <i class="fa fa-stethoscope text-danger me-2"></i>Diagnosis
+                                </h6>
+                                <div class="p-3 bg-light rounded-3">
+                                    {{ p.diagnosis }}
+                                </div>
+                            </div>
+
+                            <!-- Medicines -->
+                            <div class="mb-4">
+                                <h6 class="fw-semibold mb-2">
+                                    <i class="fa fa-pills text-success me-2"></i>Medicines
+                                </h6>
+                                <div class="p-3 bg-light rounded-3">
+                                    {{ p.medicines|linebreaks }}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="fw-semibold mb-3">
+                                    <i class="fa fa-flask text-info me-2"></i>Tests
+                                </h6>
+                            {% if p.prescriptiontest_set.all %}
+
+<div class="p-3 rounded-3 border bg-white">
+
+    <small class="text-muted d-block mb-2">Tests Included</small>
+
+    <div class="d-flex flex-wrap gap-2">
+        {% for pt in p.prescriptiontest_set.all %}
+            <div class="px-3 py-2 border rounded-pill bg-light">
+                <i class="fa fa-vial text-info me-1"></i>
+                {{ pt.test.name }}
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% else %}
+<div class="p-3 rounded-3 bg-light text-muted">
+    No Tests Required
+</div>
+{% endif %}
+                            <!-- Advice -->
+                            <div class="mb-2">
+                                <h6 class="fw-semibold mb-2">
+                                    <i class="fa fa-user-doctor text-warning me-2"></i>Advice
+                                </h6>
+                                <div class="p-3 bg-light rounded-3">
+                                    {{ p.advice|default:"No special advice" }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer border-0 pt-0">
+                    <button class="btn btn-light px-4" data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <a href="#" class="btn btn-success px-4">
+                        <i class="fa fa-download me-1"></i> Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">
+                        No prescriptions found
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends 'patient_base.html' %}
+{% block title %}My Reports{% endblock %}
+{% block page_name %}Reports{% endblock %}
+
+{% block content %}
+
+<style>
+
+.report-card{
+background:#fff;
+border-radius:14px;
+padding:20px;
+box-shadow:0 4px 18px rgba(0,0,0,0.08);
+}
+
+.summary-card{
+background:#ffffff;
+border-radius:12px;
+padding:18px;
+box-shadow:0 3px 12px rgba(0,0,0,0.06);
+text-align:center;
+}
+
+.summary-number{
+font-size:28px;
+font-weight:600;
+}
+
+.status-complete{
+background:#d4edda;
+color:#155724;
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
+}
+
+.status-pending{
+background:#fff3cd;
+color:#856404;
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
+}
+
+.download-btn{
+border:1px solid #198754;
+color:#198754;
+}
+
+.download-btn:hover{
+background:#198754;
+color:#fff;
+}
+
+</style>
+
+
+
+<div class="container-fluid">
+
+<!-- HEADER -->
+
+<div class="report-card mb-4">
+
+<h4 class="mb-1">My Medical Reports</h4>
+
+<p class="text-muted mb-0">
+View and download your laboratory test reports
+</p>
+
+</div>
+
+
+
+<!-- SUMMARY -->
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-4">
+<div class="summary-card">
+<div class="text-muted">Total Reports</div>
+<div class="summary-number">8</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="summary-card">
+<div class="text-muted">Completed</div>
+<div class="summary-number text-success">6</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="summary-card">
+<div class="text-muted">Pending</div>
+<div class="summary-number text-warning">2</div>
+</div>
+</div>
+
+</div>
+
+
+
+<!-- REPORT TABLE -->
+
+<div class="report-card">
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead class="table-light">
+
+<tr>
+<th>Test</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Status</th>
+<th class="text-end">Action</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+<tr>
+
+<td>
+
+<span class="badge bg-primary-subtle text-primary">
+Blood Test
+</span>
+
+</td>
+
+<td>
+
+Dr. Pragya
+
+</td>
+
+<td>
+
+21 Mar 2026
+
+</td>
+
+<td>
+
+<span class="status-complete">
+Completed
+</span>
+
+</td>
+
+<td class="text-end">
+
+<button class="btn btn-sm btn-outline-primary">
+View
+</button>
+
+<button class="btn btn-sm download-btn">
+Download
+</button>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+
+<span class="badge bg-info-subtle text-info">
+Urine Test
+</span>
+
+</td>
+
+<td>
+
+Dr. Pragya
+
+</td>
+
+<td>
+
+20 Mar 2026
+
+</td>
+
+<td>
+
+<span class="status-pending">
+Pending
+</span>
+
+</td>
+
+<td class="text-end">
+
+<button class="btn btn-sm btn-outline-primary">
+View
+</button>
+
+</td>
+
+</tr>
+
+
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

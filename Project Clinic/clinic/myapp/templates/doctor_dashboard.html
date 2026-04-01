@@ -1,0 +1,496 @@
+{% extends 'doctor_base.html' %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block page_name %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        border: 1px solid #f1f1f1;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-number {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #fff;
+    }
+
+    .bg-soft-blue {
+        background: #2563eb;
+    }
+
+    .bg-soft-green {
+        background: #16a34a;
+    }
+
+    .bg-soft-orange {
+        background: #f59e0b;
+    }
+
+    .bg-soft-red {
+        background: #ef4444;
+    }
+
+    .section-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f1f1;
+    }
+
+    .table thead {
+        background: #f8fafc;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+</style>
+
+<!-- ===================== STAT CARDS ===================== -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="dashboard-card d-flex justify-content-between align-items-center">
+            <div>
+                <p class="text-muted mb-1">Total Patients</p>
+                <div class="stat-number text-primary">{{ total_patient }}</div>
+            </div>
+            <div class="icon-box bg-soft-blue">
+                <i class="fa fa-users"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card d-flex justify-content-between align-items-center">
+            <div>
+                <p class="text-muted mb-1">Today's Appointments</p>
+                <div class="stat-number text-success">{{ today_appointment_count }}</div>
+            </div>
+            <div class="icon-box bg-soft-green">
+                <i class="fa fa-calendar-check"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card d-flex justify-content-between align-items-center">
+            <div>
+                <p class="text-muted mb-1">Pending Appointments</p>
+                <div class="stat-number text-warning">{{ pending_appointment }}</div>
+            </div>
+            <div class="icon-box bg-soft-orange">
+                <i class="fa fa-clock"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card d-flex justify-content-between align-items-center">
+            <div>
+                <p class="text-muted mb-1">Total Prescriptions</p>
+                <div class="stat-number text-danger">{{total_prescription_count}}</div>
+            </div>
+            <div class="icon-box bg-soft-red">
+                <i class="fa fa-file-medical"></i>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== QUICK ACTIONS ===================== -->
+
+<div class="section-box mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Quick Actions</h5>
+    </div>
+
+    <div class="d-flex gap-3 flex-wrap">
+        <button class="btn btn-primary rounded-pill px-4">
+            <i class="fa fa-plus me-2"></i>Add Prescription
+        </button>
+
+        <a href='{%url "doctor_my_appointment"%}'><button class="btn btn-success rounded-pill px-4">
+                <i class="fa fa-calendar me-2"></i>View Appointments
+            </button></a>
+
+        <a href='{%url "doctor_my_patient"%}'><button class="btn btn-dark rounded-pill px-4">
+                <i class="fa fa-user me-2"></i>Patient History
+            </button></a>
+    </div>
+</div>
+
+<!-- ===================== TODAY APPOINTMENTS ===================== -->
+
+<div class="section-box">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="mb-0">Today's Appointments</h5>
+        <small class="text-muted">{{ today_appointment_count }} appointments</small>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Age</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in today_appointment %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                style="width:40px;height:40px;">
+                                {{ appointment.patient.user.first_name|slice:":1" }}
+                            </div>
+                            {{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}
+                        </div>
+                    </td>
+
+                    <td>{{ appointment.patient.age }}</td>
+
+                    <td>{{ appointment.time }}</td>
+
+                    <td>
+                        {% if appointment.status == "Pending" %}
+                        <span class="badge bg-warning badge-status">Pending</span>
+                        {% elif appointment.status == "Approved" %}
+                        <span class="badge bg-primary badge-status">Approved</span>
+                        {% elif appointment.status == "Completed" %}
+                        <span class="badge bg-success badge-status">Completed</span>
+                        {% elif appointment.status == "Cancelled" %}
+                        <span class="badge bg-danger badge-status">Cancelled</span>
+                        {% endif %}
+                    </td>
+                    
+                    <!--YE BUTTON VIEW MODAL OPEN KRNE KE LIYE H-->
+                    <td>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#appointmentView{{appointment.id}}">View</button>
+                            <div class="modal fade" id="appointmentView{{appointment.id}}" tabindex="-1">
+                                <div class="modal-dialog modal-xl modal-dialog-centered">
+                                    <div class="modal-content border-0 shadow-lg">
+
+                                        <!-- HEADER -->
+                                        <div class="modal-header bg-primary text-white border-0">
+
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fas fa-user-md me-2"></i>
+                                                Appointment Details
+                                            </h5>
+
+                                            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                                        </div>
+
+
+                                        <div class="modal-body">
+
+                                            <div class="row">
+
+                                                <!-- LEFT SIDE PATIENT INFO -->
+                                                <div class="col-md-4 border-end">
+
+                                                    <div class="text-center mb-4">
+
+                                                        <img src="{{ appointment.patient.image.url}}" width="90"
+                                                            height="90" class="rounded-circle mb-2"
+                                                            style="object-fit:cover;">
+
+                                                        <h6 class="fw-bold mb-0">
+                                                            {{ appointment.patient.user.first_name}} {{appointment.patient.user.last_name}}
+                                                        </h6>
+
+                                                        <small class="text-muted">
+                                                            Patient ID : {{ appointment.patient.id}}
+                                                        </small>
+
+                                                    </div>
+
+
+                                                    <div class="bg-light rounded p-3 mb-3">
+
+                                                        <label class="text-muted small">Appointment Date</label>
+
+                                                        <div class="fw-semibold">
+                                                            {{ appointment.date}}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <div class="bg-light rounded p-3 mb-3">
+
+                                                        <label class="text-muted small">Time</label>
+
+                                                        <div class="fw-semibold">
+                                                            {{ appointment.time}}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <div class="bg-light rounded p-3">
+
+                                                        <label class="text-muted small">Status</label>
+
+                                                        <div>
+                                                            <span class="badge bg-warning">
+                                                                {{ appointment.status}}
+                                                            </span>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+
+                                                <!-- RIGHT SIDE DETAILS -->
+                                                <div class="col-md-8">
+
+                                                    <!-- Symptoms -->
+                                                    <div class="mb-4">
+
+                                                        <h6 class="fw-bold mb-2">Symptoms</h6>
+
+                                                        <div class="bg-light p-3 rounded">
+                                                            {{ appointment.symptoms}}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    {% if appointment.status == "Completed" %}
+
+                                                    <!-- Diagnosis -->
+                                                    <div class="mb-4">
+
+                                                        <h6 class="fw-bold mb-2">Diagnosis</h6>
+
+                                                        <div class="bg-light p-3 rounded">
+                                                            {{appointment.prescription_set.first.diagnosis}}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <!-- Medicines -->
+                                                    <div class="mb-4">
+
+                                                        <h6 class="fw-bold mb-2">Medicines</h6>
+
+                                                        <div class="bg-light p-3 rounded">
+                                                            {{appointment.prescription_set.first.medicines}}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <!-- Tests -->
+                                                    <div class="mb-4">
+
+                                                        <h6 class="fw-bold mb-2">Tests</h6>
+
+                                                        <div class="bg-light p-3 rounded">
+
+                                                            {% for t in appointment.prescription_set.first.tests.all %}
+                                                            {{t.test.name}} <br>
+                                                            {% empty %}
+                                                            No Tests
+                                                            {% endfor %}
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <!-- Advice -->
+                                                    <div>
+
+                                                        <h6 class="fw-bold mb-2">Advice</h6>
+
+                                                        <div class="bg-light p-3 rounded">
+                                                            {{appointment.prescription_set.first.advice}}
+                                                        </div>
+
+                                                    </div>
+
+                                                    {% endif %}
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="modal-footer border-0">
+
+                                            <button class="btn btn-secondary" data-bs-dismiss="modal">
+                                                Close
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            {% if appointment.status == "Pending" %}
+                            <a href="{%url 'accept_appointment' appointment.id%}"
+                                class="btn btn-success btn-sm">Accept</a>
+                            <a href="{%url 'cancel_appointment' appointment.id%}"
+                                class="btn btn-danger btn-sm">Cancel</a>
+                            {% endif %}
+
+                            {% if appointment.status == "Approved" %}
+                            <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#prescriptionModal{{appointment.id}}">Add Prescription
+                            </button>
+                            {% endif %}
+                            <!--******************this is the add priscription modal*****************************-->
+                            <div class="modal fade" id="prescriptionModal{{appointment.id}}" tabindex="-1">
+                                <div class="modal-dialog modal-lg modal-dialog-centered">
+                                    <div class="modal-content border-0 shadow-lg rounded-4">
+
+                                        <!-- Header -->
+                                        <div class="modal-header bg-primary text-white rounded-top-4">
+                                            <h5 class="modal-title"><i class="fa-solid fa-notes-medical me-2"></i>Add
+                                                Prescription</h5>
+                                            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+
+                                        <form method="POST" action="{% url 'add_prescription' %}">
+                                            <input type="hidden" name="next" value="doctor_dashboard">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="appointment" value="{{appointment.id}}">
+
+                                            <!-- Body -->
+                                            <div class="modal-body p-4">
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold">Patient</label>
+                                                        <input type="text" class="form-control"
+                                                            value="{{appointment.patient.user.first_name}} {{appointment.patient.user.last_name}}"
+                                                            readonly>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold">Doctor</label>
+                                                        <input type="text" class="form-control"
+                                                            value="Dr. {{appointment.doctor.user.first_name}} {{appointment.doctor.user.last_name}}"
+                                                            readonly>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <label class="form-label fw-semibold">Diagnosis</label>
+                                                        <textarea class="form-control" name="diagnosis" rows="2"
+                                                            placeholder="Enter diagnosis"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <label class="form-label fw-semibold">Medicines</label>
+                                                        <textarea class="form-control" name="medicines" rows="2"
+                                                            placeholder="Medicine - Dose - Duration"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <label class="form-label fw-semibold">Tests</label>
+
+                                                        <div class="test-box border rounded-3 p-2"
+                                                            style="max-height:150px; overflow-y:auto;">
+
+                                                            {% for t in tests %}
+                                                            <label
+                                                                class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom">
+
+                                                                <span>{{ t.name }}</span>
+
+                                                                <input type="checkbox" name="test[]" value="{{ t.id }}">
+
+                                                            </label>
+                                                            {% endfor %}
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <label class="form-label fw-semibold">Advice</label>
+                                                        <textarea class="form-control" name="advice" rows="2"
+                                                            placeholder="Rest, Diet etc"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold">Next Visit</label>
+                                                        <input type="date" class="form-control" name="next_visit">
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <!-- Footer -->
+                                            <div class="modal-footer bg-light rounded-bottom-4">
+                                                <button class="btn btn-outline-secondary"
+                                                    data-bs-dismiss="modal">Cancel</button>
+                                                <button class="btn btn-success px-4"><i
+                                                        class="fa-solid fa-floppy-disk me-2"></i>Save
+                                                    Prescription</button>
+                                            </div>
+
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        No appointments for today
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+
+</div>
+
+{% endblock %}
